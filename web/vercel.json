@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://script.google.com/a/macros/thefinancialist.co/s/AKfycbwQDnIUaC_3cVr78KmQIFTRHV3yQ1t3Lcj4fRCk2bIsuDfbc-48QaYCsTxHv8uW9-6g/exec",
+      "permanent": false
+    }
+  ]
+}
