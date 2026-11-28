@@ -1,0 +1,48 @@
+# OwnWard Advisor Training: setup
+
+The website and its data both live in your Google Sheet "Training login sheets":
+
+- `apps-script/Code.gs`: the server code (logins, progress, special cases, settings).
+- `apps-script/Index.html`: the website itself. It is a copy of `web/index.html`.
+
+The web app is deployed with **Who has access: Anyone within The Financialist**. Google makes people sign in with a company Google account before the page even opens, and the script also refuses any email that is not `@thefinancialist.co`.
+
+## 1. Put both files in Apps Script
+
+1. Open the Sheet: **Extensions > Apps Script**.
+2. **Code.gs**: delete what is there, paste the whole of `apps-script/Code.gs`, and save.
+3. **Index**: click **+** next to "Files", choose **HTML**, and name it `Index` (Apps Script adds `.html`). Delete what is there, paste the whole of `apps-script/Index.html`, and save.
+4. Run **setup** once if you have not already (it adds any missing tabs and columns, and gives a password to anyone without one).
+
+## 2. Deploy
+
+1. **Deploy > Manage deployments**, then click the pencil (Edit) on your deployment.
+2. Version: **New version**. Execute as: **Me**. Who has access: **Anyone within The Financialist**.
+3. Click **Deploy**. The link stays the same.
+
+Open the link. Google asks for a company Google sign-in if needed, then the OwnWard sign-in page appears. That link is the website: share it with the team.
+
+Every time `Code.gs` or `Index.html` changes, paste the new version and deploy a **New version** again.
+
+## Who can get in
+
+- Only `@thefinancialist.co` emails. Sign-up, sign-in and admin-created logins all refuse other emails, on the page and on the server.
+- Company emails that use **Create your login** get in straight away.
+- To allow another domain later, add it to `ALLOWED_DOMAINS` at the top of `Code.gs` and to `DOMAIN` in the page.
+
+## What lands in the Sheet
+
+- **Users:** everyone with a login: name, email, role, status, last sign-in, and their password in the `password` column (plain text, by request). Keep the Sheet's sharing on **Restricted** so only admins can read it.
+- **LoginLog:** one line per sign-up, sign-in and approval, with date and time.
+- **Summary:** one readable row per person: topics clear, % clear, modules complete, quiz attempts, last and best score, last active.
+- **Progress, Sessions, SpecialCases, Settings:** used by the app.
+
+To add people in bulk, type rows in the Users tab (`email`, `name`, `role` = advisor) and run `issuePasswords`. Each new password is written in the `password` column and the Execution log.
+
+## Notes
+
+- Advisors can only read and save their own progress. Admin-only actions (team overview, users, settings, special cases) are checked on the server.
+- After 5 wrong passwords, a login is locked for 15 minutes.
+- The gate logo is drawn to match the brand guide. Swap in the master SVG artwork when available.
+- Quiz questions live in the page under "QUIZ BANK".
+- Vercel is not needed any more. A page hosted outside Google cannot reach a script limited to "Anyone within The Financialist".

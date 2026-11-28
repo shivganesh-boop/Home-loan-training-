@@ -1,0 +1,462 @@
+/**
+ * OwnWard Advisor Training: Google Sheets backend (Google Apps Script).
+ *
+ * Tabs it creates in the spreadsheet:
+ *   Users         email, name, role (admin|advisor), salt, hash, active, mustChange, failed, lockUntil, created
+ *   Sessions      token, email, expires
+ *   Progress      email, data (JSON of the user's sheets), updated
+ *   SpecialCases  id, title, mod, details, createdAt, updatedAt
+ *   Settings      key, value   (drive = Drive link, tools = JSON list for the top strip)
+ *   LoginLog      time, name, email, role, event   (every sign-up, sign-in and approval)
+ *   Summary       one readable row per person: topics clear, modules, quiz scores, last active
+ *
+ * Passwords are stored as plain text in the Users tab "password" column. Keep the Sheet restricted.
+ * Setup steps are in DEPLOY.md. Run setup() once from the editor.
+ */
+
+var ADMINS = [
+  { email: 'hardik.gangar@thefinancialist.co', name: 'Hardik Gangar' },
+  { email: 'nikunj.nishar@thefinancialist.co', name: 'Nikunj Nishar' } // confirm this address before running setup()
+];
+var SESSION_DAYS = 7;
+var HASH_ROUNDS = 300;
+var MAX_FAILS = 5;
+var LOCK_MINUTES = 15;
+// Only these email domains can sign up, sign in or be given a login. Everyone else is refused.
+var ALLOWED_DOMAINS = ['thefinancialist.co'];
+var AUTO_APPROVE_DOMAINS = ALLOWED_DOMAINS;
+var MAX_SIGNUPS_PER_HOUR = 40;
+var TABS = {
+  Users: ['email', 'name', 'role', 'salt', 'hash', 'active', 'mustChange', 'failed', 'lockUntil', 'created', 'status', 'lastLogin', 'password'],
+  Sessions: ['token', 'email', 'expires'],
+  Progress: ['email', 'data', 'updated'],
+  SpecialCases: ['id', 'title', 'mod', 'details', 'createdAt', 'updatedAt'],
+  Settings: ['key', 'value'],
+  LoginLog: ['time', 'name', 'email', 'role', 'event'],
+  Summary: ['email', 'name', 'role', 'status', 'topicsClear', 'percentClear', 'modulesComplete', 'quizAttempts', 'lastQuiz', 'bestQuiz', 'lastActive']
+};
+
+/* ---------- One-time setup: run from the Apps Script editor ---------- */
+function setup() {
+  var ss = SpreadsheetApp.getActive();
+  Object.keys(TABS).forEach(function (n) {
+    var sh = ss.getSheetByName(n) || ss.insertSheet(n);
+    sh.getRange(1, 1, 1, TABS[n].length).setValues([TABS[n]]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  });
+  ADMINS.forEach(function (a) {
+    var email = a.email.toLowerCase();
+    if (findRow_('Users', 'email', email)) return;
+    appendObj_('Users', { email: email, name: a.name, role: 'admin', salt: '', hash: '', active: true, mustChange: true, failed: 0, lockUntil: '', created: Date.now() });
+  });
+  issuePasswords();
+}
+
+/**
+ * Gives a temporary password to every row in Users that has no password yet
+ * (for example rows you typed straight into the sheet: email, name, role).
+ * The password is written in the "password" column and in the Execution log. Run it again any time you add rows by hand.
+ */
+function issuePasswords() {
+  var n = 0;
+  rows_('Users').forEach(function (u) {
+    var email = String(u.email || '').trim().toLowerCase();
+    if (!email || String(u.password || '') !== '' || u.hash) return;
+    var pw = tempPassword_();
+    updateRow_('Users', u._row, Object.assign(pwFields_(pw), {
+      email: email, role: u.role === 'admin' ? 'admin' : 'advisor',
+      active: u.active === '' ? true : u.active, mustChange: true, failed: 0, lockUntil: '', created: Number(u.created) || Date.now()
+    }));
+    Logger.log(email + '   temporary password: ' + pw);
+    n++;
+  });
+  Logger.log(n ? n + ' temporary password(s) issued. Share each one with that person directly; they set their own at first sign-in.' : 'Every login already has a password.');
+}
+
+/* ---------- Web app entry points ---------- */
+// Opening the web app link shows the training page (the "Index" HTML file in this project).
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('OwnWard | Advisor Training')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
+}
+
+// Called by the page through google.script.run when the page is served by this script.
+function api(body) {
+  var out;
+  try {
+    out = route_(JSON.parse(String(body || '{}'))) || {};
+    out.ok = true;
+  } catch (err) {
+    out = { ok: false, error: (err && err.message) || String(err), code: (err && err.code) || '' };
+  }
+  return JSON.stringify(out);
+}
+
+// Same API over HTTP, for a page hosted elsewhere (needs access set to "Anyone").
+function doPost(e) {
+  return ContentService.createTextOutput(api(e && e.postData && e.postData.contents)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function allowedEmail_(email) { return ALLOWED_DOMAINS.indexOf(String(email || '').split('@')[1]) > -1; }
+var DOMAIN_MSG = 'Only @' + ALLOWED_DOMAINS.join(' or @') + ' email addresses can use this site.';
+
+function route_(r) {
+  var a = String(r.action || '');
+  if ((a === 'login' || a === 'signup') && !allowedEmail_(String(r.email || '').trim().toLowerCase())) fail_(DOMAIN_MSG);
+  if (a === 'login') return login_(r);
+  if (a === 'signup') return signup_(r);
+  var me = auth_(r.token);
+  function admin() { if (me.role !== 'admin') fail_('Admins only.', 'forbidden'); }
+  switch (a) {
+    case 'me': return { user: pub_(me) };
+    case 'logout': return withLock_(function () { deleteWhere_('Sessions', 'token', String(r.token)); return {}; });
+    case 'changePassword': return changePassword_(me, r);
+    case 'getProgress': return { data: readProgress_(me.email) };
+    case 'saveProgress': var sp = saveProgress_(me.email, r.data); writeSummary_(me, r.summary); return sp;
+    case 'listProgress': admin(); return { items: listProgress_() };
+    case 'listCases': return { items: rows_('SpecialCases').map(caseOut_) };
+    case 'saveCase': admin(); return saveCase_(r.item || {});
+    case 'deleteCase': admin(); return withLock_(function () { deleteWhere_('SpecialCases', 'id', String(r.id)); return {}; });
+    case 'getSettings': return { settings: readSettings_() };
+    case 'setSetting': admin(); return setSetting_(r.key, r.value);
+    case 'listUsers': admin(); return { items: rows_('Users').map(userOut_) };
+    case 'addUser': admin(); return addUser_(r);
+    case 'resetPassword': admin(); return resetPassword_(r);
+    case 'setActive': admin(); return setActive_(me, r);
+    case 'approve': admin(); return approve_(r);
+  }
+  fail_('Unknown action.');
+}
+
+/* ---------- Auth ---------- */
+function login_(r) {
+  var email = String(r.email || '').trim().toLowerCase();
+  var pw = String(r.password || '');
+  var generic = 'Email or password is incorrect.';
+  if (!email || !pw) fail_(generic);
+  return withLock_(function () {
+    var u = findRow_('Users', 'email', email);
+    if (!u || !truthy_(u.active)) fail_(generic);
+    var now = Date.now();
+    if (Number(u.lockUntil) > now) fail_('Too many attempts. Try again in ' + Math.ceil((Number(u.lockUntil) - now) / 60000) + ' minutes.');
+    if (!checkPw_(u, pw)) {
+      var f = (Number(u.failed) || 0) + 1;
+      var upd = { failed: f };
+      if (f >= MAX_FAILS) { upd.failed = 0; upd.lockUntil = now + LOCK_MINUTES * 60000; }
+      updateRow_('Users', u._row, upd);
+      fail_(generic);
+    }
+    if (u.status === 'pending') fail_('Your access request is waiting for an admin to approve it. You can sign in once it is approved.');
+    updateRow_('Users', u._row, { failed: 0, lockUntil: '', lastLogin: new Date() });
+    logEvent_(u, 'sign-in');
+    return { token: newSession_(email), user: pub_(u) };
+  });
+}
+
+function newSession_(email) {
+  purgeSessions_();
+  var token = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
+  appendObj_('Sessions', { token: token, email: email, expires: Date.now() + SESSION_DAYS * 86400000 });
+  return token;
+}
+
+/* Anyone can sign up. They are listed in Users straight away.
+   Company emails get in at once; others wait for an admin to approve. */
+function signup_(r) {
+  var email = String(r.email || '').trim().toLowerCase();
+  var name = String(r.name || '').trim().slice(0, 60);
+  var pw = String(r.password || '');
+  if (!name) fail_('Enter your full name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120) fail_('Enter a valid email.');
+  if (pw.length < 8) fail_('Use at least 8 characters for the password.');
+  var props = PropertiesService.getScriptProperties(), key = 'signups-' + Math.floor(Date.now() / 3600000);
+  var count = Number(props.getProperty(key)) || 0;
+  if (count >= MAX_SIGNUPS_PER_HOUR) fail_('Too many sign-ups right now. Please try again in an hour.');
+  props.setProperty(key, String(count + 1));
+  return withLock_(function () {
+    if (findRow_('Users', 'email', email)) fail_('That email already has a login. Sign in, or ask an admin to reset your password.');
+    var domain = email.split('@')[1];
+    var auto = AUTO_APPROVE_DOMAINS.indexOf(domain) > -1;
+    var u = { email: email, name: name, role: 'advisor', password: "'" + pw, salt: '', hash: '', active: true, mustChange: false, failed: 0, lockUntil: '', created: Date.now(), status: auto ? '' : 'pending', lastLogin: auto ? new Date() : '' };
+    appendObj_('Users', u);
+    logEvent_(u, auto ? 'sign-up' : 'sign-up (waiting for approval)');
+    if (!auto) return { pending: true };
+    return { token: newSession_(email), user: pub_(u) };
+  });
+}
+
+function approve_(r) {
+  var email = String(r.email || '').trim().toLowerCase();
+  return withLock_(function () {
+    var u = findRow_('Users', 'email', email);
+    if (!u) fail_('User not found.');
+    updateRow_('Users', u._row, { status: '', active: true });
+    logEvent_(u, 'approved');
+    return {};
+  });
+}
+
+function logEvent_(u, event) {
+  appendObj_('LoginLog', { time: new Date(), name: u.name, email: u.email, role: u.role, event: event });
+}
+
+function writeSummary_(me, s) {
+  if (!s || typeof s !== 'object') return;
+  withLock_(function () {
+    var row = {
+      email: me.email, name: me.name, role: me.role, status: me.status === 'pending' ? 'pending' : (truthy_(me.active) ? 'active' : 'deactivated'),
+      topicsClear: (Number(s.done) || 0) + ' of ' + (Number(s.total) || 0),
+      percentClear: (Number(s.pc) || 0) / 100,
+      modulesComplete: (Number(s.full) || 0) + ' of ' + (Number(s.mods) || 0),
+      quizAttempts: Number(s.runs) || 0,
+      lastQuiz: s.last == null ? '' : (Number(s.last) || 0) / 100,
+      bestQuiz: s.runs ? (Number(s.best) || 0) / 100 : '',
+      lastActive: new Date()
+    };
+    var ex = findRow_('Summary', 'email', me.email);
+    if (ex) updateRow_('Summary', ex._row, row); else appendObj_('Summary', row);
+  });
+}
+
+function auth_(token) {
+  token = String(token || '');
+  if (!token) fail_('Please sign in again.', 'auth');
+  var s = findRow_('Sessions', 'token', token);
+  if (!s || Number(s.expires) < Date.now()) fail_('Please sign in again.', 'auth');
+  var u = findRow_('Users', 'email', s.email);
+  if (!u || !truthy_(u.active) || u.status === 'pending' || !allowedEmail_(u.email)) fail_('Please sign in again.', 'auth');
+  return u;
+}
+
+function changePassword_(me, r) {
+  var oldPw = String(r.oldPassword || ''), newPw = String(r.newPassword || '');
+  if (!checkPw_(me, oldPw)) fail_('Your current password is not right.');
+  if (newPw.length < 8) fail_('Use at least 8 characters.');
+  return withLock_(function () {
+    var salt = Utilities.getUuid();
+    updateRow_('Users', me._row, Object.assign(pwFields_(newPw), { mustChange: false }));
+    return {};
+  });
+}
+
+/* ---------- Progress ---------- */
+function readProgress_(email) {
+  var p = findRow_('Progress', 'email', email);
+  if (!p || !p.data) return { sheets: {} };
+  try { return JSON.parse(p.data); } catch (e) { return { sheets: {} }; }
+}
+
+function saveProgress_(email, data) {
+  var incoming = (data && data.sheets) || {};
+  return withLock_(function () {
+    var p = findRow_('Progress', 'email', email);
+    var cur = { sheets: {} };
+    if (p && p.data) { try { cur = JSON.parse(p.data); } catch (e) {} }
+    var merged = {};
+    Object.keys(cur.sheets || {}).forEach(function (k) { merged[k] = cur.sheets[k]; });
+    Object.keys(incoming).forEach(function (k) {
+      var b = incoming[k];
+      if (!b || typeof b !== 'object') return;
+      if (!merged[k] || (Number(b.t) || 0) >= (Number(merged[k].t) || 0)) merged[k] = cleanSheet_(b);
+    });
+    var out = { sheets: merged, t: Date.now() };
+    var text = JSON.stringify(out);
+    if (text.length > 45000) fail_('Too much data to save. Delete unused sheets and try again.');
+    if (p) updateRow_('Progress', p._row, { data: text, updated: out.t });
+    else appendObj_('Progress', { email: email, data: text, updated: out.t });
+    return { data: out };
+  });
+}
+
+function cleanSheet_(s) {
+  var checked = {};
+  Object.keys(s.checked || {}).forEach(function (k) { if (/^[A-Za-z0-9_]{1,40}$/.test(k)) checked[k] = 1; });
+  var q = s.quiz || {}, topics = {};
+  Object.keys(q.topics || {}).forEach(function (k) {
+    var x = q.topics[k];
+    if (/^[A-Za-z0-9_]{1,30}$/.test(k) && x) topics[k] = { c: Number(x.c) || 0, n: Number(x.n) || 0 };
+  });
+  var hist = (Array.isArray(q.hist) ? q.hist : []).slice(-10).map(function (h) { return { s: Number(h.s) || 0, t: Number(h.t) || 0, at: Number(h.at) || 0 }; });
+  return {
+    name: String(s.name || '').slice(0, 60),
+    checked: checked,
+    t: Number(s.t) || 0,
+    quiz: { runs: Number(q.runs) || 0, best: Number(q.best) || 0, last: q.last ? { s: Number(q.last.s) || 0, t: Number(q.last.t) || 0, at: Number(q.last.at) || 0 } : null, topics: topics, hist: hist, calc: { c: Number((q.calc || {}).c) || 0, n: Number((q.calc || {}).n) || 0 } },
+    del: !!s.del
+  };
+}
+
+function listProgress_() {
+  var names = {};
+  rows_('Users').forEach(function (u) { names[u.email] = u.name; });
+  return rows_('Progress').map(function (p) {
+    var d = { sheets: {} };
+    try { d = JSON.parse(p.data); } catch (e) {}
+    return { email: p.email, name: names[p.email] || p.email, data: d };
+  });
+}
+
+/* ---------- Special cases ---------- */
+function caseOut_(c) { return { id: String(c.id), title: c.title, mod: Number(c.mod) || 0, details: c.details, createdAt: Number(c.createdAt) || 0, updatedAt: Number(c.updatedAt) || 0 }; }
+
+function saveCase_(item) {
+  var title = String(item.title || '').trim().slice(0, 120);
+  if (!title) fail_('Add a title first.');
+  var mod = Math.max(0, Math.min(18, Number(item.mod) || 0));
+  var details = String(item.details || '').slice(0, 3000);
+  return withLock_(function () {
+    var now = Date.now();
+    var ex = item.id ? findRow_('SpecialCases', 'id', String(item.id)) : null;
+    if (ex) updateRow_('SpecialCases', ex._row, { title: title, mod: mod, details: details, updatedAt: now });
+    else appendObj_('SpecialCases', { id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 6), title: title, mod: mod, details: details, createdAt: now, updatedAt: now });
+    return {};
+  });
+}
+
+/* ---------- Settings ---------- */
+function readSettings_() {
+  var out = {};
+  rows_('Settings').forEach(function (s) { out[s.key] = String(s.value); });
+  return out;
+}
+
+function setSetting_(key, value) {
+  key = String(key || '');
+  value = String(value == null ? '' : value);
+  if (key === 'drive') {
+    if (value && !/^https:\/\/(drive|docs)\.google\.com\/\S+$/i.test(value)) fail_('Use a Google Drive or Docs link.');
+  } else if (key === 'tools') {
+    var list;
+    try { list = JSON.parse(value); } catch (e) { fail_('Tools list is not valid.'); }
+    if (!Array.isArray(list) || list.length > 10) fail_('Tools list is not valid.');
+    list.forEach(function (t) { if (!t || !t.name || (t.url && !/^https:\/\/\S+$/i.test(t.url))) fail_('Each tool needs a name, and links must start with https://'); });
+  } else fail_('Unknown setting.');
+  return withLock_(function () {
+    var ex = findRow_('Settings', 'key', key);
+    if (ex) updateRow_('Settings', ex._row, { value: value });
+    else appendObj_('Settings', { key: key, value: value });
+    return {};
+  });
+}
+
+/* ---------- Users ---------- */
+function addUser_(r) {
+  var email = String(r.email || '').trim().toLowerCase();
+  var name = String(r.name || '').trim().slice(0, 60);
+  var role = r.role === 'admin' ? 'admin' : 'advisor';
+  var pw = String(r.password || '');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail_('Enter a valid email.');
+  if (!allowedEmail_(email)) fail_(DOMAIN_MSG);
+  if (!name) fail_('Enter the name.');
+  if (pw.length < 8) fail_('Use at least 8 characters for the password.');
+  return withLock_(function () {
+    if (findRow_('Users', 'email', email)) fail_('That email already has a login.');
+    insertUser_(email, name, role, pw);
+    return {};
+  });
+}
+
+function resetPassword_(r) {
+  var email = String(r.email || '').trim().toLowerCase(), pw = String(r.password || '');
+  if (pw.length < 8) fail_('Use at least 8 characters for the password.');
+  return withLock_(function () {
+    var u = findRow_('Users', 'email', email);
+    if (!u) fail_('User not found.');
+    var salt = Utilities.getUuid();
+    updateRow_('Users', u._row, Object.assign(pwFields_(pw), { mustChange: true, failed: 0, lockUntil: '' }));
+    deleteWhere_('Sessions', 'email', email);
+    return {};
+  });
+}
+
+function setActive_(me, r) {
+  var email = String(r.email || '').trim().toLowerCase();
+  if (email === me.email) fail_('You cannot deactivate your own login.');
+  return withLock_(function () {
+    var u = findRow_('Users', 'email', email);
+    if (!u) fail_('User not found.');
+    updateRow_('Users', u._row, { active: !!r.active });
+    if (!r.active) deleteWhere_('Sessions', 'email', email);
+    return {};
+  });
+}
+
+function insertUser_(email, name, role, pw) {
+  var salt = Utilities.getUuid();
+  appendObj_('Users', Object.assign(pwFields_(pw), { email: email, name: name, role: role, active: true, mustChange: true, failed: 0, lockUntil: '', created: Date.now() }));
+}
+
+function pub_(u) { return { email: u.email, name: u.name, role: u.role, mustChange: truthy_(u.mustChange) }; }
+function userOut_(u) {
+  var ll = u.lastLogin instanceof Date ? u.lastLogin.getTime() : (Number(u.lastLogin) || 0);
+  return { email: u.email, name: u.name, role: u.role, active: truthy_(u.active), pending: u.status === 'pending', mustChange: truthy_(u.mustChange), created: Number(u.created) || 0, lastLogin: ll };
+}
+
+/* ---------- Helpers ---------- */
+/* Passwords are stored as plain text in the "password" column (by request).
+   Older rows that only have a hash still work until their password is next set. */
+function checkPw_(u, pw) {
+  if (String(u.password == null ? '' : u.password) !== '') return String(u.password) === pw;
+  return !!u.hash && hash_(u.salt, pw) === u.hash;
+}
+// The leading apostrophe keeps passwords like 00123456 as text in the sheet.
+function pwFields_(pw) { return { password: "'" + pw, salt: '', hash: '' }; }
+
+function hash_(salt, pw) {
+  var d = '';
+  for (var i = 0; i < HASH_ROUNDS; i++) {
+    d = hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, d + '|' + salt + '|' + pw, Utilities.Charset.UTF_8));
+  }
+  return d;
+}
+function hex_(bytes) { return bytes.map(function (b) { var v = (b < 0 ? b + 256 : b).toString(16); return v.length < 2 ? '0' + v : v; }).join(''); }
+function tempPassword_() {
+  var c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789', s = '';
+  var raw = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+  for (var i = 0; i < 12; i++) s += c[parseInt(raw.substr(i * 2, 2), 16) % c.length];
+  return s;
+}
+function truthy_(v) { return v === true || v === 'TRUE' || v === 'true' || v === 1; }
+function fail_(msg, code) { var e = new Error(msg); e.code = code || ''; throw e; }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function withLock_(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+function sheet_(n) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(n);
+  if (!sh) fail_('The ' + n + ' tab is missing. Run setup() first.');
+  return sh;
+}
+function rows_(n) {
+  var v = sheet_(n).getDataRange().getValues(), head = v[0] || [], out = [];
+  for (var i = 1; i < v.length; i++) {
+    var o = { _row: i + 1 };
+    for (var j = 0; j < head.length; j++) o[head[j]] = v[i][j];
+    out.push(o);
+  }
+  return out;
+}
+function findRow_(n, col, val) {
+  var all = rows_(n);
+  for (var i = 0; i < all.length; i++) if (String(all[i][col]) === String(val)) return all[i];
+  return null;
+}
+// Text that looks like a formula is stored as plain text.
+function cell_(v) { return (typeof v === 'string' && /^[=+\-@]/.test(v)) ? "'" + v : v; }
+function appendObj_(n, o) { sheet_(n).appendRow(TABS[n].map(function (h) { return cell_(o[h] === undefined ? '' : o[h]); })); }
+function updateRow_(n, row, o) {
+  var sh = sheet_(n), head = TABS[n];
+  Object.keys(o).forEach(function (k) { var c = head.indexOf(k); if (c > -1) sh.getRange(row, c + 1).setValue(cell_(o[k])); });
+}
+function deleteWhere_(n, col, val) {
+  var sh = sheet_(n), all = rows_(n);
+  for (var i = all.length - 1; i >= 0; i--) if (String(all[i][col]) === String(val)) sh.deleteRow(all[i]._row);
+}
+function purgeSessions_() {
+  var sh = sheet_('Sessions'), all = rows_('Sessions'), now = Date.now();
+  for (var i = all.length - 1; i >= 0; i--) if (Number(all[i].expires) < now) sh.deleteRow(all[i]._row);
+}

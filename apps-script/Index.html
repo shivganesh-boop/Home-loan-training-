@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OwnWard | Advisor Training</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cpath d='M44 102H8V56c14 0 24-12 36-26' fill='none' stroke='%230A1D3B' stroke-width='10'/%3E%3Cpath d='M51 102V32c8-10 18-10 26 0 7 9 11 24 20 24v46z' fill='none' stroke='%237E9BB4' stroke-width='10'/%3E%3Crect x='60' y='44' width='9' height='50' fill='%230A1D3B'/%3E%3Crect x='47' y='4' width='12' height='12' transform='rotate(45 53 10)' fill='%23E18025'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0A1D3B;--n80:#3B4A62;--n60:#6C7789;--n20:#CED2D8;--n10:#E6E8EB;--steel:#7E9BB4;--s40:#CBD7E1;--s20:#E5EBF0;--s10:#F2F5F8;--orange:#E18025;--sand:#E6D9C3;--sand30:#F8F4ED;--ivory:#F6F2EA;--teal:#1E5B63;--t15:#DDE6E8;--sage:#9DB5A4;--sage30:#E2E9E4;--stone:#5E6B78;--clay:#A65A3F;--clay15:#F2E6E2;--clay30:#E4CEC5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font:400 16px/1.55 Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.lab{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hl{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-style:italic}
+
+/* Brand strip */
+.brand{background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bwrap{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap}
+.lockup{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+.gate{height:34px;width:auto;display:block}
+.wm{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.6rem;line-height:1;letter-spacing:-.01em;position:relative;padding-right:11px;white-space:nowrap}
+.wm i{font-style:italic;letter-spacing:-.02em}
+.wm .jw{position:absolute;right:0;top:-1px;width:7px;height:7px;background:var(--orange);transform:rotate(45deg)}
+.toolsnav{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.toolsnav a,.toolsnav span{color:var(--s40);text-decoration:none;font-size:.86rem;font-weight:700;padding:7px 12px;border-radius:8px;white-space:nowrap}
+.toolsnav a:hover{background:var(--n80);color:#fff}
+.toolsnav [aria-current="page"]{background:var(--n80);color:#fff}
+.toolsnav .off{opacity:.5;cursor:default}
+.who{display:flex;align-items:center;gap:10px;font-size:.85rem;margin-left:auto;flex-wrap:wrap}
+.who b{font-weight:700}
+.rolechip{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--steel);color:var(--s40);border-radius:99px;padding:1px 8px}
+.lnk.lt{color:var(--s40)}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--steel)}
+.btn.ghost:hover:not(:disabled){background:var(--n80)}
+.bwrap{padding-top:16px;padding-bottom:14px}
+.bbar{border-top:1px solid var(--n80)}
+.bbwrap{max-width:1180px;margin:0 auto;padding:12px 20px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sblab{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--s40)}
+.bbar select{font:inherit;font-size:.92rem;font-weight:700;padding:8px 10px;border:1.5px solid var(--steel);border-radius:8px;background:var(--n80);color:#fff;min-width:220px;max-width:320px}
+.bbar select:disabled{opacity:.6}
+.bbar .btn.lt{background:#fff;color:var(--navy);border-color:#fff}
+.bbar .btn.lt:hover:not(:disabled){background:var(--s40)}
+.bbar .btn:disabled{opacity:.5}
+#sync{font-size:.8rem;color:var(--s40);margin-left:auto;min-height:1.2em}
+
+/* Login */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lpanel{background:var(--navy);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.lpanel .gate{height:44px}.lpanel .wm{font-size:2.1rem;padding-right:13px}.lpanel .wm .jw{width:9px;height:9px}
+.lpanel h1{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:300;line-height:1.15;letter-spacing:-.01em;margin:0;max-width:16ch}
+.lpanel p{color:var(--s40);margin:14px 0 0;max-width:42ch}
+.lstats{display:flex;gap:12px;flex-wrap:wrap}
+.lstats div{border-top:1px solid var(--n80);padding-top:10px;min-width:120px}
+.lstats b{display:block;font-size:1.4rem;font-weight:300}
+.lstats span{font-size:.8rem;color:var(--s40)}
+.lform{display:grid;place-items:center;padding:40px 24px;background:var(--ivory)}
+.lcard{width:100%;max-width:380px;background:#fff;border:1px solid var(--n20);border-radius:12px;padding:28px}
+.lcard h2{font-size:1.5rem;font-weight:300;margin:0 0 4px}
+.lcard label{display:block;font-size:.82rem;color:var(--stone);margin:14px 0 4px}
+.lcard input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--n20);border-radius:8px;color:var(--navy)}
+.lcard input:focus,.nsin:focus,.fcard input:focus,.fcard textarea:focus{outline:2px solid var(--steel);outline-offset:1px}
+.lcard .btn{width:100%;margin-top:18px;padding:11px 14px}
+.lcard .small{font-size:.82rem;color:var(--stone);margin:14px 0 0}
+.pvbox{margin-top:18px;border-top:1px solid var(--n10);padding-top:14px}
+.pvbox .row{margin-top:8px}.pvbox .btn{width:auto;margin:0;flex:1}
+
+/* App layout */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1180px;margin:0 auto;padding:24px 20px calc(60px + env(safe-area-inset-bottom,0px));align-items:start}
+.side{position:sticky;top:16px;background:var(--navy);color:#fff;border-radius:12px;padding:22px 20px;text-align:center}
+.side .lab{color:var(--s40);margin-bottom:10px}
+.side svg{width:164px;height:164px;display:block;margin:0 auto 10px}
+.side b{display:block;font-size:1.05rem;font-weight:700;margin-bottom:2px}
+#psub{display:block;color:var(--s40);font-size:.85rem;line-height:1.45}
+.leg{display:flex;justify-content:center;gap:14px;margin:12px 0 16px;font-size:.8rem;color:var(--s40)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#qhint{display:block;margin-top:8px;font-size:.78rem;color:var(--s40)}
+h1{font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:300;letter-spacing:-.01em;line-height:1.15;margin:0 0 6px}
+.sub{color:var(--stone);margin:0}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.top>div:first-child{flex:1 1 320px;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-left:auto;flex:0 1 auto}
+.tools select{font:inherit;font-size:.9rem;font-weight:700;padding:8px 10px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);min-width:190px;max-width:260px}
+.btn{font:inherit;font-size:.9rem;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover:not(:disabled){background:var(--s20)}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.pri:hover:not(:disabled){background:var(--n80)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:3px 10px;font-size:.8rem}
+.btn.danger{color:var(--clay);border-color:var(--clay)}
+.side .btn.pri{width:100%;background:#fff;color:var(--navy);border-color:#fff}
+.side .btn.pri:hover:not(:disabled){background:var(--s40)}
+.side .btn.pri:disabled{background:var(--n80);color:var(--s40);border-color:var(--n80);opacity:1}
+.shrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0;font-size:.9rem}
+.shrow .lab{color:var(--stone)}
+.vid{display:inline-flex;gap:7px;align-items:center}
+.vid svg{width:11px;height:11px;fill:currentColor}
+.lnk{font:inherit;font-size:.82rem;font-weight:700;background:none;border:0;color:var(--teal);cursor:pointer;padding:0;text-decoration:underline}
+.lnk.danger{color:var(--clay)}
+.note{background:var(--sand30);border:1px solid var(--sand);border-radius:10px;padding:12px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note span{flex:1;min-width:200px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--n20);margin-bottom:20px;overflow-x:auto}
+.tab{font:inherit;font-size:.92rem;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--stone);padding:9px 14px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.flow a{background:var(--s20);color:var(--navy);text-decoration:none;font-size:.82rem;padding:4px 11px;border-radius:99px}
+.flow a:hover{background:var(--s40)}
+.mod{background:#fff;border:1px solid var(--n20);border-radius:10px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:16px}
+.mod h2{margin:0 0 4px;font-size:1.2rem;font-weight:700;display:flex;gap:12px;align-items:center}
+.n{background:var(--navy);color:#fff;min-width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:.82rem;font-weight:700;flex:none}
+.mod>p{margin:0 0 8px;color:var(--stone);font-size:.9rem}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:8px 0;list-style:none;margin-left:-20px}
+li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+li input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--teal);cursor:pointer}
+li input:disabled{cursor:not-allowed}
+li.done label{color:var(--stone);text-decoration:line-through}
+.cnt{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--stone);white-space:nowrap}
+h3{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 2px;color:var(--teal)}
+.q{border-left:3px solid var(--teal);padding-left:12px;color:var(--stone);font-size:.9rem;margin-top:12px}
+.ph{font-size:1.25rem;font-weight:700;margin:0 0 4px}
+.hint{color:var(--stone);font-size:.9rem;margin:0 0 16px}
+.fcard{background:var(--s10);border:1px solid var(--s40);border-radius:10px;padding:14px 16px;margin:10px 0 14px}
+.fcard label{display:block;font-size:.8rem;color:var(--stone);margin:10px 0 3px}
+.fcard input,.fcard select,.fcard textarea,#scSearch,.nsin{font:inherit;font-size:.92rem;width:100%;padding:8px 10px;border:1px solid var(--n20);border-radius:8px;background:#fff;color:var(--navy)}
+.fcard textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+#scSearch{margin:6px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.cs{margin:12px 0}
+.cs label{align-items:flex-start}
+.cs .body{flex:1;min-width:0}
+.cs .ttl{font-weight:700;overflow-wrap:anywhere}
+.cs .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--stone);margin:2px 0 4px}
+.cs p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+.chip{background:var(--s20);color:var(--navy);border-radius:99px;padding:1px 9px}
+.msg{color:var(--stone);padding:16px;text-align:center;border:1px dashed var(--n20);border-radius:10px;margin-top:10px}
+.err{color:var(--clay);font-size:.85rem}
+.ok{color:var(--teal);font-size:.85rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--s10);border:1px solid var(--s40);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:1.6rem;font-weight:300;line-height:1.2}
+.stat span{color:var(--stone);font-size:.8rem}
+.tw{overflow-x:auto;border:1px solid var(--n20);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:.88rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--n10);vertical-align:middle}
+th{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700}
+tr:last-child td{border-bottom:0}
+td .sm2{display:block;color:var(--stone);font-size:.78rem}
+.pb{display:flex;align-items:center;gap:8px;min-width:130px}
+.pb i{display:block;height:7px;border-radius:9px;background:var(--n10);flex:1;overflow:hidden}
+.pb i s{display:block;height:100%;background:var(--teal)}
+.heat{display:flex;gap:2px}
+.heat u{display:block;width:8px;height:18px;border-radius:2px;background:var(--teal);text-decoration:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar select{font:inherit;font-size:.88rem;padding:7px 9px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:center;margin-top:8px}
+.trow input{font:inherit;font-size:.9rem;padding:7px 9px;border:1px solid var(--n20);border-radius:8px;width:100%}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--s20)}
+.pill.off{background:var(--clay15);color:var(--clay)}
+.pill.wait{background:var(--sand);color:var(--navy)}
+.pill.adm{background:var(--navy);color:#fff}
+
+/* Dialogs and quiz */
+.ov{position:fixed;inset:0;background:rgba(10,29,59,.6);z-index:50;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.qcard{background:#fff;color:var(--navy);border-radius:12px;width:100%;max-width:640px;padding:24px 24px 20px;max-height:100%;overflow-y:auto}
+.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.82rem;color:var(--stone);margin-bottom:6px}
+.qbar{height:5px;border-radius:9px;background:var(--n10);overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.qmod{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+.qq{font-size:1.08rem;font-weight:700;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;background:#fff;color:var(--navy);border:1.5px solid var(--n20);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--teal);background:var(--sage30)}
+.opt.bad{border-color:var(--clay);background:var(--clay15)}
+.fbx{border-radius:10px;padding:12px 14px;margin-top:6px;font-size:.92rem}
+.fbx.good{background:var(--sage30);border:1px solid var(--sage)}
+.fbx.miss{background:var(--clay15);border:1px solid var(--clay30)}
+.fbx h4{margin:8px 0 2px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.fbx h4:first-child{margin-top:0}
+.fbx p{margin:0}
+.res{text-align:center;padding:6px 0}
+.res .big{font-size:2.6rem;font-weight:300;color:var(--navy);line-height:1.1}
+.rev{text-align:left;margin:12px 0;font-size:.9rem}
+.rev details{border:1px solid var(--n20);border-radius:10px;padding:10px 12px;margin:8px 0}
+.rev summary{cursor:pointer;font-weight:700}
+.rev .fbx{margin-top:10px}
+.nsl{display:block;font-size:.8rem;color:var(--stone);margin:12px 0 4px}
+@media (max-width:820px){
+ .login{grid-template-columns:1fr}
+ .lpanel{padding:32px 24px}
+ .lstats{display:none}
+ .bwrap{padding:10px 16px}
+ .toolsnav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}
+ .app{grid-template-columns:1fr;gap:14px;padding-top:0}
+ .side{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 16px;margin:0 -20px;border-radius:0 0 12px 12px}
+ .side .lab{display:none}
+ .side svg{width:58px;height:58px;margin:0;flex:none}
+ .side .stx{flex:1;min-width:0}
+ .side b{font-size:.95rem}
+ #psub,.leg,#qhint{display:none}
+ .side .btn.pri{width:auto;flex:none;padding:8px 12px}
+ .mod{scroll-margin-top:100px}
+ .bbar select{min-width:0;flex:1 1 160px}
+ #sync{margin-left:0;flex-basis:100%}
+ .trow{grid-template-columns:1fr}
+}
+</style></head><body>
+
+<!-- OwnWard gate mark. Drawn to match the brand guide; replace with the master SVG artwork when available. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="gateRev" viewBox="0 0 100 110"><path d="M44 102H8V56c14 0 24-12 36-26" fill="none" stroke="#fff" stroke-width="10"/><path d="M51 102V32c8-10 18-10 26 0 7 9 11 24 20 24v46z" fill="none" stroke="#7E9BB4" stroke-width="10"/><rect x="60" y="44" width="9" height="50" fill="#fff"/><rect x="47" y="4" width="12" height="12" transform="rotate(45 53 10)" fill="#E18025"/></symbol>
+</svg>
+
+
+<!-- Sign in -->
+<section class="login" id="login" hidden>
+ <div class="lpanel">
+  <div class="lockup"><svg class="gate" viewBox="0 0 100 110" role="img" aria-label="OwnWard"><use href="#gateRev"/></svg><span class="wm">Own<i>Ward</i><span class="jw"></span></span></div>
+  <div><h1>One partner for your <span class="hl">entire</span> home finance journey.</h1>
+  <p>Advisor training: the curriculum, your progress, quizzes and special cases, in one place.</p></div>
+  <div class="lstats"><div><b>750+</b><span>families</span></div><div><b>₹2,500+ Cr</b><span>under advisory</span></div><div><b>Zerodha</b><span>backed by</span></div></div>
+ </div>
+ <div class="lform">
+  <form class="lcard" id="loginForm" novalidate>
+   <h2>Sign in</h2>
+   <p class="sub" style="font-size:.9rem">Use the email and password your admin gave you.</p>
+   <label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="username" placeholder="name@thefinancialist.co" required>
+   <label for="lgPw">Password</label><input id="lgPw" type="password" autocomplete="current-password" required>
+   <div class="err" id="lgErr" role="alert" style="margin-top:10px"></div>
+   <button class="btn pri" id="lgBtn" type="submit">Sign in</button>
+   <p class="small">Forgot your password? Ask an admin to reset it.</p>
+   <p class="small">New here? <button class="lnk" type="button" id="toSignup">Create your login</button></p>
+   <div class="pvbox" id="pvBox" hidden>
+    <p class="small" style="margin:0"><b>Demo mode.</b> This copy is not connected to the Google Sheet; anything you do is saved in this browser only. Open as:</p>
+    <div class="row"><button class="btn" type="button" id="pvAdmin">Admin</button><button class="btn" type="button" id="pvAdv">Advisor</button></div>
+   </div>
+  </form>
+  <form class="lcard" id="signupForm" novalidate hidden>
+   <h2>Create your login</h2>
+   <p class="sub" style="font-size:.9rem">Use your @thefinancialist.co work email. Other email addresses cannot use this site.</p>
+   <label for="suName">Full name</label><input id="suName" type="text" autocomplete="name" maxlength="60" required>
+   <label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" maxlength="120" placeholder="name@thefinancialist.co" required>
+   <label for="suPw">Password (at least 8 characters)</label><input id="suPw" type="password" autocomplete="new-password" maxlength="100" required>
+   <label for="suPw2">Repeat password</label><input id="suPw2" type="password" autocomplete="new-password" maxlength="100" required>
+   <div class="err" id="suErr" role="alert" style="margin-top:10px"></div>
+   <button class="btn pri" id="suBtn" type="submit">Create login</button>
+   <p class="small">Already have a login? <button class="lnk" type="button" id="toLogin">Sign in</button></p>
+  </form>
+  <div class="lcard" id="suDone" hidden>
+   <h2>Request sent</h2>
+   <p class="sub" style="font-size:.95rem;margin-top:8px">Thank you. An admin will approve your login shortly. You can sign in with your email and password once it is approved.</p>
+   <button class="btn pri" type="button" id="suBack" style="margin-top:18px">Back to sign in</button>
+  </div>
+ </div>
+</section>
+
+<!-- Signed in -->
+<div id="shell" hidden>
+<header class="brand">
+ <div class="bwrap">
+  <a class="lockup" href="#" id="homeLink" aria-label="OwnWard Advisor Training home"><svg class="gate" viewBox="0 0 100 110" aria-hidden="true"><use href="#gateRev"/></svg><span class="wm">Own<i>Ward</i><span class="jw"></span></span></a>
+  <nav class="toolsnav" id="toolsNav" aria-label="OwnWard tools"></nav>
+  <div class="who"><span><b id="whoName"></b> <span class="rolechip" id="whoRole"></span></span><button class="lnk lt" id="pwBtn" type="button">Change password</button><button class="btn sm ghost" id="outBtn" type="button">Sign out</button></div>
+ </div>
+ <div class="bbar"><div class="bbwrap">
+  <label class="sblab" for="sheetSel">Sheet</label><select id="sheetSel" aria-label="Choose a sheet"></select>
+  <button class="btn ghost" id="newBtn" type="button">New Sheet</button>
+  <a class="btn ghost vid" id="vidBtn" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1h4l4 7h-4zM4 1L0 8l2 3.5L6 4.5zM2.6 11.5h8.4L9 8H4.6z" transform="scale(.92)"/></svg>Drive</a>
+  <button class="btn lt" id="pdfBtn" type="button">Download PDF</button>
+  <span id="sync" role="status"></span>
+ </div></div>
+</header>
+
+<div class="app">
+<aside class="side" id="side" aria-label="Overall progress">
+<div class="lab">Progress</div>
+<svg viewBox="0 0 42 42" role="img" aria-label="Percentage of topics clear"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#3B4A62" stroke-width="5"/><circle id="parc" cx="21" cy="21" r="15.9155" fill="none" stroke="#E18025" stroke-width="5" stroke-dasharray="0 100" transform="rotate(-90 21 21)" style="transition:stroke-dasharray .3s"/><text id="ppct" x="21" y="23.4" text-anchor="middle" font-size="8" font-weight="300" fill="#fff" font-family="Lato,system-ui,sans-serif">0%</text></svg>
+<div class="stx"><b id="ptxt">0% of topics clear</b><span id="psub"></span>
+<div class="leg"><span><i style="background:#E18025"></i><span id="lgc">0%</span> clear</span><span><i style="background:#3B4A62"></i><span id="lgt">100%</span> to learn</span></div></div>
+<div><button class="btn pri" id="quizBtn" type="button" disabled>Take quiz</button><span id="qhint">Tick topics to unlock the quiz</span></div>
+</aside>
+<main>
+<header class="top">
+<div><h1>Home Loan Advisor <span class="hl">Training</span></h1><p class="sub">The learning flow for new advisors, in order, from Communication to Glossary.</p>
+<div class="shrow" id="shRow" hidden><span class="lab">Sheet</span><b id="shName"></b><button class="lnk" id="shRen" type="button">Rename</button><button class="lnk danger" id="shDel" type="button">Delete</button></div></div>
+</header>
+<div class="note" id="note" hidden><span id="noteTx"></span><button class="btn sm" id="noteBtn" type="button"></button></div>
+<div class="tabs" role="tablist" id="tabs" hidden>
+<button class="tab" role="tab" id="tabTeam" aria-selected="false" type="button">Team overview</button>
+<button class="tab" role="tab" id="tabCur" aria-selected="true" type="button">Curriculum</button>
+<button class="tab" role="tab" id="tabUsers" aria-selected="false" type="button">Users</button>
+<button class="tab" role="tab" id="tabSet" aria-selected="false" type="button">Settings</button>
+<button class="tab" role="tab" id="tabDrive" aria-selected="false" type="button">Training Drive</button>
+</div>
+
+<section class="panel" id="p-cur">
+<nav class="flow">
+<a href="#m1">1 Communication</a><a href="#m2">2 Eligibility</a><a href="#m3">3 Property</a><a href="#m4">4 Tech</a><a href="#m5">5 Rate grid</a><a href="#m6">6 Documents</a><a href="#m7">7 Verification</a><a href="#m8">8 Loan flow</a><a href="#m9">9 Bankers</a><a href="#m10">10 OwnWard</a><a href="#m11">11 Reports</a><a href="#m12">12 Tax</a><a href="#m13">13 Compliance</a><a href="#m14">14 Ethics</a><a href="#m15">15 Loan mechanics</a><a href="#m16">16 Commission</a><a href="#m17">17 Glossary</a><a href="#m18">18 Special cases</a>
+</nav>
+
+<section class="mod" id="m1" data-m="1"><h2><span class="n">1</span><span class="t">Communication</span></h2><p>Foundation, learnt first and practised throughout.</p>
+<ul><li data-id="tone">Tone, how we advise, how we speak to clients, what we look at</li>
+<li data-id="etiquette">Etiquette: offline, online, WhatsApp and calls, each in detail</li>
+<li data-id="practice">Practice: call practice and how to reply to the client</li>
+<li data-id="sop">SOP: every call should have a flow</li></ul>
+<h3>Call SOP basics</h3>
+<ul><li data-id="tenure1">Tenure is not relevant to the first conversation</li>
+<li data-id="cibil1">Ask CIBIL and EMIs</li>
+<li data-id="employee">For employees of a bank/company: what can we pitch (payback, documentation handled by us)?</li></ul>
+<div class="q">Open question to check: if a loan comes through the employer, must the customer stay for the full tenure, or does the rate change?</div></section>
+<section class="mod" id="m2" data-m="2"><h2><span class="n">2</span><span class="t">Eligibility</span></h2><p>The first technical skill.</p><ul><li data-id="elig">How eligibility is calculated</li><li data-id="cre">CRE concept</li></ul><h3>Structuring</h3>
+<ul><li data-id="amount">Loan amount (an extension of LTV and eligibility)</li><li data-id="structuring">Loan structuring and property structuring</li>
+<li data-id="split">Ownership split: who gets how much, to maximise exemption</li>
+<li data-id="preagr">Pre-agreement vs post-agreement</li><li data-id="jointco">Joint ownership vs co-ownership</li>
+<li data-id="tdsroute">If the split is not mentioned in the agreement: TDS plus down-payment route</li>
+<li data-id="splitdone">If already mentioned: just complete the process</li></ul></section>
+<section class="mod" id="m3" data-m="3"><h2><span class="n">3</span><span class="t">Property</span></h2>
+<ul><li data-id="legal">Ownership, legal report and technical report</li><li data-id="rera">RERA and the approvals involved</li><li data-id="occc">OC/CC and mortgage creation</li><li data-id="cersai">CERSAI</li><li data-id="sarfaesi">SARFAESI</li></ul></section>
+<section class="mod" id="m4" data-m="4"><h2><span class="n">4</span><span class="t">How to Use Tech</span></h2><p>Demo and training for the whole team.</p>
+<ul><li data-id="tech">Internal side, client side and website: how everything works</li>
+<li data-id="calc">Calculators: how to use, how to make, how to present</li></ul></section>
+<section class="mod" id="m5" data-m="5"><h2><span class="n">5</span><span class="t">Rate Grid</span></h2><ul><li data-id="grid">Understanding the rate grid</li><li data-id="bankpick">Which bank, and the suggestions that follow</li></ul></section>
+<section class="mod" id="m6" data-m="6"><h2><span class="n">6</span><span class="t">List of Documents</span></h2>
+<ul><li data-id="docwhy">What each document is and why it is taken, so you can answer the customer</li>
+<li data-id="docspecial">Special cases and special requests from customers</li>
+<li data-id="docextra">Bankers asking for extra documents that are not usually asked: why it happens and what to do</li></ul></section>
+<section class="mod" id="m7" data-m="7"><h2><span class="n">7</span><span class="t">Verification</span></h2><ul><li data-id="verify">How to verify each document</li><li data-id="lookfor">What to look for in every document</li></ul></section>
+<section class="mod" id="m8" data-m="8"><h2><span class="n">8</span><span class="t">Flow of the Loan and Documents</span></h2>
+<ul><li data-id="flow">Stage by stage: documents, login, legal, technical, sanction, document signing</li>
+<li data-id="status">Knowing where a case stands, so you can guide the customer when they ask</li></ul></section>
+<section class="mod" id="m9" data-m="9"><h2><span class="n">9</span><span class="t">Banker Relationships</span></h2>
+<ul><li data-id="bk1">What bankers are incentivised by and what they want</li>
+<li data-id="bk2">What to do if they stop responding</li>
+<li data-id="bk3">How to judge whether a banker is really interested in your case</li>
+<li data-id="bk4">Bankers who boast or promise, then do not deliver</li></ul></section>
+<section class="mod" id="m10" data-m="10"><h2><span class="n">10</span><span class="t">OwnWard Context</span></h2>
+<ul><li data-id="brand">The brand and why we exist</li><li data-id="whom">Whom we cater to</li><li data-id="whatwedo">What all we do</li></ul></section>
+<section class="mod" id="m11" data-m="11"><h2><span class="n">11</span><span class="t">Reports</span></h2>
+<h3>Builder report</h3>
+<ul><li data-id="br1">How we make it and what the customer gets</li><li data-id="br2">How to make it yourself</li><li data-id="br3">How to deploy and show it</li></ul>
+<h3>Legal agreement report</h3>
+<ul><li data-id="lr1">How to present the checked output</li><li data-id="lr2">Common questions that can come up, and learning the answers</li></ul></section>
+<section class="mod" id="m12" data-m="12"><h2><span class="n">12</span><span class="t">Tax Advice</span></h2><p>The major advisory area.</p>
+<h3>Tax component</h3>
+<ul><li data-id="tax1">Rent and interest, savings, capital gains</li><li data-id="tax2">Sections 54 and 54F</li><li data-id="tax3">Basic tax calculation, and long-term holding periods (12 vs 24 months by asset type)</li>
+<li data-id="tax4">Cost step-up (sell and rebuy the same portfolio to raise cost price)</li>
+<li data-id="tax5">Capital gain harvesting across spouses</li></ul>
+</section>
+<section class="mod" id="m13" data-m="13"><h2><span class="n">13</span><span class="t">Compliance</span></h2>
+<ul><li data-id="tds">TDS deduction: the ratio in which TDS is paid is what the tax department reads as ownership</li>
+<li data-id="dpratio">Down payment made in the same ratio as supporting evidence</li>
+<li data-id="tdsres">TDS on purchase: resident vs non-resident seller</li>
+<li data-id="itr">Whether the person files ITR</li>
+<li data-id="lockin">Dates and lock-ins: 54/54F funds cannot be diverted, and the house must be held for 3 years or the benefit is reversed</li></ul></section>
+<section class="mod" id="m14" data-m="14"><h2><span class="n">14</span><span class="t">Ethics</span></h2>
+<ul><li data-id="ethics">What we do and what we don't</li><li data-id="binder">Review the existing ethics binder and add any missing points or terms</li></ul></section>
+<section class="mod" id="m15" data-m="15"><h2><span class="n">15</span><span class="t">Mechanics of Each Loan</span></h2>
+<h3>Loan against property (LAP)</h3>
+<ul><li data-id="lap">What happens, rates, and the extra checks involved</li></ul>
+<h3>Balance transfer (BT)</h3>
+<ul><li data-id="btwhen">What happens, and above all when to do it</li>
+<li data-id="btmetrics">Three deciding metrics: difference in rate (bps), tenure, and amount left</li>
+<li data-id="btcost">Savings must outweigh the processing fee, login fee, fresh legal and technical work, re-submitted income proof, and customer effort</li>
+<li data-id="sqbias">Status quo bias: customers resist change even when savings exist</li></ul></section>
+<section class="mod" id="m16" data-m="16"><h2><span class="n">16</span><span class="t">Commission and Money Matters</span></h2>
+<ul><li data-id="commission">Commission, clawback and TDS</li></ul></section>
+<section class="mod" id="m17" data-m="17"><h2><span class="n">17</span><span class="t">Glossary</span></h2>
+<ul><li data-id="glossary">All technical terms used across the training, in one place</li><li data-id="glossgrow">Keep growing it as new points come up</li></ul></section>
+
+<section class="mod" id="m18" data-m="18" data-dyn="1"><h2><span class="n">18</span><span class="t">Special Cases</span></h2>
+<p>Unusual situations and how to handle them. Tick each one once you understand it.</p>
+<div id="scForm"></div>
+<input id="scSearch" type="search" placeholder="Search special cases" aria-label="Search special cases">
+<ul id="scList"></ul>
+<div id="scMsg"></div></section>
+</section>
+
+<section class="panel" id="p-team" hidden>
+<h2 class="ph">Team overview</h2>
+<p class="hint">Every sheet your advisors have created. Only admins can see this tab. Use View to open one sheet in full.</p>
+<div id="teamBody"></div>
+</section>
+
+<section class="panel" id="p-users" hidden>
+<h2 class="ph">Users</h2>
+<p class="hint">Create a login for each person. Share the temporary password with them directly; they set their own password at first sign-in.</p>
+<div id="usersBody"></div>
+</section>
+
+<section class="panel" id="p-drive" hidden>
+<h2 class="ph">Training Drive</h2>
+<p class="hint">Recordings, documents and reference material for the training, in one shared Google Drive folder.</p>
+<div id="driveBody"></div>
+</section>
+
+<section class="panel" id="p-set" hidden>
+<h2 class="ph">Settings</h2>
+<div id="setBody"></div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="ov" id="qz" hidden role="dialog" aria-modal="true" aria-labelledby="qq"><div class="qcard" id="qbody"></div></div>
+<div class="ov" id="nsm" hidden role="dialog" aria-modal="true" aria-labelledby="nst"><div class="qcard" id="nsb" style="max-width:440px"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   CONFIG: paste the Google Apps Script web app URL here (see DEPLOY.md).
+   Leave it empty to run in preview mode (saved in this browser only).
+   ===================================================================== */
+var API_URL='https://script.google.com/a/macros/thefinancialist.co/s/AKfycbwQDnIUaC_3cVr78KmQIFTRHV3yQ1t3Lcj4fRCk2bIsuDfbc-48QaYCsTxHv8uW9-6g/exec';
+
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function step(a,b,s){return a+s*ri(0,Math.floor((b-a)/s));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function r2(x){return Math.round(x*100)/100;}
+function inr(n){n=Math.round(n);var s=String(Math.abs(n)),l=s.slice(-3),r=s.slice(0,-3);if(r)l=','+l;r=r.replace(/\B(?=(\d{2})+(?!\d))/g,',');return (n<0?'-':'')+'₹'+r+l;}
+function lc(n){return n>=1e7?'₹'+(n/1e7).toFixed(2)+' crore':'₹'+(n/1e5).toFixed(2)+' lakh';}
+
+/* ---------- Static checkboxes (modules 1 to 17) ---------- */
+var keyOf={},ptext={},MN={18:'Special Cases'},boxes=[],seen={},keyById={},modById={},textById={};
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'k'+(h>>>0).toString(36);}
+var MODS=$$('.mod:not([data-dyn])');
+MODS.forEach(function(mod){
+ var m=+mod.dataset.m;keyOf[m]=[];ptext[m]=[];MN[m]=$('.t',mod).textContent;
+ $$('li',mod).forEach(function(li){
+  var txt=li.textContent.trim(),k=hash(txt);seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='_'+seen[k];
+  keyOf[m].push(k);ptext[m].push(txt);
+  if(li.dataset.id){keyById[li.dataset.id]=k;modById[li.dataset.id]=m;textById[li.dataset.id]=txt;}
+  var cb=document.createElement('input');cb.type='checkbox';cb.dataset.k=k;
+  var lab=document.createElement('label');
+  while(li.firstChild)lab.appendChild(li.firstChild);
+  lab.insertBefore(cb,lab.firstChild);li.appendChild(lab);
+  boxes.push(cb);
+  cb.addEventListener('change',function(){tick(k,cb.checked);});
+ });
+ $('h2',mod).appendChild(el('span','cnt'));
+});
+$('#m18 h2').appendChild(el('span','cnt'));
+var MIDS=Object.keys(keyOf).map(Number).sort(function(a,b){return a-b;});
+var ALLKEYS=[];MIDS.forEach(function(m){ALLKEYS=ALLKEYS.concat(keyOf[m]);});
+var TOPIC_IDS=Object.keys(keyById);
+/* Quiz content from the training sessions links to the nearest syllabus pointer. */
+var ALIAS={foir:'elig',tenure:'elig',ltv:'amount',chain:'legal',bldgage:'legal',ltvbanks:'bankpick',ucdocs:'docwhy',saldocs:'docwhy',index2:'lookfor',parallel:'flow',private:'flow',lrd:'lap',npa:'glossary'};
+function canon(t){return ALIAS[t]||t;}
+Object.keys(ALIAS).forEach(function(a){var t=ALIAS[a];keyById[a]=keyById[t];modById[a]=modById[t];textById[a]=textById[t];});
+
+/* =====================================================================
+   QUIZ BANK
+   Each question: t = topic id (data-id on a pointer), q = question,
+   a = right answer, w = [[wrong answer, why it is wrong], ...],
+   e = how the right answer is worked out.
+   Generators (GEN) build a fresh numeric case on every run.
+   ===================================================================== */
+var QB=[];
+function Q(t,q,a,w,e){QB.push({t:t,q:q,a:a,w:w,e:e});}
+
+/* Module 1: Communication */
+Q('tone','A client opens the call with: "Just get me the lowest rate in the market." Which reply fits how OwnWard advises?',
+ 'The bank sets the rate from your CIBIL and profile. We compare lenders on total cost and approval fit, then show you the numbers.',
+ [['We guarantee you the lowest rate in the market.','We cannot guarantee a rate. The bank prices it on CIBIL and profile, so this is a promise we cannot keep.'],
+  ['Rates are rising fast, so we should lock something in today.','This is false urgency, which the OwnWard voice rules out.'],
+  ['We usually get you 150 bps lower than anyone else.','An invented number and a broker-style pitch. We never quote figures we cannot show.']],
+ 'We should sound like a CA or CFA sitting on the client\'s side: number first, plain consequence, no hype. The rate itself is CIBIL-based, so the value we add is comparing lenders on total cost and fit.');
+Q('tone','Which client message follows the OwnWard voice?',
+ 'Your EMI would be ₹52,400, about 38% of your take-home pay. That still leaves room for your SIPs.',
+ [['Hurry! Rates are rising fast. Lock in your dream home today!','False urgency and hype.'],
+  ['Your file is stuck because the bank is being difficult.','Us-versus-them framing, which the voice never uses.'],
+  ['Great news, your loan is basically done, nothing to worry about at all!','Overpromises before sanction and gives no number.']],
+ 'Always: say the number first, then the plain consequence, in plain and warm language. Never: false urgency, hype, us-versus-them framing, em dashes or invented statistics.');
+Q('cibil1','On the first call, which pair of questions should you not skip?',
+ 'The client\'s CIBIL score and any EMIs already running',
+ [['Preferred tenure and preferred bank','Tenure is not relevant to the first conversation, and the bank is our recommendation, not the opening question.'],
+  ['The builder\'s company financials and RERA number','These come later, in the Builder Confidence Report.'],
+  ['Which bank pays us the highest payout','The payout is the same across banks and is never part of the client conversation.']],
+ 'CIBIL drives the rate, and running EMIs reduce the 65% FOIR capacity. Together they tell you early whether the client is eligible, and for roughly how much.');
+Q('employee','A client works at a company with a bank tie-up. Why would they still come through us?',
+ 'We handle documentation and coordination end to end, compare the whole lender panel, and can offer a payback they would not get going direct',
+ [['Because we can get a rate below the bank\'s card rate','The rate is the bank\'s decision, based on CIBIL. We do not promise below-card rates.'],
+  ['Because employer tie-ups cannot cover home loans','Not true. Tie-ups exist; our value is the service around the loan.'],
+  ['Because the bank charges them a higher processing fee if they go direct','The client\'s costs are the same whether they come through us or go direct.']],
+ 'The pitch is the service and the payback, never a better rate or lower fees than going direct, since those are the same either way.');
+Q('practice','A client asks a question on WhatsApp that you are not sure about. What is the right reply?',
+ 'Tell them you will confirm with the bank or the team and come back by a stated time, then do it',
+ [['Give your best guess so the client is not kept waiting','A wrong answer costs more trust than a short wait.'],
+  ['Leave it unanswered until you know','Silence breaks the follow-through the client expects.'],
+  ['Forward the client\'s question to the banker as it is','Questions to bankers are framed by us, not forwarded raw.']],
+ 'Warm in follow-through, formal in standards: a clear time to come back, then keep the promise.');
+
+/* Module 2: Eligibility */
+Q('elig','Loan eligibility depends on three things. Which set is right?',
+ 'Income through FOIR, rate through CIBIL, and tenure through age',
+ [['Property value, LTV and stamp duty','These are the property side, checked after income eligibility.'],
+  ['Salary, designation and company size','Designation and company size do not enter the eligibility formula.'],
+  ['CIBIL, processing fee and LTV','Processing fee is a cost, not an input to eligibility.']],
+ 'EMI capacity (65% of income less running EMIs), the CIBIL-based rate and the age-based tenure go into the PV function to give the loan amount. The property side (owners, seller, valuation, LTV) is checked next.');
+Q('elig','A 25-year-old salaried client is eligible for about ₹6.5 crore on income. The under-construction flat costs about ₹1.96 crore. Why will the bank not lend ₹6.5 crore?',
+ 'The loan is also capped by LTV on the property value; income eligibility is only the limit on the income side',
+ [['Because a 25-year-old cannot get a 30-year tenure','He can: 30 years was used in this case.'],
+  ['Because under-construction loans are capped at ₹2 crore','There is no fixed cap like this; the limit comes from LTV.'],
+  ['Because FOIR for young clients is 50%','FOIR stays 65% at PSU banks.']],
+ 'The loan is the lower of what income supports and what LTV on the property allows. In the live case he asked for ₹1.25 crore, about 63% LTV, inside the 75% limit.');
+Q('elig','A father pays the EMI. The grandfather is also an owner of the property. How is tenure decided?',
+ 'On the father\'s age, with the grandfather only as a co-applicant',
+ [['On the grandfather\'s age, because he is the eldest owner','The person repaying drives tenure; the grandfather is a co-applicant.'],
+  ['The grandfather must be removed from ownership first','Every owner must come on the loan; he does not have to be removed.'],
+  ['Tenure is fixed at 30 years for family loans','There is no family rule; tenure follows the paying borrower\'s age.']],
+ 'Every owner must come on the loan, and their ages matter. When the father repays, tenure follows his age.');
+Q('cre','Why does a bank price a client\'s third home as CRE (Commercial Real Estate)?',
+ 'Nobody lives in three homes, so the bank assumes the third is let out for income and prices it as a commercial asset',
+ [['Because PSU banks cannot lend on more than two homes','They can lend; they price the third as CRE.'],
+  ['Because CRE only applies when the property is a shop or office','Here a residential flat is treated as CRE because it is the third property.'],
+  ['Because CIBIL drops after two home loans','CIBIL is not the reason. The reason is the assumed rental use.']],
+ 'Home loans are the cheapest loans because the government wants people to own a home. That support covers a first and a second home. A third is treated as an investment, so the rate is higher.');
+Q('cre','A client owns property 1 alone (old loan fully repaid) and property 2 with his wife and son (running ICICI loan). He now needs ₹70 lakh for property 3. How do you treat it?',
+ 'As a third property, so most banks treat it as CRE. Check where he falls in the ROI grid',
+ [['As a second home, because the first loan is repaid','Banks count properties owned, not loans running. Repaying the loan does not remove the property.'],
+  ['As a first home, because property 2 is mainly in his wife\'s and son\'s names','The family\'s existing properties and loans show in CIBIL and CERSAI.'],
+  ['As a normal home loan, since CRE only starts above ₹1 crore','There is no amount threshold for CRE.']],
+ 'Both earlier loans show in CIBIL and CERSAI, so the bank sees the earlier properties. In the live case the recommendation was Axis Bank at a minimum ROI of 7.75%.');
+Q('cre','Where will you see in writing that CRE applies to a case?','In the in-principle sanction',
+ [['In Index II','Index II records the registered transaction, not the bank\'s terms.'],
+  ['In the builder\'s cost sheet','The cost sheet shows price and payment schedule only.'],
+  ['In the client\'s Form 16','Form 16 is an income document.']],
+ 'The in-principle sanction states, for example, "if this is your third home, CRE is applicable". Read it fully for every case.');
+Q('ltv','Why do banks stop at 75% of market value on a resale flat?',
+ 'If the loan turns NPA, recovery takes time and money (about 6 months or more), and the 25% margin protects the bank from loss',
+ [['Because all home loans are capped at 75%','Under-construction and builder cases can go up to 90% of agreement value.'],
+  ['Because resale flats have no OC','Resale flats usually have an OC; that is not the reason.'],
+  ['Because the seller keeps 25% as profit','The margin protects the bank, not the seller.']],
+ '30 days unpaid: SMA-1. 60 days: SMA-2. 90 days: NPA. Then legal notices go out and the property may go to an ARC. The margin covers that time and cost.');
+Q('ltv','For which property type does market value usually not limit the LTV?','Under construction',
+ [['Resale','Resale is capped at the lower of 90% of agreement value or 75% of market value.'],
+  ['Ready to move in from the builder','Ready to move in also considers market value.'],
+  ['Ready to move in from a seller','Same rule as resale.']],
+ 'Possession comes 2 to 3 years later, so market value is not the limiting factor. State the 75%/90% rule on the call as soon as you know the client is buying resale or ready to move in.');
+Q('split','She holds ₹5 crore of mutual funds bought for ₹1 crore. He holds ₹7 crore bought for ₹5 crore. They are buying a home. To save the most tax, whose share should be maximised first?',
+ 'Hers, because her capital gain (₹4 crore) is larger than his (₹2 crore)',
+ [['His, because his holding is larger','The saving comes from the gain, not the size of the holding.'],
+  ['Neither, always split 50:50','A fixed split ignores where the gain sits.'],
+  ['Whoever earns the higher salary','Salary does not decide the capital gains saving.']],
+ 'Gain is value minus cost: hers 5 - 1 = ₹4 crore, his 7 - 5 = ₹2 crore. The larger gain gives the larger saving, provided her gain is big enough to matter for tax.');
+Q('jointco','Two people own a flat. One dies. In which case does the whole flat pass to the survivor?','Joint ownership',
+ [['Co-ownership with a defined split','In co-ownership, the deceased\'s share goes to their successor.'],
+  ['Both, it always goes to the survivor','Only joint ownership works this way.'],
+  ['Neither, it goes to the bank until probate','The bank does not take ownership.']],
+ 'Joint ownership passes the whole property to the surviving owner. Co-ownership has defined shares that pass to each owner\'s successors.');
+Q('tdsroute','The agreement is signed and does not mention the ownership split. How can you still set a tax-efficient split?',
+ 'Pay TDS in the chosen ratio from each PAN and route the down payment in the same ratio',
+ [['Ask the builder to amend the registered agreement','A registered agreement is not changed for this.'],
+  ['Nothing can be done after signing','When the split is not mentioned, the TDS route still works.'],
+  ['Write the split into the loan sanction letter','The tax department does not read ownership from the sanction letter.']],
+ 'The tax department reads ownership from the TDS each PAN pays. A down payment in the same ratio is the supporting evidence.');
+Q('preagr','A couple has not signed the agreement yet. What does that allow you to do?',
+ 'Decide the best ownership split now, before it is fixed in the agreement',
+ [['Nothing, the builder decides the split','The buyers decide; the builder records it.'],
+  ['Only change the loan amount','The ownership split is the main lever here.'],
+  ['Skip TDS, since the agreement is not signed','TDS still applies on purchase.']],
+ 'Pre-agreement, set the split that maximises the exemption. Post-agreement, it may already be fixed, and if so you just complete the process.');
+
+/* Module 3: Property */
+Q('chain','On a resale flat, which document most easily shows the chain from the builder to the current seller?','The share certificate, front and back',
+ [['Index II of the current sale','Index II covers one registered transaction only.'],
+  ['The latest property tax bill','It shows who pays tax now, not the chain.'],
+  ['The Occupancy Certificate','The OC is about the building, not ownership.']],
+ 'The share certificate names the first owner and later owners and shows the society is registered. If none is issued yet, the flat is still with the builder and a builder NOC is needed.');
+Q('chain','The registered owner has died without a will, leaving two sons and a daughter. One son will sell. What must happen?',
+ 'The other son and the daughter (and their descendants) give up their shares by a registered release deed, or the public notice route is used',
+ [['The eldest son inherits by default and can sell alone','Without a will, all legal heirs own equal shares.'],
+  ['The society can transfer it to whichever child lives there','The society cannot override legal heirs.'],
+  ['Only the daughter needs to sign, since sons inherit automatically','All three children inherit equally.']],
+ 'Legal heirs own equally by default. A release deed has to cover all of them and their sons and daughters. Without one, the bank can still lend through the public notice route.');
+Q('chain','There is no release deed. What does the bank need before it lends?',
+ 'Newspaper cutouts of the public notice (one local-language paper, one English) and the advocate\'s no-claim certificate',
+ [['A sworn affidavit from the seller alone','An affidavit does not replace the notice route.'],
+  ['A fresh share certificate from the society','The society cannot settle heirs\' rights.'],
+  ['An NOC from the municipal corporation','The municipality is not involved in heirship.']],
+ 'The lawyer publishes the notice, a 14-day cooling period follows, and if no one objects the advocate issues a no-claim certificate. Build the extra 14 days into the client\'s timeline.');
+Q('bldgage','How do you find a resale building\'s age?','From the OC date and the possession letter',
+ [['From the share certificate date','Societies can register 2 to 3 years late, so this understates the age.'],
+  ['From the latest society maintenance bill','The bill says nothing about construction.'],
+  ['From the seller\'s purchase agreement date','The seller may have bought years after construction.']],
+ 'Ask the age in the call questionnaire, then confirm it from the OC date and the possession letter, because building age can cut the tenure.');
+Q('occc','For an under-construction property, which approval do you ask for?','The CC and the approved plan; the OC only comes when the project is complete',
+ [['The OC, since every bank needs it before disbursal','No OC exists yet for an under-construction project.'],
+  ['Only the RERA certificate','RERA is checked, but the CC and plan are still needed.'],
+  ['The society share certificate','The society does not exist yet.']],
+ 'The CC (commencement certificate) allows construction to start. The OC confirms the finished building matches the plan and is fit to occupy.');
+Q('cersai','Before lending, how does a bank see that the client\'s existing flat is already mortgaged to another lender?','A CERSAI search, where lenders register their charge on a property',
+ [['From the Index II of the new purchase','Index II of the new deal says nothing about other properties.'],
+  ['From the RERA website','RERA covers projects, not individual mortgages.'],
+  ['From the client\'s Form 16','An income document.']],
+ 'CERSAI is the central registry of security interests. Existing loans show there and in CIBIL.');
+Q('sarfaesi','A borrower stops paying. What does SARFAESI let the bank do?',
+ 'After due notice, enforce its security and take possession of the property without first going to court',
+ [['Waive the loan after one year','There is no waiver; the point is recovery.'],
+  ['Cut the interest rate to help the borrower','Not a SARFAESI power.'],
+  ['Move the loan to any bank it chooses','Not what the Act does.']],
+ 'SARFAESI is what makes the property real security, and recovery still takes time. That is why banks keep a margin below market value.');
+
+/* Module 5: Rate grid */
+Q('ltvbanks','A client needs a 63% LTV loan. Central Bank of India offers 7.25%, but only with a female owner, and there is none. What next?',
+ 'Move to another 75% LTV bank such as Punjab National Bank or Indian Bank',
+ [['Book Central Bank at 7.25% anyway','Without female ownership that rate does not apply.'],
+  ['Go straight to HDFC or SBI','Those are for 90% LTV needs; at 63% the 75% banks come first.'],
+  ['Tell the client 63% LTV is not possible','63% is well inside the 75% banks\' limit.']],
+ '75% LTV banks: PNB, Central Bank of India and Indian Bank. For 90% LTV: Bank of Baroda and Bank of India first, then HDFC and SBI.');
+Q('ltvbanks','A client needs 90% of agreement value. Where do you start?','Bank of Baroda and Bank of India, then HDFC and SBI',
+ [['Punjab National Bank, Central Bank and Indian Bank','These are the 75% LTV banks.'],
+  ['Any private bank, even if the builder has no APF','Private banks will not take the case without APF.'],
+  ['Nowhere, 90% is never given','90% of agreement value is possible at these banks.']],
+ 'Match the LTV need to the right bank group first, then compare rate and total cost within it.');
+
+/* Module 6: Documents */
+Q('ucdocs','For an under-construction flat, which document tells the bank how much to disburse right now?','The builder\'s demand letter',
+ [['The allotment letter','It confirms the flat is allotted against the token, not the current amount due.'],
+  ['The cost sheet','It shows the full payment schedule, not the current demand.'],
+  ['The draft sale agreement','A template with blanks; it has no current amount.']],
+ 'The builder raises a demand as each stage (plinth, floors) is done. The client pays their share, then the bank pays the rest against the demand letter.');
+Q('ucdocs','A client has just booked an under-construction flat. Why is there no registered agreement yet, and what do you take instead?',
+ 'The builder has not yet registered a deed for this buyer and unit, so take the draft sale agreement and the allotment letter',
+ [['Because RERA bans agreements before the OC','Agreements are registered before the OC, just later in the process.'],
+  ['Because the bank registers it after sanction','The buyer and builder register it, not the bank.'],
+  ['Take the Index II instead','There is no Index II without a registered agreement.']],
+ 'The allotment letter confirms the flat is held for the buyer against a token (for example ₹5 lakh). The builder cannot give it to anyone else unless payment is missed.');
+Q('saldocs','Which salaried document set is right?','Salary slips, 1 year of bank statements, KYC (Aadhaar, PAN, photo) and 2 years of Form 16, Parts A and B',
+ [['Salary slips, 6 months of bank statements and 1 year of Form 16 Part A','Bank statements cover 1 year, and Form 16 covers 2 years with both parts.'],
+  ['Salary slips and Form 16 only; KYC comes later','KYC is part of the core set.'],
+  ['3 years of ITR and audited accounts','That is a self-employed set.']],
+ 'Some employers issue Part A and Part B separately. Both are required.');
+Q('saldocs','What does Form 16 Part A show that Part B does not?','The company\'s TAN, the client\'s PAN, and quarterly salary and tax deducted',
+ [['The break-up of salary and allowances','That is Part B.'],
+  ['The standard deduction and taxable amount','That is Part B.'],
+  ['The client\'s bank balance','Neither part shows this.']],
+ 'Part A: deductor details and quarterly TDS. Part B: salary break-up, allowances, standard deduction, taxable amount and tax.');
+Q('docwhy','A client lives in a rented flat. Why do you ask for the rental agreement?','The electricity bill is in the owner\'s name, so it cannot prove where the client lives',
+ [['To add the rent to the client\'s income','Paying rent is not income.'],
+  ['Because rent is deducted under FOIR','Rent is not counted as a fixed obligation here.'],
+  ['To check the landlord\'s CIBIL','The landlord is not part of the loan.']],
+ 'Every document answers a question. Here the question is where the client lives.');
+Q('docwhy','Why do you check agreement value plus GST on an under-construction cost sheet?','Because banks lend on that value',
+ [['Because GST is refunded to the buyer','GST on the flat is not refunded.'],
+  ['Because stamp duty is charged on the GST','Stamp duty is on the agreement value.'],
+  ['Because the builder\'s financials are in the cost sheet','The cost sheet is separate from company financials.']],
+ 'LTV is applied to the value the bank lends on, so read the whole cost sheet, every page and the T&Cs.');
+Q('docwhy','A salary slip shows a joining date 14 months ago; the client changed jobs. What do you check, and why?',
+ 'Total work experience across employers, from Form 16 and salary credits from different employers, because PSU banks need 3 years',
+ [['Nothing, only the current employer matters','PSU banks look at total experience of at least 3 years.'],
+  ['Only the old company\'s appointment letter','Form 16 and bank credits are what show it.'],
+  ['Reject the case, 14 months is too short','Total experience may still be over 3 years.']],
+ 'A job change shows up as salary credits from different employers in the bank statement, and Form 16 supports it.');
+Q('docwhy','A bank statement shows ₹22,000 going to another bank on the 7th of every month. What does it mean for eligibility?',
+ 'Probably a running EMI, which has to be deducted from the 65% FOIR capacity',
+ [['Nothing, only EMIs on the CIBIL report count','Check it; it may be an EMI that changes the capacity.'],
+  ['It is a SIP, so add it to income','Outflows are never income.'],
+  ['It means salary is credited on the 7th','Salary is a credit, not a debit.']],
+ 'From the bank statement, check how regularly salary comes in, whether any EMI is running, and whether a down payment was made.');
+
+/* Module 7: Verification */
+Q('index2','Which of these will you not find on an Index II?','The loan amount',
+ [['The agreement value','Index II shows it.'],
+  ['The government\'s ready reckoner value','Index II shows it.'],
+  ['Stamp duty and registration paid','Index II shows them.']],
+ 'Index II shows seller and buyer, area, agreement date and value, the government valuation, and stamp duty and registration. Not the loan.');
+Q('index2','A stamped agreement shows 66 pages. The PDF the client sent has 71. What does it tell you?',
+ 'Pages have been added to the PDF, so check it against the stamped page count before relying on it',
+ [['Nothing, page counts never matter','Comparing them tells you whether the document is complete.'],
+  ['The bank rejects agreements over 70 pages','There is no such rule.'],
+  ['The property is under construction','Page count has nothing to do with construction status.']],
+ 'The stamped page count is the reference. Anything extra in the PDF needs explaining.');
+
+/* Module 8: Loan flow */
+Q('flow','What is the right order at a government bank?',
+ 'Documents, in-principle sanction, legal, valuation, due diligence, branch to regional office, final sanction, disbursement',
+ [['In-principle sanction, documents, final sanction, legal, valuation, disbursement','Final sanction comes after legal, valuation and due diligence.'],
+  ['Login fee, PD, soft approval, legal, sanction','That is the private bank flow.'],
+  ['Legal, documents, in-principle sanction, disbursement, valuation','Valuation comes before sanction and disbursement.']],
+ 'Knowing the order lets you tell the client exactly where the case stands and what comes next.');
+Q('flow','After final sanction, the loan amount lands in the buyer\'s own account. What has gone wrong?',
+ 'Home loan money goes to the seller, never the buyer; money to the buyer would be a different product (LAP)',
+ [['Nothing, buyers usually receive it','Disbursement is always to the seller.'],
+  ['Only that the buyer must pay GST on it','Not the issue.'],
+  ['The bank skipped the valuation','Unrelated to who receives the money.']],
+ 'For under construction, the bank also needs an architect letter for the stage and an email from the client before it pays the seller.');
+Q('flow','The client says the flat is worth ₹2.4 crore. The bank\'s valuer says ₹2.1 crore. What does the bank use?','₹2.1 crore, the empanelled valuer\'s figure based on nearby rates',
+ [['₹2.4 crore, because the client knows the market','The bank never accepts the client\'s stated value.'],
+  ['The average, ₹2.25 crore','There is no averaging.'],
+  ['The agreement value, whatever the valuation says','On resale, market value caps the LTV.']],
+ 'Valuation is done by the bank\'s empanelled valuer, comparing nearby rates. On resale it feeds the 75% of market value cap.');
+Q('flow','What is an in-principle sanction at a government bank?','A desktop check of income and CIBIL with a rate by grade; not an actual sanction',
+ [['The final sanction, which only needs signing','Legal, valuation and due diligence are still pending.'],
+  ['The bank agreeing to waive legal checks','Nothing is waived.'],
+  ['A step private banks also follow','Private banks do not issue one.']],
+ 'Read it fully: conditions such as CRE are written there.');
+Q('status','The client asks why the bank visited their office and called HR. What do you explain?',
+ 'It is the bank\'s due diligence (DDR): it confirms employment at the office and checks the home',
+ [['The bank suspects fraud on this case','DDR is standard, not a sign of suspicion.'],
+  ['The bank is doing the legal check','Legal is done by the bank\'s advocate on the property papers.'],
+  ['The valuer is checking the office property','The valuer values the property being bought.']],
+ 'Legal, valuation, technical and DDR reports go from the branch to the regional office (RBC), then the final sanction follows.');
+Q('parallel','Which statement about a moratorium is right?',
+ 'Only for under construction and only at government banks; the client pays interest on the disbursed amount until full disbursement',
+ [['Private banks offer longer moratoriums than PSU banks','Private banks do not offer it.'],
+  ['The client pays nothing during the moratorium','Interest on the amount disbursed is still paid.'],
+  ['It is available on resale flats too','Only for under construction.']],
+ 'Example: possession due in 2028, so the bank may give 24 months. Full EMI starts once the whole loan is disbursed.');
+Q('parallel','After the final sanction, the government bank asks 5 or 6 questions. What do you do?',
+ 'Confirm each answer (EMI date, moratorium and so on) with the client, then give it to the bank so it appears in the final sanction',
+ [['Answer them yourself to save the client time','These are the client\'s choices; confirm with them.'],
+  ['Ignore them, they are optional','They go into the final sanction.'],
+  ['Forward the bank\'s email to the client without context','We explain and confirm; we do not just forward.']],
+ 'Questions such as a suitable EMI date and any moratorium change the client\'s cash flow, so the client decides.');
+Q('private','The builder cannot provide APF. A client prefers HDFC. What do you do?',
+ 'Explain that the private bank will not take the case without APF, and recommend a government bank',
+ [['Log in at HDFC anyway and ask for an exception','Without APF they will not entertain it, and the client loses the login fee.'],
+  ['Ask the client to get APF from the builder\'s bank','APF is the project\'s approval with that lender; the client cannot arrange it.'],
+  ['Use an HDFC in-principle sanction to get around APF','Private banks do not issue in-principle sanctions.']],
+ 'APF is the key gate at private banks, and it differs bank to bank. Check it before choosing the lender.');
+Q('private','How does a private bank\'s process differ from a government bank\'s?',
+ 'It checks the client\'s financials first (login, PD, credit) and does legal and technical only after a soft approval',
+ [['It issues an in-principle sanction first, like PSU banks','Private banks do not give one.'],
+  ['It does legal and technical first, then income','That is the government bank order.'],
+  ['It skips valuation','Legal, technical and valuation still happen, after soft approval.']],
+ 'Private: login fee, PD, post-PD queries, credit assessment and soft approval, then legal, technical and valuation, then an email that the bank is agreeable, then the processing fee and the sanction.');
+Q('private','A private banker says the client has soft approval. The client asks for it in writing. What do you say?',
+ 'Soft approval is never given in writing; the bank emails that it is agreeable later, and the sanction follows once the processing fee is paid',
+ [['Forward the banker\'s WhatsApp as the approval','It is not a sanction and should not be shown as one.'],
+  ['Ask the banker for a soft approval letter','No such letter exists.'],
+  ['Tell them the loan is sanctioned','Legal, technical and valuation are still pending.']],
+ 'Transparency: tell the client exactly where the case stands, including what is not done yet.');
+Q('private','How is the personal discussion (PD) done for a salaried client at a private bank?','By a tele-call',
+ [['At the client\'s office with HR','That describes a government bank\'s due diligence visit.'],
+  ['Always at the residence','Residence or business visits are for self-employed clients.'],
+  ['There is no PD for salaried clients','There is, by phone.']],
+ 'PD covers income and the property. We receive the follow-up queries, never the banker\'s questionnaire.');
+
+/* Module 9: Bankers */
+Q('bk4','A banker has promised the sanction "tomorrow" for two weeks. What is the best move?',
+ 'Judge whether the banker is really working the case, and line up an alternative lender without telling the client it is done',
+ [['Keep telling the client it will come tomorrow','Passing on a promise you cannot verify breaks trust.'],
+  ['Escalate angrily to the branch head','Damages the relationship; judge interest first.'],
+  ['Withdraw the file at once','Premature: first find out where it really stands.']],
+ 'Some bankers promise and do not deliver. Know what they are incentivised by, and whether they are really interested in your case.');
+
+/* Module 10: OwnWard context */
+Q('brand','Why did The Financialist start OwnWard?',
+ 'Buying a home is most clients\' biggest decision, yet brokers, builders and bankers each work for their own outcome first, and no one sat solely on the buyer\'s side',
+ [['To earn bank payouts alongside wealth fees','Not the reason, and the model is built to stay unbiased.'],
+  ['Because home loans are the easiest product to sell','The brand exists to solve a problem, not to push a product.'],
+  ['To lend money directly to home buyers','We do not lend.']],
+ 'Six years and 750+ families in, the pattern was clear: a home is meant to keep people safe, yet the journey to owning one is anything but safe.');
+Q('brand','How should you describe what OwnWard does?','One partner for the whole home buying journey, from the first property check to the last EMI',
+ [['A home loan agency that gets the lowest rate, fast','We do not describe ourselves as a home loan business; fastest and cheapest is what everyone else says.'],
+  ['A builder\'s sales partner','We sit on the buyer\'s side.'],
+  ['A bank\'s sales agent','We advise across a lender panel for the client.']],
+ 'The market only talks about speed and the lowest rate. Our difference is the complete journey.');
+Q('brand','The OwnWard gate has two doors. What do they stand for?','One door is the client\'s and one is ours; neither opens alone',
+ [['The buyer and the builder','We sit on the buyer\'s side, not between buyer and builder.'],
+  ['The bank and the borrower','The second door is ours.'],
+  ['The old home and the new home','Not the meaning.']],
+ 'The orange jewel on top is The Financialist\'s: the same promise, now standing guard over the home.');
+Q('brand','Which facts may you quote about OwnWard?','750+ families, ₹2,500+ crore under advisory, backed by Zerodha',
+ [['10,000+ loans and the fastest approvals in Mumbai','Invented statistics, which the voice forbids.'],
+  ['Partnered with every bank in India','Not true; we work with a lender panel.'],
+  ['Rates 0.5% lower than going direct','Not true; the client\'s cost is the same either way.']],
+ 'Never invent numbers. Use only the figures the brand states.');
+Q('whatwedo','Which is OwnWard\'s service sequence?','Research, Compare, Vet, Coordinate, Monitor',
+ [['Compare, Research, Coordinate, Vet, Monitor','Research (the builder report) comes first.'],
+  ['Research, Vet, Compare, Monitor, Coordinate','Monitoring is last, after disbursement.'],
+  ['Coordinate, Compare, Research, Vet, Monitor','Coordination of documents comes after vetting.']],
+ 'Builder Confidence Report, Profile-fit Lender Comparison, Tax and Legal Vetting, End-to-end Coordination, Ongoing Loan Monitoring.');
+Q('whatwedo','What exactly can you promise a client?',
+ 'The best available terms for their profile from our lender panel, with zero home loan advisory fee; approval and final terms depend on the lender',
+ [['The lowest rate in the market, guaranteed','We compare our panel; the lender decides the rate.'],
+  ['Approval within 4 days','PSU legal alone often takes longer; we never promise this.'],
+  ['A rate below the bank\'s card rate','The rate is the bank\'s decision.']],
+ 'The promise is careful on purpose: a promise we cannot keep breaks trust.');
+Q('whatwedo','In product terms, which layer is the Builder Confidence Report?','Additional (ancillary) product',
+ [['Core product','The core product is getting the loan.'],
+  ['Physical product','Physical is what the client can see and feel: the advisor, WhatsApp groups, visits.'],
+  ['Augmented product','Augmented is a feeling, not a deliverable.']],
+ 'Without it we would still be a loan business, but an undifferentiated one. Ancillary products give the client reasons to stay.');
+Q('whatwedo','What is OwnWard\'s augmented product?','The feeling the client takes away: trust, peace, being looked after like family',
+ [['A smooth end-to-end process','That is the core and physical delivery.'],
+  ['The WhatsApp group we create','That is physical evidence.'],
+  ['The lowest available rate','That is part of the core loan.']],
+ 'Augmentation is always a feeling, never a feature. In a high-involvement, high-impact purchase it drives word of mouth and social proof.');
+Q('whom','A client keeps a builder\'s agent working on the same loan alongside us. What does it show?',
+ 'Switching cost is zero, so the value we add beyond the loan is what keeps a client with us',
+ [['That we should charge a fee to stop it','We charge no advisory fee; the answer is more value.'],
+  ['That the client is breaking a contract','Nothing binds them to us.'],
+  ['That builder agents always get lower rates','Rates depend on the bank and CIBIL, not the channel.']],
+ 'Nothing stops a client walking away, so the plate must be full: builder report, tax, legal, coordination and monitoring.');
+Q('whom','Why does word of mouth work better than ads for OwnWard?',
+ 'Buying a home is high involvement and high impact, so a recommendation from someone in the client\'s own circle (social proof) settles trust early',
+ [['Because ads are not allowed for financial services','Not the reason given.'],
+  ['Because word of mouth is free','Cost is not the reason; trust is.'],
+  ['Because clients never read online reviews','Not the point; social proof from their circle is.']],
+ 'When involvement and impact are both high, social proof from the client\'s own circle outweighs billboards, ads or influencers.');
+
+/* Module 14: Ethics */
+Q('ethics','A client asks: "You say you are unbiased, but banks pay you. How?" What is the honest answer?',
+ 'Our payout is the same percentage whichever bank we use, and your cost is the same whether you come through us or go direct',
+ [['We charge you a fixed fee, so the bank payout does not matter','We charge clients no advisory fee.'],
+  ['Banks are not allowed to pay advisors','They pay a payout after disbursement.'],
+  ['We only accept a payout from the lowest-rate bank','The payout is the same across banks.']],
+ 'Bias can come from two places: a bank paying us more, or the client paying more through us. Neither happens, so the advice can follow the client\'s interest.');
+Q('ethics','What is the difference between honesty and transparency?','Honesty is telling the truth when asked; transparency is telling it even when not asked',
+ [['They mean the same thing','They do not.'],
+  ['Transparency means sharing our payout percentage only','It covers everything: sources, process, timelines, what we earn.'],
+  ['Honesty is for clients, transparency is for banks','Both are for clients.']],
+ 'Example: other agents promise a loan in 4 days. We tell the client up front how long PSU legal really takes.');
+Q('ethics','Which value means "if a loan benefits us more than the client, we do not take it"?','Customer-centricity',
+ [['Professionalism','Professionalism is about being advised by CAs, CFAs and finance professionals.'],
+  ['Delightful delivery','That is checking in years after disbursement.'],
+  ['Simple and complete','That is enough information and time to decide.']],
+ 'The six values: customer-centricity, transparency, integrity, professionalism, simple and complete, delightful delivery.');
+
+/* Module 15: Loan mechanics */
+Q('lrd','Which statement about Lease Rental Discounting is right?','The lease replaces income proof, 65% FOIR is applied to the rent, and tenure is about 15 years',
+ [['It is a home loan on a rented flat at home loan rates','LRD is not a home loan and is mostly for commercial property.'],
+  ['Tenure runs to 30 years like a home loan','About 15 years, some banks 20.'],
+  ['It is unsecured, at about 16% for 3 to 5 years','That describes an unsecured loan, not LRD.']],
+ 'Leases run 3, 5 or 7 years with 5 to 10% yearly escalation. Secured commercial rates start around 8.25%.');
+Q('lap','Why are home loans cheaper than a loan against property?','The government wants people to own homes, so home loans get the lowest rates; LAP, LRD and overdrafts are priced higher',
+ [['Because LAP is unsecured','LAP is secured by property.'],
+  ['Because LAP tenure is always longer','LAP tenure is shorter.'],
+  ['Because home loans have no processing fee','Fees vary by bank.']],
+ 'Money paid to the buyer instead of the seller is LAP, not a home loan.');
+Q('btcost','Which balance transfer costs does the client often forget?','Fresh legal and technical work and re-submitted income proof, on top of processing and login fees',
+ [['Stamp duty on the whole property again','Not a BT cost in this training.'],
+  ['The old bank\'s payout clawback','That is not the client\'s cost.'],
+  ['GST on the outstanding loan','Not a BT cost.']],
+ 'The new bank does not rely on the old bank\'s legal and technical work. The savings must clearly beat all of this, plus the client\'s effort.');
+Q('sqbias','Why is a balance transfer a hard sell even when it saves money?','The savings arrive slowly while the effort is immediate, and people prefer the status quo',
+ [['Because banks rarely approve BTs','Approval is not the issue.'],
+  ['Because the rate always rises after a BT','Not true.'],
+  ['Because a BT is only allowed once','Not true.']],
+ 'In the organ donation example, making donation the default moved sign-ups from about 14% to 70%. Defaults and effort matter.');
+
+/* Modules 12, 13, 16, 17 */
+Q('tax4','How do you describe a cost step-up to a client?','As a cost step-up exercise: selling and buying back the same portfolio to raise the cost price and cut future capital gains',
+ [['As exiting the market','They stay invested in the same portfolio.'],
+  ['As a loan restructuring','Unrelated to the loan.'],
+  ['As a TDS adjustment','Unrelated to TDS.']],
+ 'Frame it as a step-up, not as selling, so the client does not think they are leaving their investments.');
+Q('tds','ABC pays 40% of the TDS and DEF pays 60%. What ownership will the tax department assume?','40:60',
+ [['50:50, since both are on the agreement','The tax department reads the TDS ratio.'],
+  ['Whoever pays the EMI owns 100%','The department cannot see who pays the EMI.'],
+  ['Whatever the sanction letter says','The sanction letter is not used for this.']],
+ 'Route the down payment in the same 40:60 ratio as supporting evidence.');
+Q('lockin','A client used Section 54 for this house and wants to sell after 2 years. What happens?','The exemption is reversed and the tax becomes payable, because the house must be held for 3 years',
+ [['Nothing, the holding period is 1 year','It is 3 years.'],
+  ['They lose only half the benefit','The benefit is reversed.'],
+  ['Nothing, as long as they buy another house within a month','There is no such shortcut.']],
+ '54/54F funds also cannot be diverted to other expenses.');
+Q('commission','How is the bank payout earned?','A fixed percentage of the amount actually disbursed, paid by the bank after disbursement',
+ [['A percentage of the sanctioned amount, paid at sanction','Nothing is paid on sanction alone.'],
+  ['A fee charged to the client at login','The client pays us no advisory fee.'],
+  ['A percentage that varies by bank','It is the same across banks, which keeps the advice unbiased.']],
+ 'If a sanctioned loan is never disbursed, there is no payout.');
+Q('glossary','What do SDR, OCR and SORP stand for?','Stamp Duty and Registration, Own Contribution Receipt, Self-Occupied Residential Property',
+ [['Sanction Disbursement Ratio, Own Credit Rating, Sale Of Resale Property','Not the terms used.'],
+  ['Stamp Duty Rebate, Original Copy Receipt, Society Ownership Registration Paper','Not the terms used.'],
+  ['Standard Deduction Rate, Occupancy Certificate Request, Self-Owned Rental Property','Not the terms used.']],
+ 'Keep adding terms to the glossary as new ones come up.');
+
+/* ---------- Generators: a fresh numeric case on every run ---------- */
+var GEN=[];
+function G(t,fn){GEN.push({t:t,gen:fn});}
+G('foir',function(){
+ var S=step(80000,400000,5000),cap=Math.round(S*0.65),E=step(5000,Math.max(10000,Math.floor(cap*0.4/1000)*1000),1000),c=cap-E;
+ return {q:'A salaried client takes home '+inr(S)+' a month and pays a running car loan EMI of '+inr(E)+'. Using the PSU benchmark, what EMI can a new home loan carry?',
+  a:inr(c),w:[[inr(cap),'This is 65% of income without deducting the running EMI.'],[inr(Math.round((S-E)*0.65)),'The EMI was deducted before applying 65%. Apply 65% to income first, then deduct the EMI.'],[inr(Math.round(S*0.75)-E),'75% is an LTV figure, not the FOIR benchmark. PSU banks use 65%.'],[inr(Math.round(S*0.5)-E),'50% is not the benchmark used here.']],
+  e:'65% of '+inr(S)+' = '+inr(cap)+'. Less the running EMI of '+inr(E)+' = '+inr(c)+' a month for the new loan.'};
+});
+G('tenure',function(){
+ var age=ri(25,45),raw=59-age,T=Math.min(30,raw);
+ return {q:'A '+age+'-year-old salaried client wants the longest tenure possible. By the training rule, what is it?',
+  a:T+' years',w:[[(60-age)+' years','Use retirement at 59, not 60.'],[raw>30?raw+' years':'30 years',raw>30?'Home loans are capped at 30 years.':'30 years is the cap, but age limits it here: 59 minus '+age+'.'],[(T-5)+' years','No 5-year buffer applies to the client\'s age; that buffer is for building age.'],['25 years','25 years is not a fixed standard; it follows age.'],[(T+5)+' years','Tenure runs only to age 59 and never past 30 years.']],
+  e:'Tenure = 59 - '+age+' = '+raw+' years'+(raw>30?', capped at 30 years.':'.')};
+});
+G('elig',function(){
+ var C=step(40000,250000,1000),rate=pick([7.25,7.5,7.75,8,8.25,8.5]),yrs=ri(12,30),n=yrs*12,r=rate/1200,f=(1-Math.pow(1+r,-n))/r,P=C*f,
+  P1=C*(1-Math.pow(1+(rate+1)/1200,-n))/((rate+1)/1200);
+ return {q:'EMI capacity is '+inr(C)+' a month, the CIBIL-based rate is '+rate+'% and the tenure is '+yrs+' years. Roughly what loan does this support?',
+  a:'About '+lc(P),w:[['About '+lc(C*n),'This multiplies the EMI by the months and ignores interest.'],['About '+lc(P*0.65),'This applies 65% FOIR a second time. FOIR is already in the EMI capacity.'],['About '+lc(P1),'This uses a rate 1% higher than the one quoted.'],['About '+lc(C*12*yrs*0.5),'A rule of thumb, not the PV calculation.']],
+  e:'Use the PV function. Monthly rate r = '+rate+'% / 12. Months n = '+yrs+' x 12 = '+n+'. Loan = EMI x (1 - (1 + r)^-n) / r = '+inr(C)+' x '+f.toFixed(2)+' = about '+lc(P)+'.'};
+});
+G('ltv',function(){
+ var AV=step(8e6,3e7,1e5),MV=Math.round(AV*pick([0.85,0.9,0.95,1.05,1.1,1.2,1.25])/1e5)*1e5,a1=0.9*AV,a2=0.75*MV,ans=Math.min(a1,a2);
+ return {q:'Resale flat. Agreement value '+lc(AV)+'; the bank\'s valuation (market value) is '+lc(MV)+'. What is the maximum loan?',
+  a:lc(ans),w:[[lc(Math.max(a1,a2)),'This is the higher of the two limits. The rule takes the lower.'],[lc(0.75*AV),'75% applies to market value, not agreement value.'],[lc(0.9*MV),'90% applies to agreement value, 75% to market value.'],[lc(AV),'No bank lends 100%.']],
+  e:'90% of agreement value = '+lc(a1)+'. 75% of market value = '+lc(a2)+'. The loan is the lower: '+lc(ans)+'.'};
+});
+G('index2',function(){
+ var AV=step(6e6,2.5e7,1e5),o=pick([{d:'a man alone',r:6},{d:'a husband and wife jointly',r:6},{d:'a woman alone',r:5}]),sd=AV*o.r/100,tot=sd+30000;
+ return {q:'Maharashtra. Agreement value '+lc(AV)+'. The flat is bought by '+o.d+'. What are total stamp duty and registration (SDR)?',
+  a:inr(tot),w:[[inr(sd),'This leaves out the fixed ₹30,000 registration.'],[inr(AV*(o.r===6?5:6)/100+30000),o.r===6?'5% applies only when a woman is the sole owner. Male and female together is still 6%.':'A woman as sole owner pays 5%, not 6%.'],[inr(sd+AV*0.01),'Registration here is a fixed ₹30,000, not 1% of the value.'],[inr(AV*(o.r-1)/100+30000),'There is no further 1% discount.']],
+  e:'Stamp duty '+o.r+'% of '+lc(AV)+' = '+inr(sd)+'. Plus registration ₹30,000 = '+inr(tot)+'.'};
+});
+G('parallel',function(){
+ var L=pick([65,75,80,90]),D=step(1e6,6e6,5e4),own=D*(100-L)/100;
+ return {q:'Under construction, the bank lends '+L+'% of agreement value. A builder demand of '+lc(D)+' arrives. How much must the client pay first?',
+  a:inr(own),w:[[inr(D*L/100),'That is the bank\'s share. The client pays the '+(100-L)+'% own contribution.'],[inr(D),'The client pays only the own-contribution share of each demand.'],['Nothing; the bank pays first','The client pays first and shows the transfer; then the bank pays.'],[inr(D*0.2),'The split follows this case\'s LTV, not a fixed 20%.']],
+  e:'Each demand is split in the LTV ratio '+L+':'+(100-L)+'. Client: '+lc(D)+' x '+(100-L)+'% = '+inr(own)+', proven by the OCR. The bank then pays '+inr(D-own)+' to the builder.'};
+});
+G('parallel',function(){
+ var P=step(2e6,8e6,1e5),rate=pick([7.25,7.5,7.75,8,8.5]),d=ri(10,28),days=(30-d)+5,it=P*rate/100*days/365;
+ return {q:'The bank disburses '+lc(P)+' on '+d+' November at '+rate+'%. The EMI date is the 5th. Roughly what does the client pay on 5 December?',
+  a:'About '+inr(it)+': interest for '+days+' days only (pre-EMI)',w:[['About '+inr(P*rate/1200)+': one full month of interest','Interest runs only from '+d+' November to 5 December, '+days+' days, not a full month.'],['The full EMI on '+lc(P),'The full EMI starts from 5 January.'],['Nothing until 5 January','Pre-EMI interest for the broken period is due on 5 December.']],
+  e:lc(P)+' x '+rate+'% x '+days+' / 365 = about '+inr(it)+'. The full EMI on the amount disbursed starts from 5 January.'};
+});
+G('bldgage',function(){
+ var B=ri(26,40),age=ri(25,38),T=Math.min(30,59-age),ten=Math.min(T,55-B);
+ return {q:'Resale flat in a '+B+'-year-old building, at a government bank. The client\'s age allows '+T+' years. What tenure can you offer?',
+  a:ten+' years',w:[[T+' years','Building age also caps tenure at PSU banks: about 55 minus the building\'s age.'],[Math.min(T,60-B)+' years','The 60-year limit is reduced by 5, so use 55 minus building age.'],[Math.max(1,ten-5)+' years','The 5-year reduction is already inside the 55.'],[(60-B)+' years','Use 55, not 60, and never more than the client\'s own limit.'],['30 years','30 years is only the overall cap; check both the age and building limits.'],[(55-B)+' years','That is the building limit alone. The client\'s own limit is lower, so take the lower of the two.'],[Math.max(1,ten-3)+' years','Not a rule taught here. Take the lower of 55 minus building age and the client\'s own limit.']],
+  e:'PSU rule: 60 years less 5 = 55. 55 - '+B+' = '+(55-B)+' years. The client allows '+T+'. Take the lower: '+ten+' years. Private banks differ bank to bank.'};
+});
+G('cre',function(){
+ var base=pick([7.3,7.35,7.4,7.5,7.55,7.6]),b=pick([{n:'Bank of India',x:0.5},{n:'Bank of Baroda',x:0.5},{n:'HDFC',x:0.25}]),alt=b.x===0.5?0.25:0.5;
+ return {q:'A client is buying a third home. '+b.n+' would price a normal home loan for this profile at '+base.toFixed(2)+'%. Using the trainer\'s examples, what rate should you expect?',
+  a:r2(base+b.x).toFixed(2)+'%',w:[[base.toFixed(2)+'%','A third home is CRE, so the normal home loan rate does not apply.'],[r2(base+1).toFixed(2)+'%','0.75% to 1% extra was the example for Central Bank of India, not '+b.n+'.'],[r2(base+alt).toFixed(2)+'%',b.n+' adds '+b.x.toFixed(2)+'%, not '+alt.toFixed(2)+'%.']],
+  e:'Trainer\'s examples of the extra over the home loan rate: Central Bank of India 0.75% to 1%, Bank of India 0.50%, Bank of Baroda 0.50%, HDFC 0.25%. '+base.toFixed(2)+'% + '+b.x.toFixed(2)+'% = '+r2(base+b.x).toFixed(2)+'%. Confirm it in the in-principle sanction.'};
+});
+G('lrd',function(){
+ var R=step(50000,500000,5000);
+ return {q:'A client wants Lease Rental Discounting on a commercial unit let at '+inr(R)+' a month. What EMI capacity will the bank use?',
+  a:inr(R*0.65),w:[[inr(R),'Banks apply 65% FOIR to the rent, not the full rent.'],[inr(R*0.75),'75% is not the FOIR used.'],[inr(R*0.5),'50% is not the FOIR used.']],
+  e:'The lease replaces income proof. 65% of '+inr(R)+' = '+inr(R*0.65)+'. Tenure is about 15 years (some banks 20).'};
+});
+G('npa',function(){
+ var band=pick([[30,59,'SMA-1'],[60,89,'SMA-2'],[90,120,'NPA']]),days=ri(band[0]+2,band[1]-2),
+  why={'SMA-1':'SMA-1 is 30 to 59 days unpaid.','SMA-2':'SMA-2 is 60 to 89 days unpaid.','NPA':'NPA starts at 90 days unpaid.','Not flagged yet':'Any account 30 or more days unpaid is flagged.'};
+ return {q:'A borrower\'s EMI is '+days+' days unpaid. How will the bank classify the account?',
+  a:band[2],w:['SMA-1','SMA-2','NPA','Not flagged yet'].filter(function(x){return x!==band[2];}).map(function(x){return [x,why[x]];}),
+  e:'30 days unpaid: SMA-1. 60 days: SMA-2. 90 days: NPA, after which legal notices and recovery begin. At '+days+' days it is '+band[2]+'.'};
+});
+G('btmetrics',function(){
+ var O=step(3e6,1.5e7,1e5),cur=pick([8.6,8.75,8.9,9,9.15]),neu=r2(cur-pick([0.4,0.5,0.6,0.75,0.9])),diff=r2(cur-neu),cost=Math.round(O*0.005)+25000,mon=O*diff/100/12,m=Math.ceil(cost/mon);
+ return {q:'Outstanding '+lc(O)+' at '+cur+'%. A new lender offers '+neu+'%. Processing, login, legal and technical costs total '+inr(cost)+'. Roughly how many months of savings recover the cost?',
+  a:'About '+m+' months',w:[['About '+Math.ceil(cost/(O*diff/100))+' months','This divides by the yearly saving, which gives years, not months.'],['About '+Math.round(diff*100)+' months','The rate difference in bps is not a number of months.'],['About '+Math.max(1,Math.ceil(cost/(O*cur/100/12)))+' months','This uses the whole current rate instead of the rate difference.'],['About '+Math.ceil(cost/(O/2*diff/100/12))+' months','This uses half the outstanding. For a first estimate, use the full outstanding.'],['About '+(m+12)+' months','An extra year was added. The cost is recovered once the monthly savings add up to it.']],
+  e:'Rate difference = '+cur+' - '+neu+' = '+Math.round(diff*100)+' bps. Monthly saving is about '+lc(O)+' x '+diff.toFixed(2)+'% / 12 = '+inr(mon)+'. '+inr(cost)+' / '+inr(mon)+' = about '+m+' months. Then weigh the remaining tenure and the client\'s effort.'};
+});
+G('btmetrics',function(){
+ var cur=pick([8.4,8.55,8.7,8.85,9.1]),neu=r2(cur-pick([0.35,0.45,0.6,0.65,0.8,0.9])),b=Math.round((cur-neu)*100);
+ return {q:'The client pays '+cur.toFixed(2)+'%. A new lender offers '+neu.toFixed(2)+'%. What is the difference in bps?',
+  a:b+' bps',w:[[(b/10)+' bps','1 bp is 0.01%, so multiply the percentage difference by 100, not 10.'],[(b*10)+' bps','Multiply by 100, not 1,000.'],[((cur-neu)).toFixed(2)+' bps','That is the difference in percent, not in bps.']],
+  e:cur.toFixed(2)+'% - '+neu.toFixed(2)+'% = '+(cur-neu).toFixed(2)+'%. 1% = 100 bps, so '+(cur-neu).toFixed(2)+' x 100 = '+b+' bps.'};
+});
+G('ltvbanks',function(){
+ var V=step(8e6,3e7,1e5),L=Math.round(V*ri(55,89)/100/1e5)*1e5,p=Math.round(L/V*100),
+  g75='Punjab National Bank, Central Bank of India or Indian Bank (75% LTV banks)',g90='Bank of Baroda and Bank of India first, then HDFC and SBI (90% LTV)',ok=p<=75;
+ return {q:'Property value '+lc(V)+'. Loan needed '+lc(L)+'. Which bank group do you start with?',
+  a:ok?g75:g90,w:[[ok?g90:g75,ok?'At '+p+'% LTV the 75% banks already cover it; start there.':'At '+p+'% LTV the 75% banks cannot lend enough.'],['Only private banks: HDFC, Axis, ICICI','Private banks need APF and are not the first stop by LTV.'],['No bank; the loan is above every LTV limit','At '+p+'% LTV the loan is within limits.']],
+  e:'LTV = '+lc(L)+' / '+lc(V)+' = '+p+'%. Up to 75%: PNB, Central Bank of India, Indian Bank. Up to 90%: Bank of Baroda and Bank of India first, then HDFC and SBI.'};
+});
+(function(){var bad=[];QB.concat(GEN).forEach(function(x){if(!keyById[x.t])bad.push(x.t);});if(bad.length)console.warn('Quiz topics with no pointer:',bad);})();
+
+/* =====================================================================
+   API: Google Apps Script backend, or a preview backend in this browser
+   ===================================================================== */
+/* Opened anywhere except the Google web app (for example as a file): demo mode with demo logins, saved in this browser only. */
+var PREVIEW=!/script\.google|googleusercontent/.test(location.hostname),session=null;
+var Mock={
+ k:'ow-preview-v6',
+ db:null,
+ load:function(){
+  try{this.db=JSON.parse(localStorage.getItem(this.k)||'null');}catch(e){this.db=null;}
+  if(!this.db){
+   var now=Date.now();
+   this.db={users:{
+     'demo.admin@thefinancialist.co':{name:'Demo Admin',role:'admin',active:true,created:now},
+     'sample.advisor@thefinancialist.co':{name:'Demo Advisor',role:'advisor',active:true,created:now},
+     'second.sample@thefinancialist.co':{name:'Second Sample',role:'advisor',active:true,created:now}},
+    progress:{},cases:[],
+    settings:{}};
+   var self=this;[['sample.advisor@thefinancialist.co',0.55],['second.sample@thefinancialist.co',0.2]].forEach(function(x){
+    var ch={},tp={};ALLKEYS.forEach(function(k){if(Math.random()<x[1])ch[k]=1;});
+    TOPIC_IDS.forEach(function(t){if(Math.random()<0.6){var n=ri(1,4);tp[t]={n:n,c:Math.min(n,Math.round(n*(x[1]+0.25)*Math.random()*1.6))};}});
+    var hist=[{s:Math.round(x[1]*20),t:22,at:now-5*86400000},{s:Math.round(x[1]*22)+2,t:24,at:now-86400000}];
+    self.db.progress[x[0]]={sheets:{s1:{name:self.db.users[x[0]].name,checked:ch,t:now-ri(1,9)*86400000,quiz:{runs:2,best:Math.round(hist[1].s/24*100),last:hist[1],topics:tp,hist:hist},del:false}},t:now};
+   });
+   this.save();
+  }
+ },
+ save:function(){try{localStorage.setItem(this.k,JSON.stringify(this.db));}catch(e){}},
+ call:function(action,p){
+  var self=this;
+  return new Promise(function(res,rej){setTimeout(function(){try{res(self.handle(action,p||{}));}catch(e){rej(e);}},150);});
+ },
+ handle:function(a,p){
+  if(!this.db)this.load();
+  var d=this.db,me=null;
+  function fail(m,c){var e=new Error(m);e.code=c||'';throw e;}
+  function pub(email){var u=d.users[email];return {email:email,name:u.name,role:u.role,mustChange:false};}
+  if((a==='login'||a==='signup')&&!okDomain(p.email))fail(DOMAIN_MSG);
+  if(a==='login'){var em=String(p.email||'').toLowerCase();if(!d.users[em]||!d.users[em].active)fail('Email or password is incorrect.');if(d.users[em].pending)fail('Your access request is waiting for an admin to approve it. You can sign in once it is approved.');return {token:'preview:'+em,user:pub(em)};}
+  if(a==='signup'){
+   var se=String(p.email||'').trim().toLowerCase(),sn=String(p.name||'').trim();
+   if(!sn)fail('Enter your full name.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(se))fail('Enter a valid email.');if(String(p.password||'').length<8)fail('Use at least 8 characters for the password.');
+   if(d.users[se])fail('That email already has a login. Sign in, or ask an admin to reset your password.');
+   var auto=se.split('@')[1]==='thefinancialist.co';
+   d.users[se]={name:sn,role:'advisor',active:true,pending:!auto,created:Date.now()};this.save();
+   return auto?{token:'preview:'+se,user:pub(se)}:{pending:true};
+  }
+  var tk=String(p.token||'');if(tk.indexOf('preview:')!==0)fail('Please sign in again.','auth');
+  if(a==='addUser'&&!okDomain(p.email))fail(DOMAIN_MSG);
+  var email=tk.slice(8);if(!d.users[email]||!d.users[email].active||d.users[email].pending)fail('Please sign in again.','auth');
+  me=d.users[email];
+  function admin(){if(me.role!=='admin')fail('Admins only.','forbidden');}
+  switch(a){
+   case 'me':return {user:pub(email)};
+   case 'logout':return {};
+   case 'changePassword':return {};
+   case 'getProgress':return {data:d.progress[email]||{sheets:{}}};
+   case 'saveProgress':var cur=d.progress[email]||{sheets:{}};d.progress[email]={sheets:mergeSheets(cur.sheets,(p.data||{}).sheets),t:Date.now()};this.save();return {data:d.progress[email]};
+   case 'listProgress':admin();return {items:Object.keys(d.progress).map(function(e){return {email:e,name:(d.users[e]||{}).name||e,data:d.progress[e]};})};
+   case 'listCases':return {items:d.cases};
+   case 'saveCase':admin();var c=p.item||{};if(!c.title)fail('Add a title first.');var now=Date.now(),ex=null;
+    d.cases.forEach(function(x){if(x.id===c.id)ex=x;});
+    if(ex){ex.title=c.title;ex.mod=c.mod;ex.details=c.details;ex.updatedAt=now;}else d.cases.push({id:'c'+now.toString(36),title:c.title,mod:c.mod,details:c.details,createdAt:now,updatedAt:now});
+    this.save();return {};
+   case 'deleteCase':admin();d.cases=d.cases.filter(function(x){return x.id!==p.id;});this.save();return {};
+   case 'getSettings':return {settings:d.settings};
+   case 'setSetting':admin();d.settings[p.key]=p.value;this.save();return {};
+   case 'listUsers':admin();return {items:Object.keys(d.users).map(function(e){var u=d.users[e];return {email:e,name:u.name,role:u.role,active:u.active,pending:!!u.pending,mustChange:false,created:u.created};})};
+   case 'addUser':admin();var ne=String(p.email||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ne))fail('Enter a valid email.');if(d.users[ne])fail('That email already has a login.');
+    d.users[ne]={name:p.name,role:p.role==='admin'?'admin':'advisor',active:true,created:Date.now()};this.save();return {};
+   case 'resetPassword':admin();if(!d.users[p.email])fail('User not found.');return {};
+   case 'approve':admin();if(!d.users[p.email])fail('User not found.');d.users[p.email].pending=false;d.users[p.email].active=true;this.save();return {};
+   case 'setActive':admin();if(p.email===email)fail('You cannot deactivate your own login.');if(!d.users[p.email])fail('User not found.');d.users[p.email].active=!!p.active;this.save();return {};
+  }
+  fail('Unknown action.');
+ }
+};
+function mergeSheets(a,b){
+ var out={};a=a||{};b=b||{};
+ Object.keys(a).forEach(function(k){out[k]=a[k];});
+ Object.keys(b).forEach(function(k){if(!out[k]||(+b[k].t||0)>=(+out[k].t||0))out[k]=b[k];});
+ return out;
+}
+/* Only company emails can use the site. The server checks this too. */
+var DOMAIN='thefinancialist.co',DOMAIN_MSG='Only @'+DOMAIN+' email addresses can use this site.';
+function okDomain(e){return String(e||'').trim().toLowerCase().split('@')[1]===DOMAIN;}
+/* When the page is served by the Apps Script itself, talk to it directly (no web request needed). */
+function hasGSR(){return !!(window.google&&google.script&&google.script.run);}
+var OFFSITE_MSG='This page must be opened from the OwnWard web app link (the script.google.com link ending in /exec), not as a file.';
+function api(action,payload){
+ var body=Object.assign({action:action,token:session&&session.token},payload||{});
+ if(hasGSR())return new Promise(function(res,rej){
+  google.script.run.withSuccessHandler(function(t){var d;try{d=JSON.parse(t);}catch(x){rej(new Error('Unexpected reply from the server.'));return;}
+   if(!d.ok){var e=new Error(d.error||'Request failed.');e.code=d.code;rej(e);}else res(d);})
+   .withFailureHandler(function(e){rej(new Error((e&&e.message)||'Could not reach the server.'));}).api(JSON.stringify(body));
+ }).catch(authCheck);
+ if(PREVIEW)return Mock.call(action,body).catch(authCheck);
+ return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
+  .then(function(r){return r.json();},function(){throw new Error(OFFSITE_MSG);})
+  .then(function(d){if(!d||!d.ok){var e=new Error((d&&d.error)||'Request failed.');e.code=d&&d.code;throw e;}return d;},function(e){throw e.message===OFFSITE_MSG?e:new Error(OFFSITE_MSG);})
+  .catch(authCheck);
+}
+function authCheck(e){if(e&&e.code==='auth'&&session){signOutLocal('Your session has ended. Please sign in again.');}throw e;}
+
+/* ---------- Sheets ---------- */
+function blank(){return {name:'',checked:{},t:0,quiz:{runs:0,best:0,last:null},del:false};}
+function normQuiz(q){
+ q=q||{};var tp={};
+ Object.keys(q.topics||{}).forEach(function(k){var x=q.topics[k];if(x)tp[k]={c:+x.c||0,n:+x.n||0};});
+ var hist=(Array.isArray(q.hist)?q.hist:[]).slice(-10).map(function(h){return {s:+h.s||0,t:+h.t||0,at:+h.at||0};});
+ var cl=q.calc||{};
+ return {runs:+q.runs||0,best:+q.best||0,last:q.last&&q.last.t?{s:+q.last.s||0,t:+q.last.t||0,at:+q.last.at||0}:null,topics:tp,hist:hist,calc:{c:+cl.c||0,n:+cl.n||0}};
+}
+function normSheet(o){o=o||{};return {name:String(o.name||'').slice(0,60),checked:(o.checked&&typeof o.checked==='object')?JSON.parse(JSON.stringify(o.checked)):{},t:+o.t||0,quiz:normQuiz(o.quiz),del:!!o.del};}
+var SH={sheets:{},cur:null},S=blank(),view=null,touchedSh={};
+var user=null,uid=null,isAdmin=false,okRemote=null,settings={};
+var scList=[],scReady=false,scErr='',editing=null,scQuery='';
+var teamDocs=[],teamReady=false,teamErr='',teamSort='active';
+function live(){return Object.keys(SH.sheets).filter(function(id){return !SH.sheets[id].del;});}
+function editable(){return !view&&!!SH.cur&&!!SH.sheets[SH.cur]&&!SH.sheets[SH.cur].del;}
+function allSheets(){
+ var out=[];
+ teamDocs.forEach(function(d){var sh=d.sheets||{};Object.keys(sh).forEach(function(sid){var s=sh[sid];if(s&&!s.del)out.push({uid:d._id,owner:d._name,sid:sid,s:normSheet(s)});});});
+ return out;
+}
+function setActive(){
+ if(view){
+  var f=allSheets().filter(function(x){return x.uid===view.uid&&x.sid===view.sid;})[0];
+  if(f){S=f.s;return;}
+  view=null;
+ }
+ if(!SH.cur||!SH.sheets[SH.cur]||SH.sheets[SH.cur].del)SH.cur=live()[0]||null;
+ S=SH.cur?SH.sheets[SH.cur]:blank();
+}
+function cacheKey(){return 'ow-sheets-'+uid;}
+function loadLocal(){
+ try{
+  var o=JSON.parse(localStorage.getItem(cacheKey())||'null');
+  if(o&&o.sheets){Object.keys(o.sheets).forEach(function(id){SH.sheets[id]=normSheet(o.sheets[id]);});SH.cur=o.cur||null;}
+  if(o&&o.touched)touchedSh=o.touched;
+ }catch(e){}
+}
+function saveLocal(){try{localStorage.setItem(cacheKey(),JSON.stringify({sheets:SH.sheets,cur:SH.cur,touched:touchedSh}));}catch(e){}}
+
+/* ---------- Progress maths ---------- */
+function keysFor(m){return m===18?scList.map(function(c){return 'sc_'+c.id;}):keyOf[m];}
+function textFor(m,i){return m===18?(scList[i]&&scList[i].title)||'':ptext[m][i];}
+function stats(sh){
+ sh=sh||S;var mods=[],d=0,t=0,full=0,n=0;
+ for(var m=1;m<=18;m++){
+  var ks=keysFor(m),c=0;ks.forEach(function(k){if(sh.checked[k])c++;});
+  mods.push([c,ks.length]);d+=c;t+=ks.length;
+  if(ks.length){n++;if(c===ks.length)full++;}
+ }
+ return {mods:mods,d:d,t:t,full:full,n:n,pc:t?Math.round(d/t*100):0};
+}
+var QMIN=20,QMAX=25;
+function topicOn(t){var k=keyById[t];return !!(k&&S.checked[k]);}
+function pool(){return QB.concat(GEN).filter(function(x){return topicOn(x.t);});}
+
+/* ---------- Saving ---------- */
+function serial(){
+ var busy=false,dirty=false;
+ return function run(fn,done){
+  dirty=true;if(busy)return;busy=true;
+  (function go(){
+   dirty=false;var p;
+   try{p=fn();}catch(e){p=Promise.reject(e);}
+   Promise.resolve(p).then(function(){done(true);},function(){done(false);}).then(function(){if(dirty)go();else busy=false;});
+  })();
+ };
+}
+var qSync=serial(),tm=null,retryTm=null;
+function syncText(){
+ var e=$('#sync');
+ if(view){e.textContent='Viewing only';return;}
+ if(!live().length){e.textContent='';return;}
+ if(okRemote===false)e.textContent='Could not save online. Your ticks are kept on this device and will be retried.';
+ else if(okRemote)e.textContent='Saved';
+}
+function flush(){
+ if(!user)return;
+ qSync(function(){return api('saveProgress',{data:{sheets:SH.sheets},summary:summaryFor()});},function(ok){
+  okRemote=ok;syncText();
+  if(ok){touchedSh={};saveLocal();}
+  else{clearTimeout(retryTm);retryTm=setTimeout(flush,15000);}
+ });
+}
+/* One readable row per person for the Summary tab: their most recently used sheet. */
+function summaryFor(){
+ var ids=live();if(!ids.length)return null;
+ var sh=ids.map(function(id){return SH.sheets[id];}).sort(function(a,b){return b.t-a.t;})[0],st=stats(sh),q=sh.quiz;
+ return {done:st.d,total:st.t,pc:st.pc,full:st.full,mods:st.n,runs:q.runs,last:q.last?Math.round(q.last.s/q.last.t*100):null,best:q.best};
+}
+function persist(){
+ if(!editable())return;
+ S.t=Date.now();touchedSh[SH.cur]=true;saveLocal();
+ clearTimeout(tm);tm=setTimeout(flush,600);
+}
+function tick(k,on){
+ if(!editable())return;
+ if(on)S.checked[k]=1;else delete S.checked[k];
+ render();persist();
+}
+
+/* ---------- Render ---------- */
+function render(){
+ var ed=editable();
+ boxes.forEach(function(cb){var on=!!S.checked[cb.dataset.k];cb.checked=on;cb.disabled=!ed;cb.closest('li').classList.toggle('done',on);});
+ $$('#scList input[data-sc]').forEach(function(cb){var on=!!S.checked['sc_'+cb.dataset.sc];cb.checked=on;cb.disabled=!ed;cb.closest('li').classList.toggle('done',on);});
+ var st=stats();
+ MODS.forEach(function(mod,i){var x=st.mods[i];$('.cnt',mod).textContent=x[0]+'/'+x[1];});
+ $('#m18 .cnt').textContent=st.mods[17][0]+'/'+st.mods[17][1];
+ $('#ptxt').textContent=st.pc+'% of topics clear';
+ $('#psub').textContent=st.d+' of '+st.t+' pointers ticked. '+st.full+' of '+st.n+' modules fully clear.';
+ $('#ppct').textContent=st.pc+'%';$('#lgc').textContent=st.pc+'%';$('#lgt').textContent=(100-st.pc)+'%';
+ $('#parc').setAttribute('stroke-dasharray',st.pc+' 100');
+ var n=ed?pool().length:0,qb=$('#quizBtn'),open=n>=QMIN;
+ qb.disabled=!open;qb.textContent=open?'Take quiz':'Quiz locked';
+ $('#qhint').textContent=view?'Quizzes are taken on your own sheet':(!SH.cur?'Create a sheet to begin':(open?(QMIN+' to '+Math.min(QMAX,n)+' questions from your ticked topics'):('Tick more topics: '+n+' of '+QMIN+' questions unlocked')));
+ $('#pdfBtn').disabled=!(ed||view);
+}
+function updateChrome(){
+ var row=$('#shRow'),note=$('#note');
+ row.hidden=!editable()||!isAdmin;
+ if(editable())$('#shName').textContent=S.name||'Untitled sheet';
+ if(view){
+  note.hidden=false;$('#noteTx').textContent='You are viewing '+(S.name||'an advisor')+"'s sheet. It is read-only.";
+  $('#noteBtn').textContent='Back to my sheet';$('#noteBtn').dataset.a='back';
+ }else if(!SH.cur){
+  note.hidden=false;$('#noteTx').textContent='Choose New Sheet and start ticking topics.';
+  $('#noteBtn').textContent='New Sheet';$('#noteBtn').dataset.a='new';
+ }else note.hidden=true;
+}
+function buildSelect(){
+ var sel=$('#sheetSel');sel.textContent='';
+ function opt(parent,val,label){var o=el('option',null,label);o.value=val;parent.appendChild(o);}
+ function byName(a,b){return (a.name||'').localeCompare(b.name||'');}
+ var mine=live().map(function(id){return {id:id,name:SH.sheets[id].name};}).sort(byName);
+ var others=isAdmin?allSheets().filter(function(x){return x.uid!==uid;}):[];
+ if(!mine.length&&!others.length){opt(sel,'','No sheets yet');sel.disabled=true;return;}
+ sel.disabled=false;
+ if(!mine.length)opt(sel,'','Select a sheet');
+ var g1=sel;
+ if(others.length&&mine.length){g1=document.createElement('optgroup');g1.label='My sheets';sel.appendChild(g1);}
+ mine.forEach(function(x){opt(g1,'m:'+x.id,x.name||'Untitled sheet');});
+ if(others.length){
+  var g2=document.createElement('optgroup');g2.label='Advisors';sel.appendChild(g2);
+  others.sort(function(a,b){return byName(a.s,b.s);}).forEach(function(x){opt(g2,'a:'+x.uid+'|'+x.sid,(x.s.name||x.owner||'Unnamed')+' ('+stats(x.s).pc+'%)');});
+ }
+ sel.value=view?'a:'+view.uid+'|'+view.sid:(SH.cur?'m:'+SH.cur:'');
+}
+function refreshAll(){setActive();buildSelect();render();renderSC();updateChrome();syncText();if(!$('#p-team').hidden)renderTeam();}
+$('#sheetSel').addEventListener('change',function(){
+ var v=this.value;if(!v)return;
+ if(v.indexOf('m:')===0){view=null;SH.cur=v.slice(2);saveLocal();}
+ else{var p=v.slice(2).split('|');view={uid:p[0],sid:p[1]};}
+ refreshAll();showTab('cur');
+});
+$('#noteBtn').addEventListener('click',function(){if(this.dataset.a==='back'){view=null;refreshAll();}else openName('New sheet','',createSheet);});
+
+/* ---------- Dialogs ---------- */
+function openDlg(o){
+ var b=$('#nsb');b.textContent='';
+ var h=el('p','qq',o.title);h.id='nst';b.appendChild(h);
+ if(o.intro)b.appendChild(el('p','hint',o.intro));
+ var fields=o.fields||[{label:o.label,init:o.init,ph:o.ph,max:o.max}],inputs=[];
+ fields.forEach(function(f){
+  b.appendChild(el('label','nsl',f.label));
+  var inp=el('input','nsin');inp.type=f.type||'text';inp.maxLength=f.max||60;inp.value=f.init||'';inp.placeholder=f.ph||'';if(f.ac)inp.autocomplete=f.ac;
+  b.appendChild(inp);inputs.push(inp);
+ });
+ var er=el('div','err');er.style.marginTop='8px';b.appendChild(er);
+ var row=el('div','row'),ok=el('button','btn pri',o.ok||'Save');ok.type='button';
+ function go(){
+  var vals=inputs.map(function(i){return i.type==='password'?i.value:i.value.trim();});
+  var e=o.check?o.check(vals.length>1?vals:vals[0]):(vals[0]?'':'Enter a value first.');
+  if(e){er.textContent=e;inputs[0].focus();return;}
+  var r=o.done(vals.length>1?vals:vals[0]);
+  if(r&&r.then){ok.disabled=true;r.then(function(){closeName();},function(x){ok.disabled=false;er.textContent=(x&&x.message)||'Could not save.';});}
+  else closeName();
+ }
+ ok.addEventListener('click',go);
+ inputs.forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')go();});});
+ row.appendChild(ok);
+ if(!o.required){var cn=el('button','btn','Cancel');cn.type='button';cn.addEventListener('click',closeName);row.appendChild(cn);}
+ b.appendChild(row);
+ $('#nsm').hidden=false;$('#nsm').dataset.req=o.required?'1':'';inputs[0].focus();inputs[0].select();
+}
+function openName(title,init,onOk){openDlg({title:title,label:'Sheet name',init:init,ph:'Your name',ok:title==='New sheet'?'Create sheet':'Save',done:onOk,check:function(v){return v?'':'Enter a name first.';}});}
+function closeName(){$('#nsm').hidden=true;}
+function createSheet(name){
+ var id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ var s=blank();s.name=name;s.t=Date.now();SH.sheets[id]=s;SH.cur=id;view=null;touchedSh[id]=true;
+ saveLocal();refreshAll();showTab('cur');flush();
+}
+$('#newBtn').addEventListener('click',function(){openName('New sheet',user?user.name:'',createSheet);});
+$('#shRen').addEventListener('click',function(){if(!editable())return;openName('Rename sheet',S.name,function(v){S.name=v;persist();buildSelect();updateChrome();});});
+var delTm=null;
+$('#shDel').addEventListener('click',function(){
+ if(!editable())return;
+ var b=this;
+ if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';delTm=setTimeout(function(){b.dataset.arm='';b.textContent='Delete';},3500);return;}
+ clearTimeout(delTm);b.dataset.arm='';b.textContent='Delete';
+ S.del=true;S.t=Date.now();touchedSh[SH.cur]=true;saveLocal();SH.cur=null;refreshAll();flush();
+});
+
+/* ---------- Tabs ---------- */
+var TABS={cur:['#tabCur','#p-cur'],team:['#tabTeam','#p-team'],users:['#tabUsers','#p-users'],set:['#tabSet','#p-set'],drive:['#tabDrive','#p-drive']};
+function showTab(id){
+ Object.keys(TABS).forEach(function(k){var on=k===id;$(TABS[k][0]).setAttribute('aria-selected',on?'true':'false');$(TABS[k][1]).hidden=!on;});
+ if(id==='team')loadTeam();
+ if(id==='users')loadUsers();
+ if(id==='set')renderSettings();
+ if(id==='drive')renderDrive();
+}
+function renderDrive(){
+ var body=$('#driveBody');body.textContent='';
+ var u=settings.drive||'',box=el('div','fcard');
+ if(DRIVE.test(u)){
+  var a=el('a','btn pri','Open the training Drive');a.href=u;a.target='_blank';a.rel='noopener noreferrer';
+  box.appendChild(a);
+  var p=el('p','hint');p.style.margin='12px 0 0';p.appendChild(document.createTextNode('Link: '));
+  var l=el('a',null,u);l.href=u;l.target='_blank';l.rel='noopener noreferrer';l.style.cssText='color:var(--teal);overflow-wrap:anywhere';p.appendChild(l);box.appendChild(p);
+ }else{
+  box.appendChild(el('p',null,'The Drive link has not been added yet.'));
+  if(isAdmin){var b=el('button','btn','Add it in Settings');b.type='button';b.addEventListener('click',function(){showTab('set');});box.appendChild(b);}
+  else box.lastChild.textContent+=' Ask an admin to add it.';
+ }
+ body.appendChild(box);
+}
+Object.keys(TABS).forEach(function(k){$(TABS[k][0]).addEventListener('click',function(){showTab(k);});});
+$$('.flow a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+$('#homeLink').addEventListener('click',function(e){e.preventDefault();window.scrollTo(0,0);showTab(isAdmin?'team':'cur');});
+
+/* ---------- Quiz ---------- */
+var run=null;
+function closeQz(){$('#qz').hidden=true;run=null;render();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#qz').hidden)closeQz();if(!$('#nsm').hidden&&!$('#nsm').dataset.req)closeName();}});
+function inst(x){
+ var o=x.gen?x.gen():x,seenA={},w=[];seenA[o.a]=1;
+ o.w.forEach(function(p){if(!seenA[p[0]]&&w.length<3){seenA[p[0]]=1;w.push(p);}});
+ var opts=[{txt:o.a,right:true}].concat(w.map(function(p){return {txt:p[0],why:p[1]};}));
+ return {t:canon(x.t),m:modById[x.t],calc:!!x.gen,q:o.q,a:o.a,e:o.e,opts:shuffle(opts),pick:null};
+}
+function startQuiz(items,retry){
+ if(!editable())return;
+ var list=items;
+ if(!list){var p=shuffle(pool());if(p.length<QMIN)return;list=p.slice(0,Math.min(p.length,ri(QMIN,QMAX))).map(inst);}
+ if(!list.length)return;
+ run={items:list,i:0,score:0,miss:[],retry:!!retry,src:list.map(function(it){return it;})};
+ $('#qz').hidden=false;showQ();
+}
+function feedback(it,box){
+ box.textContent='';
+ var right=it.pick&&it.pick.right;
+ box.className='fbx '+(right?'good':'miss');
+ function sec(h,t){box.appendChild(el('h4',null,h));box.appendChild(el('p',null,t));}
+ if(right){sec('Correct','');box.lastChild.remove();}
+ else{sec('Your answer',it.pick.txt);sec('Why it is wrong',it.pick.why||'It does not match the rule taught.');sec('Right answer',it.a);}
+ if(it.e)sec(right?'How it works':'How it is worked out',it.e);
+}
+function showQ(){
+ var b=$('#qbody');b.textContent='';
+ var it=run.items[run.i],total=run.items.length;
+ var hd=el('div','qtop');hd.appendChild(el('span',null,'Question '+(run.i+1)+' of '+total+'  ·  Score '+run.score));
+ var x=el('button','btn sm','Close');x.type='button';x.addEventListener('click',closeQz);hd.appendChild(x);b.appendChild(hd);
+ var bar=el('div','qbar'),fill=el('i');fill.style.width=(run.i/total*100)+'%';bar.appendChild(fill);b.appendChild(bar);
+ b.appendChild(el('div','qmod','Module '+it.m+': '+MN[it.m]));
+ var h=el('p','qq',it.q);h.id='qq';b.appendChild(h);
+ var wrap=el('div'),fb=el('div'),nx=el('button','btn pri',run.i+1<total?'Next':'See result');nx.type='button';nx.hidden=true;
+ var btns=[];
+ it.opts.forEach(function(op,k){
+  var o=el('button','opt',String.fromCharCode(65+k)+'.  '+op.txt);o.type='button';btns.push(o);
+  o.addEventListener('click',function(){
+   if(it.pick)return;it.pick=op;
+   btns.forEach(function(bt,j){bt.disabled=true;if(it.opts[j].right)bt.classList.add('right');});
+   if(op.right)run.score++;else{o.classList.add('bad');run.miss.push(it);}
+   feedback(it,fb);nx.hidden=false;nx.focus();
+  });
+  wrap.appendChild(o);
+ });
+ b.appendChild(wrap);b.appendChild(fb);
+ var r=el('div','row');r.appendChild(nx);b.appendChild(r);
+ nx.addEventListener('click',function(){run.i++;if(run.i<total)showQ();else showResult();});
+ $('#qbody').scrollTop=0;
+}
+function showResult(){
+ var b=$('#qbody');b.textContent='';
+ var total=run.items.length,pc=Math.round(run.score/total*100);
+ if(!run.retry&&editable()){
+  S.quiz.runs++;S.quiz.last={s:run.score,t:total,at:Date.now()};if(pc>S.quiz.best)S.quiz.best=pc;
+  run.items.forEach(function(it){
+   var ok=it.pick&&it.pick.right,r=S.quiz.topics[it.t]||(S.quiz.topics[it.t]={c:0,n:0});r.n++;if(ok)r.c++;
+   if(it.calc){S.quiz.calc.n++;if(ok)S.quiz.calc.c++;}
+  });
+  S.quiz.hist.push(S.quiz.last);S.quiz.hist=S.quiz.hist.slice(-10);
+  persist();
+ }
+ var r=el('div','res');
+ r.appendChild(el('div','big',run.score+'/'+total));
+ r.appendChild(el('p',null,pc+'%. '+(pc>=80?'Strong grasp of these topics.':pc>=50?'Good start. Go through the answers below, then try again.':'Revisit these topics, then try again.')));
+ b.appendChild(r);
+ if(run.miss.length){
+  var rv=el('div','rev');rv.appendChild(el('b',null,'What you missed ('+run.miss.length+')'));
+  run.miss.forEach(function(it){
+   var d=el('details'),s=el('summary',null,'Module '+it.m+': '+it.q);d.appendChild(s);
+   var fb=el('div');feedback(it,fb);d.appendChild(fb);
+   d.appendChild(el('p','hint','Revise: '+(textById[it.t]||'')));
+   rv.appendChild(d);
+  });
+  b.appendChild(rv);
+ }
+ var row=el('div','row');
+ if(run.miss.length){var rt=el('button','btn','Retry missed');rt.type='button';var miss=run.miss.map(function(it){var c=Object.assign({},it);c.pick=null;c.opts=shuffle(it.opts.slice());return c;});rt.addEventListener('click',function(){startQuiz(miss,true);});row.appendChild(rt);}
+ var nw=el('button','btn pri','New quiz');nw.type='button';nw.addEventListener('click',function(){startQuiz();});row.appendChild(nw);
+ var cl=el('button','btn','Close');cl.type='button';cl.addEventListener('click',closeQz);row.appendChild(cl);
+ b.appendChild(row);$('#qbody').scrollTop=0;
+}
+$('#quizBtn').addEventListener('click',function(){startQuiz();});
+
+/* ---------- PDF ---------- */
+var CW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function latin(s){return String(s==null?'':s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/₹/g,'Rs ').replace(/·/g,'-').replace(/[^\x20-\x7E]/g,'?');}
+function pesc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+function tw(s,size,bold){var w=0;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);w+=(c>=32&&c<=126)?CW[c-32]:556;}return w*size/1000*(bold?1.07:1);}
+function wrapText(s,size,bold,max){
+ var words=s.split(/\s+/),lines=[],cur='';
+ words.forEach(function(w){if(!w)return;var t=cur?cur+' '+w:w;if(tw(t,size,bold)<=max||!cur)cur=t;else{lines.push(cur);cur=w;}});
+ if(cur)lines.push(cur);return lines.length?lines:[''];
+}
+function makePdf(draw,meta){
+ meta=meta||{};
+ var PW=595,PH=842,M=48,pages=[],ops=[],y=0;
+ var C={navy:'0.039 0.114 0.231',steel:'0.494 0.608 0.706',tint:'0.949 0.961 0.973',line:'0.835 0.867 0.894',sand:'0.973 0.957 0.929',orange:'0.882 0.502 0.145',teal:'0.118 0.357 0.388',stone:'0.369 0.420 0.471',white:'1 1 1',sage:'0.886 0.914 0.894'};
+ function np(){if(ops.length)pages.push(ops);ops=[];y=PH-M-(pages.length?14:0);}
+ np();
+ function fy(v){return v.toFixed(1);}
+ var P={
+  C:C,PW:PW,PH:PH,M:M,
+  y:function(v){if(v!==undefined)y=v;return y;},
+  gap:function(h){y-=h;},
+  need:function(h){if(y-h<M+14)np();},
+  newPage:function(){np();},
+  rect:function(x,yy,w,h,c){ops.push(c+' rg '+fy(x)+' '+fy(yy)+' '+fy(w)+' '+fy(h)+' re f');},
+  diamond:function(cx,cy,r,c){ops.push(c+' rg '+fy(cx)+' '+fy(cy+r)+' m '+fy(cx+r)+' '+fy(cy)+' l '+fy(cx)+' '+fy(cy-r)+' l '+fy(cx-r)+' '+fy(cy)+' l f');},
+  line:function(x1,y1,x2,y2,c,w){ops.push(c+' RG '+(w||0.6)+' w '+fy(x1)+' '+fy(y1)+' m '+fy(x2)+' '+fy(y2)+' l S');},
+  at:function(s,x,yy,o){
+   o=o||{};var size=o.size||10,bold=!!o.bold;s=latin(s);
+   var sp=o.sp||0,w=tw(s,size,bold)+sp*s.length;
+   if(o.align==='right')x-=w;else if(o.align==='center')x-=w/2;
+   ops.push(C[o.c||'navy']+' rg BT /'+(bold?'F2':'F1')+' '+size+' Tf '+(sp+' Tc ')+fy(x)+' '+fy(yy)+' Td ('+pesc(s)+') Tj ET');
+  },
+  fit:function(s,size,bold,max){s=latin(s);if(tw(s,size,bold)<=max)return s;while(s.length>1&&tw(s+'...',size,bold)>max)s=s.slice(0,-1);return s+'...';},
+  ring:function(cx,cy,r,pc,w){
+   function arc(a0,a1,c){var n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4)),p=[];for(var i=0;i<=n;i++){var a=(a0+(a1-a0)*i/n)*Math.PI/180;p.push(fy(cx+r*Math.cos(a))+' '+fy(cy+r*Math.sin(a)));}
+    ops.push(c+' RG '+w+' w 1 J 1 j '+p[0]+' m '+p.slice(1).map(function(q){return q+' l';}).join(' ')+' S');}
+   arc(90,-270,C.line);
+   if(pc>0)arc(90,90-3.6*Math.min(100,pc)*(pc>=100?0.9999:1),C.orange);
+  },
+  bar:function(x,yy,w,h,pc,c){P.rect(x,yy,w,h,C.line);if(pc>0)P.rect(x,yy,w*Math.min(100,pc)/100,h,C[c||'teal']);},
+  tile:function(x,yy,w,h,val,lab){P.rect(x,yy,w,h,C.sand);P.rect(x,yy,3,h,C.orange);P.at(val,x+14,yy+h-28,{size:20,bold:true});P.at(lab.toUpperCase(),x+14,yy+10,{size:7,bold:true,c:'stone',sp:1});},
+  text:function(s,o){
+   o=o||{};var size=o.size||10,bold=!!o.bold,x=M+(o.indent||0),lh=o.lh||size*1.45;
+   wrapText(latin(s),size,bold,PW-M-x).forEach(function(l){if(y-lh<M+14)np();y-=lh;P.at(l,x,y,{size:size,bold:bold,c:o.c||(o.grey?'stone':'navy')});});
+  },
+  label:function(s,x,yy){P.at(s.toUpperCase(),x,yy,{size:7.5,bold:true,c:'stone',sp:1.2});},
+  band:function(title,right){
+   P.need(40);y-=22;P.rect(M,y-5,PW-2*M,20,C.sand);P.rect(M,y-5,3,20,C.orange);
+   P.at(P.fit(title,10.5,true,PW-2*M-90),M+12,y,{size:10.5,bold:true});
+   P.at(right,PW-M-8,y,{size:9,bold:true,c:'teal',align:'right'});y-=10;
+  },
+  check:function(done,s,o){
+   o=o||{};var size=9,lh=12.5,x=M+(o.indent||0);
+   var lines=wrapText(latin(s),size,false,PW-M-x-22);
+   P.need(lines.length*lh+2);
+   var by=y-lh;
+   if(done){P.rect(x,by-1.5,8.5,8.5,C.teal);ops.push('1 1 1 RG 1.2 w '+fy(x+1.9)+' '+fy(by+2)+' m '+fy(x+3.6)+' '+fy(by+0.3)+' l '+fy(x+6.8)+' '+fy(by+5.4)+' l S');}
+   else ops.push(C.steel+' RG 0.8 w '+fy(x+0.4)+' '+fy(by-1.1)+' 7.7 7.7 re S');
+   lines.forEach(function(l){y-=lh;P.at(l,x+16,y,{size:size,c:done?'navy':'stone'});});
+   y-=1.5;
+  }
+ };
+ draw(P);
+ if(ops.length)pages.push(ops);
+ var N=pages.length;
+ var cs=pages.map(function(o,i){
+  var a=o.slice();
+  if(i>0){a.push(C.line+' RG 0.6 w '+M+' '+(PH-M+6)+' m '+(PW-M)+' '+(PH-M+6)+' l S');
+   a.push(C.stone+' rg BT /F2 7 Tf 1.2 Tc '+M+' '+(PH-M+12)+' Td ('+pesc(latin((meta.label||'').toUpperCase()))+') Tj ET');
+   var r=latin(meta.right||'');a.push(C.stone+' rg BT /F1 8 Tf 0 Tc '+fy(PW-M-tw(r,8,false))+' '+(PH-M+12)+' Td ('+pesc(r)+') Tj ET');}
+  a.push(C.line+' RG 0.6 w '+M+' 36 m '+(PW-M)+' 36 l S');
+  a.push(C.navy+' rg BT /F2 8 Tf 0 Tc '+M+' 24 Td (OwnWard) Tj ET');
+  a.push(C.orange+' rg '+fy(M+tw('OwnWard',8,true)+3.5)+' 31 m '+fy(M+tw('OwnWard',8,true)+5.5)+' 29 l '+fy(M+tw('OwnWard',8,true)+3.5)+' 27 l '+fy(M+tw('OwnWard',8,true)+1.5)+' 29 l f');
+  a.push(C.stone+' rg BT /F1 8 Tf 0 Tc '+fy(M+tw('OwnWard',8,true)+10)+' 24 Td (|  Advisor Training) Tj ET');
+  var pg='Page '+(i+1)+' of '+N;a.push(C.stone+' rg BT /F1 8 Tf 0 Tc '+fy(PW-M-tw(pg,8,false))+' 24 Td ('+pg+') Tj ET');
+  return a.join('\n');
+ });
+ var out='%PDF-1.4\n',offs=[],n=4+cs.length*2;
+ function add(i,body){offs[i]=out.length;out+=i+' 0 obj\n'+body+'\nendobj\n';}
+ add(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ add(2,'<< /Type /Pages /Kids ['+cs.map(function(_,i){return (5+2*i)+' 0 R';}).join(' ')+'] /Count '+cs.length+' >>');
+ add(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+ add(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ cs.forEach(function(c,i){
+  add(5+2*i,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+2*i)+' 0 R >>');
+  add(6+2*i,'<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');
+ });
+ var xo=out.length;out+='xref\n0 '+(n+1)+'\n0000000000 65535 f \n';
+ for(var k=1;k<=n;k++)out+=('0000000000'+offs[k]).slice(-10)+' 00000 n \n';
+ out+='trailer\n<< /Size '+(n+1)+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF';
+ var u=new Uint8Array(out.length);for(var j=0;j<out.length;j++)u[j]=out.charCodeAt(j)&255;
+ return new Blob([u],{type:'application/pdf'});
+}
+function fmtDate(t){return t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';}
+function pdfCover(P,kicker,title,sub1,sub2){
+ var PW=P.PW,PH=P.PH,M=P.M;
+ P.rect(0,PH-170,PW,170,P.C.navy);
+ P.at('OwnWard',M,PH-40,{size:13,bold:true,c:'white'});P.diamond(M+tw('OwnWard',13,true)+5,PH-31,2.6,P.C.orange);
+ P.rect(M,PH-164,40,3,P.C.orange);
+ P.at(kicker.toUpperCase(),M,PH-66,{size:8,bold:true,c:'steel',sp:2});
+ P.at(title,M,PH-104,{size:28,bold:true,c:'white'});
+ P.at(sub1,M,PH-128,{size:12,bold:true,c:'white'});
+ P.at(sub2,M,PH-145,{size:9,c:'steel'});
+ P.y(PH-170-26);
+}
+/* ---------- Quiz analysis for the PDFs ---------- */
+function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+function topicStats(topics){
+ return Object.keys(topics||{}).filter(function(t){return textById[t]&&topics[t].n>0;})
+  .map(function(t){var x=topics[t];return {t:t,m:modById[t],c:x.c,n:x.n,pc:Math.round(x.c/x.n*100)};});
+}
+function weakest(rows,k){return rows.filter(function(r){return r.pc<100;}).sort(function(a,b){return a.pc-b.pc||b.n-a.n||a.m-b.m;}).slice(0,k);}
+function modAcc(rows){
+ var a={};rows.forEach(function(r){var x=a[r.m]||(a[r.m]={m:r.m,c:0,n:0});x.c+=r.c;x.n+=r.n;});
+ return Object.keys(a).map(function(k){var x=a[k];x.pc=Math.round(x.c/x.n*100);return x;});
+}
+function quizFeedback(q){
+ var out=[];if(!q.runs||!q.last)return out;
+ var rows=topicStats(q.topics),last=Math.round(q.last.s/q.last.t*100),h=q.hist&&q.hist.length?q.hist:[q.last],prev=h.length>1?h[h.length-2]:null;
+ var avg=Math.round(h.reduce(function(s,x){return s+x.s/x.t;},0)/h.length*100);
+ var verdict=last>=80?'A strong result: the topics tested are well understood.':last>=60?'A fair result: the basics are in place, but some rules are not yet applied reliably.':'Below the 80% target: revise the focus areas below before the next attempt.';
+ out.push(['Overall','Last quiz '+last+'% ('+q.last.s+' of '+q.last.t+'). Best '+q.best+'%. Average '+avg+'% over '+h.length+' recorded attempt'+(h.length>1?'s':'')+'. '+verdict]);
+ if(prev){var pp=Math.round(prev.s/prev.t*100),d=last-pp;
+  out.push(['Trend',d>=5?'Up '+d+' points on the attempt before ('+pp+'%). The revision is working.':d<=-5?'Down '+(-d)+' points on the attempt before ('+pp+'%). Go back over the weak topics before trying again.':'Steady compared with the attempt before ('+pp+'%).']);}
+ var ma=modAcc(rows).filter(function(x){return x.n>=2;});
+ var weakM=ma.filter(function(x){return x.pc<70;}).sort(function(a,b){return a.pc-b.pc;}).slice(0,3);
+ var strongM=ma.filter(function(x){return x.pc>=85&&x.n>=3;}).sort(function(a,b){return b.pc-a.pc;}).slice(0,3);
+ if(weakM.length)out.push(['Focus areas','Revise '+andList(weakM.map(function(x){return 'Module '+x.m+', '+MN[x.m]+' ('+x.pc+'% right)';}))+' first.']);
+ if(strongM.length)out.push(['Strengths','Consistently right in '+andList(strongM.map(function(x){return MN[x.m]+' ('+x.pc+'%)';}))+'.']);
+ var cc=(q.calc&&q.calc.c)||0,cn=(q.calc&&q.calc.n)||0;
+ if(cn>=3){var cp=Math.round(cc/cn*100);
+  out.push(['Calculations',cp>=80?'Calculation questions '+cp+'% right: FOIR, LTV, tenure and the other numbers are being worked out correctly.':'Calculation questions only '+cp+'% right. Practise the working step by step: FOIR is 65% of income less running EMIs; resale LTV is the lower of 90% of agreement value and 75% of market value; tenure runs to age 59, capped at 30 years; stamp duty is 6% (5% for a woman alone) plus Rs 30,000 registration.']);}
+ var w=weakest(rows,3);
+ out.push(['Next step',w.length?'Re-read '+andList(w.map(function(r){return '"'+textById[r.t]+'"';}))+', then retake the quiz. Aim for 80% or more.':'Every question answered so far is right. Tick the remaining topics to widen the quiz.']);
+ return out;
+}
+function weakRows(P,rows){
+ var M=P.M,W=P.PW-2*M;
+ rows.forEach(function(r){
+  P.need(44);var y=P.y()-16;
+  P.at(P.fit('Module '+r.m+': '+MN[r.m],8,true,W-120),M+6,y,{size:8,bold:true,c:'stone'});
+  P.at(r.c+' of '+r.n+' right  ('+r.pc+'%)',P.PW-M-6,y,{size:9,bold:true,c:r.pc<50?'navy':'teal',align:'right'});
+  P.y(y-2);P.text(textById[r.t]||r.t,{size:9.5,indent:6,lh:12.5});
+  P.bar(M+6,P.y()-7,W-12,3,r.pc,'teal');P.gap(10);
+ });
+}
+function quizSection(P,q){
+ P.label('Quiz performance',P.M,P.y());P.gap(4);
+ if(!q.runs){P.text('The quiz has not been taken yet. It unlocks once the ticked topics cover at least 20 questions.',{size:10,grey:true});return;}
+ var rows=topicStats(q.topics),w=weakest(rows,8);
+ P.band('Topics with the lowest marks','all attempts');
+ if(w.length)weakRows(P,w);
+ else{P.gap(6);P.text(rows.length?'No weak topics: every question answered so far is right.':'Topic-level marks start with the next quiz attempt.',{size:10,grey:true});}
+ P.gap(8);P.band('Feedback on the test','');
+ quizFeedback(q).forEach(function(f){P.gap(8);P.text(f[0].toUpperCase(),{size:7.5,bold:true,c:'teal',lh:10});P.text(f[1],{size:10,lh:14});});
+}
+function reportBlob(){
+ var st=stats(),q=S.quiz,sh=S,nm=sh.name||'(name not entered)';
+ return makePdf(function(P){
+  var PW=P.PW,M=P.M,W=PW-2*M;
+  pdfCover(P,'Home Loan Advisor Training','Progress report',nm,'Generated '+fmtDate(Date.now()));
+  var y0=P.y();
+  P.ring(M+58,y0-62,48,st.pc,12);
+  P.at(st.pc+'%',M+58,y0-56,{size:22,bold:true,align:'center'});
+  P.at('CLEAR',M+58,y0-70,{size:7,bold:true,c:'stone',sp:1.2,align:'center'});
+  var x2=M+140;
+  P.at(st.pc>=100?'Every topic is clear':st.d+' of '+st.t+' topics clear',x2,y0-34,{size:16,bold:true});
+  P.at(st.full+' of '+st.n+' modules fully complete',x2,y0-52,{size:10,c:'stone'});
+  P.at(q.runs&&q.last?('Last quiz '+Math.round(q.last.s/q.last.t*100)+'%, best '+q.best+'%, '+q.runs+' attempt'+(q.runs>1?'s':'')):'Quiz not taken yet',x2,y0-68,{size:10,c:'stone'});
+  var ty=y0-176,tw3=(W-24)/3;
+  P.tile(M,ty,tw3,52,st.d+' / '+st.t,'Pointers done');
+  P.tile(M+tw3+12,ty,tw3,52,st.full+' / '+st.n,'Modules complete');
+  P.tile(M+2*(tw3+12),ty,tw3,52,q.runs?q.best+'%':'-','Best quiz score');
+  P.y(ty-30);
+  P.label('Progress by module',M,P.y());P.gap(10);
+  var cw=(W-26)/2,top=P.y(),mods=[];
+  for(var m=1;m<=18;m++){if(keysFor(m).length)mods.push(m);}
+  var per=Math.ceil(mods.length/2);
+  mods.forEach(function(m,i){
+   var col=i<per?0:1,row=i<per?i:i-per,x=M+col*(cw+26),yy=top-row*27-12,xx=st.mods[m-1],pc=xx[1]?Math.round(xx[0]/xx[1]*100):0;
+   P.at(P.fit(m+'.  '+MN[m],8.5,false,cw-34),x,yy,{size:8.5,c:xx[0]===xx[1]?'navy':'stone',bold:xx[0]===xx[1]});
+   P.at(xx[0]+'/'+xx[1],x+cw,yy,{size:8.5,bold:true,c:'teal',align:'right'});
+   P.bar(x,yy-8,cw,4,pc,xx[0]===xx[1]?'orange':'teal');
+  });
+  P.y(top-per*27-14);
+  P.newPage();
+  quizSection(P,q);
+  P.newPage();
+  P.label('Checklist',M,P.y());P.gap(2);
+  for(var m2=1;m2<=18;m2++){
+   var ks=keysFor(m2);if(!ks.length)continue;
+   var x3=st.mods[m2-1];
+   P.band(m2+'.  '+MN[m2],x3[0]+'/'+x3[1]+' done');
+   ks.forEach(function(k,p){P.check(!!sh.checked[k],textFor(m2,p),{indent:6});});
+  }
+ },{label:'Progress report',right:nm});
+}
+function teamRows(){return allSheets().map(function(x){var st=stats(x.s);return {uid:x.uid,sid:x.sid,s:x.s,st:st,name:x.s.name||x.owner||'Unnamed advisor',owner:x.owner||x.uid,t:x.s.t};});}
+function teamBlob(){
+ var rows=teamRows().sort(function(a,b){return b.st.pc-a.st.pc;});
+ var avg=rows.length?Math.round(rows.reduce(function(s,r){return s+r.st.pc;},0)/rows.length):0;
+ var taken=rows.filter(function(r){return r.s.quiz&&r.s.quiz.runs;}).length;
+ return makePdf(function(P){
+  var PW=P.PW,M=P.M,W=PW-2*M,C=P.C;
+  pdfCover(P,'Home Loan Advisor Training','Team overview',rows.length+' advisor sheet'+(rows.length===1?'':'s'),'Generated '+fmtDate(Date.now()));
+  var ty=P.y()-52,tw3=(W-24)/3;
+  P.tile(M,ty,tw3,52,rows.length+'','Sheets');
+  P.tile(M+tw3+12,ty,tw3,52,avg+'%','Average completion');
+  P.tile(M+2*(tw3+12),ty,tw3,52,taken+' / '+rows.length,'Quiz taken');
+  P.y(ty-28);
+  P.label('Advisors, highest completion first',M,P.y());P.gap(8);
+  var cx=[M,M+140,M+280,M+330,M+390,M+450];
+  P.need(30);var hy=P.y()-8;
+  [['Advisor',0],['Completion',1],['',2],['Modules',3],['Quiz best',4],['Active',5]].forEach(function(h){if(h[0])P.at(h[0].toUpperCase(),cx[h[1]],hy,{size:6.5,bold:true,c:'stone',sp:0.8});});
+  P.line(M,hy-5,PW-M,hy-5,C.line,0.6);P.y(hy-5);
+  rows.forEach(function(r,i){
+   P.need(24);var yy=P.y()-16,q=r.s.quiz;
+   if(i%2===0)P.rect(M-4,yy-7,W+8,22,C.tint);
+   P.at(P.fit(r.name,9.5,true,138),cx[0],yy,{size:9.5,bold:true});
+   P.bar(cx[1],yy+1,100,5,r.st.pc,r.st.pc>=100?'orange':'teal');
+   P.at(r.st.pc+'%',cx[2]+36,yy-1,{size:9,bold:true,c:'teal',align:'right'});
+   P.at(r.st.full+'/'+r.st.n,cx[3],yy-1,{size:9,c:'stone'});
+   P.at(q&&q.runs?q.best+'%':'-',cx[4],yy-1,{size:9,c:'stone'});
+   P.at(r.t?fmtDate(r.t).replace(/ 20(\d\d)$/,' $1'):'-',cx[5],yy-1,{size:8.5,c:'stone'});
+   P.y(yy-7);
+  });
+  if(rows.length){
+   P.newPage();
+   P.label('Module heat map',M,P.y());P.gap(4);
+   P.text('Darker cells mean more of that module is clear.',{size:8.5,grey:true});P.gap(6);
+   var lx=M,gx=M+130,cwid=(PW-M-gx)/18;
+   function shade(f){var a=[0.949,0.961,0.973],b=[0.118,0.357,0.388];return [0,1,2].map(function(i){return (a[i]+(b[i]-a[i])*f).toFixed(3);}).join(' ');}
+   function head(){P.need(24);var yy=P.y()-10;for(var m=1;m<=18;m++)P.at(m+'',gx+(m-0.5)*cwid,yy,{size:7,bold:true,c:'stone',align:'center'});P.y(yy-6);}
+   head();
+   rows.forEach(function(r){
+    if(P.y()-20<M+14){P.newPage();head();}
+    var yy=P.y()-16;
+    P.at(P.fit(r.name,8.5,true,122),lx,yy+2,{size:8.5,bold:true});
+    for(var m=1;m<=18;m++){var x=r.st.mods[m-1],f=x[1]?x[0]/x[1]:0;P.rect(gx+(m-1)*cwid+0.8,yy-4,cwid-1.6,15,shade(f));}
+    P.y(yy-6);
+   });
+   var yy2=P.y()-18;P.line(M,yy2+12,PW-M,yy2+12,C.line,0.6);
+   P.at('Team average',lx,yy2,{size:8.5,bold:true,c:'teal'});
+   for(var m3=1;m3<=18;m3++){var tot=0,cnt=0;rows.forEach(function(r){var x=r.st.mods[m3-1];if(x[1]){tot+=x[0]/x[1];cnt++;}});
+    P.at(cnt?Math.round(tot/cnt*100)+'':'-',gx+(m3-0.5)*cwid,yy2,{size:7.5,bold:true,c:'teal',align:'center'});}
+   P.y(yy2-14);
+   P.gap(14);P.label('Module key',M,P.y());P.gap(4);
+   for(var m4=1;m4<=18;m4++)P.text(m4+'.  '+MN[m4],{size:8.5,grey:true,lh:12});
+
+   var agg={};
+   rows.forEach(function(r){var tp=(r.s.quiz&&r.s.quiz.topics)||{};Object.keys(tp).forEach(function(t){var a=agg[t]||(agg[t]={c:0,n:0,who:0});a.c+=tp[t].c;a.n+=tp[t].n;if(tp[t].n)a.who++;});});
+   var tr=topicStats(agg),tw8=weakest(tr,10);
+   P.newPage();
+   P.label('Quiz performance across the team',M,P.y());P.gap(4);
+   if(!tr.length){P.text('No quiz marks yet.',{size:10,grey:true});}
+   else{
+    P.band('Topics with the lowest marks','all advisors');
+    if(tw8.length)weakRows(P,tw8);else{P.gap(6);P.text('No weak topics: every question answered so far is right.',{size:10,grey:true});}
+    var ma=modAcc(tr).filter(function(x){return x.n>=3;}).sort(function(a,b){return a.pc-b.pc;});
+    P.gap(8);P.band('Feedback for the team','');
+    var lines=[];
+    if(ma.length)lines.push(['Weakest modules',andList(ma.slice(0,3).map(function(x){return 'Module '+x.m+', '+MN[x.m]+' ('+x.pc+'% right)';}))+'. Worth a group session.']);
+    var strong=ma.filter(function(x){return x.pc>=85;}).slice(-3).reverse();
+    if(strong.length)lines.push(['Strongest modules',andList(strong.map(function(x){return MN[x.m]+' ('+x.pc+'%)';}))+'.']);
+    var low=rows.filter(function(r){return r.s.quiz&&r.s.quiz.runs&&r.s.quiz.best<60;});
+    if(low.length)lines.push(['Needs support',andList(low.map(function(r){return r.name+' (best '+r.s.quiz.best+'%)';}))+'.']);
+    var none=rows.filter(function(r){return !(r.s.quiz&&r.s.quiz.runs);});
+    if(none.length)lines.push(['Not attempted yet',andList(none.map(function(r){return r.name;}))+'.']);
+    lines.forEach(function(f){P.gap(8);P.text(f[0].toUpperCase(),{size:7.5,bold:true,c:'teal',lh:10});P.text(f[1],{size:10,lh:14});});
+   }
+  }
+ },{label:'Team overview',right:fmtDate(Date.now())});
+}
+function download(name,build){
+ var msg=$('#sync'),blob;
+ try{blob=build();}catch(e){msg.textContent='Could not build the PDF.';return;}
+ var url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1500);
+ msg.textContent='PDF downloaded';
+}
+$('#pdfBtn').addEventListener('click',function(){
+ var nm=(S.name||'advisor').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'advisor';
+ download('ownward-training-progress-'+nm+'.pdf',reportBlob);
+});
+
+/* ---------- Module 18: special cases ---------- */
+function buildForm(init,label,onSave,onCancel){
+ var box=el('div','fcard');init=init||{};
+ box.appendChild(el('label',null,'Title'));var ti=el('input');ti.maxLength=120;ti.value=init.title||'';ti.placeholder='e.g. Customer is an NRI and the co-applicant is a resident';box.appendChild(ti);
+ box.appendChild(el('label',null,'Related module (optional)'));var se=el('select');
+ var o0=el('option',null,'None');o0.value='0';se.appendChild(o0);
+ MIDS.forEach(function(m){var o=el('option',null,m+'. '+MN[m]);o.value=String(m);se.appendChild(o);});
+ se.value=String(init.mod||0);box.appendChild(se);
+ box.appendChild(el('label',null,'What to do'));var ta=el('textarea');ta.maxLength=3000;ta.value=init.details||'';ta.placeholder='Describe the situation and how to handle it';box.appendChild(ta);
+ var row=el('div','row'),er=el('span','err');
+ var bs=el('button','btn pri',label);bs.type='button';
+ bs.addEventListener('click',function(){
+  var t=ti.value.trim();if(!t){er.textContent='Add a title first.';ti.focus();return;}
+  er.textContent='';bs.disabled=true;
+  Promise.resolve(onSave({title:t,mod:+se.value||0,details:ta.value.trim()})).then(function(){bs.disabled=false;ti.value='';ta.value='';se.value='0';},function(e){bs.disabled=false;er.textContent=(e&&e.message)||'Could not save.';});
+ });
+ row.appendChild(bs);
+ if(onCancel){var bc=el('button','btn','Cancel');bc.type='button';bc.addEventListener('click',onCancel);row.appendChild(bc);}
+ row.appendChild(er);box.appendChild(row);return box;
+}
+var delArm=null;
+function caseItem(c){
+ var li=el('li','cs'),lab=el('label'),cb=document.createElement('input');cb.type='checkbox';cb.dataset.sc=c.id;
+ cb.addEventListener('change',function(){tick('sc_'+c.id,cb.checked);});
+ var body=el('div','body');
+ body.appendChild(el('div','ttl',c.title||'Untitled'));
+ var meta=el('div','meta');
+ if(c.mod&&MN[c.mod])meta.appendChild(el('span','chip','Module '+c.mod+': '+MN[c.mod]));
+ if(c.createdAt)meta.appendChild(el('span',null,'Added '+fmtDate(c.createdAt)));
+ body.appendChild(meta);
+ if(c.details)body.appendChild(el('p',null,c.details));
+ lab.appendChild(cb);lab.appendChild(body);li.appendChild(lab);
+ if(isAdmin){
+  var row=el('div','row');row.style.marginLeft='30px';
+  var be=el('button','btn sm','Edit');be.type='button';be.addEventListener('click',function(){editing=c.id;renderSCForm();renderSC();});
+  var bd=el('button','btn sm danger',delArm===c.id?'Tap again to delete':'Delete');bd.type='button';
+  bd.addEventListener('click',function(){
+   if(delArm!==c.id){delArm=c.id;renderSC();setTimeout(function(){if(delArm===c.id){delArm=null;renderSC();}},3500);return;}
+   delArm=null;api('deleteCase',{id:c.id}).then(loadCases,function(e){scErr=(e&&e.message)||'Could not delete.';renderSC();});
+  });
+  row.appendChild(be);row.appendChild(bd);li.appendChild(row);
+ }
+ return li;
+}
+function renderSCForm(){
+ var f=$('#scForm');f.textContent='';
+ if(isAdmin&&editing===null)f.appendChild(buildForm(null,'Add special case',function(v){return api('saveCase',{item:v}).then(loadCases);}));
+}
+function renderSC(){
+ var ul=$('#scList'),msg=$('#scMsg');ul.textContent='';msg.textContent='';
+ function m(t){msg.appendChild(el('div','msg',t));}
+ if(!scReady){m(scErr||'Loading special cases…');return;}
+ var q=scQuery.toLowerCase();
+ var items=scList.filter(function(c){return !q||((c.title||'')+' '+(c.details||'')).toLowerCase().indexOf(q)>-1;});
+ if(scErr)m(scErr);
+ if(!items.length){m(scList.length?'No special cases match your search.':(isAdmin?'No special cases yet. Add the first one above.':'No special cases have been added yet.'));return;}
+ items.forEach(function(c){
+  if(editing===c.id){
+   var li=el('li');li.appendChild(buildForm(c,'Save changes',function(v){v.id=c.id;return api('saveCase',{item:v}).then(function(){editing=null;renderSCForm();return loadCases();});},function(){editing=null;renderSCForm();renderSC();}));ul.appendChild(li);
+  }else ul.appendChild(caseItem(c));
+ });
+ render();
+}
+$('#scSearch').addEventListener('input',function(){scQuery=this.value.trim();renderSC();});
+function loadCases(){
+ return api('listCases').then(function(d){
+  scList=(d.items||[]).slice().sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0);});scReady=true;scErr='';renderSC();render();
+ },function(e){scErr=(e&&e.message)||'Could not load special cases.';renderSC();});
+}
+
+/* ---------- Team overview (admin) ---------- */
+function ago(t){
+ if(!t)return 'never';var d=Math.floor((Date.now()-t)/86400000);
+ if(d<=0)return 'today';if(d===1)return 'yesterday';if(d<14)return d+' days ago';return fmtDate(t);
+}
+function loadTeam(){
+ if(!isAdmin)return Promise.resolve();
+ renderTeam();
+ return api('listProgress').then(function(d){
+  teamDocs=(d.items||[]).map(function(x){var data=x.data||{};return {_id:x.email,_name:x.name,sheets:data.sheets||{}};});
+  teamReady=true;teamErr='';var was=view;buildSelect();if(was){setActive();render();updateChrome();}
+  renderTeam();
+ },function(e){teamErr=(e&&e.message)||'Could not load the team overview.';renderTeam();});
+}
+function renderTeam(){
+ var body=$('#teamBody');body.textContent='';
+ if(!isAdmin)return;
+ if(teamErr){body.appendChild(el('div','msg',teamErr));return;}
+ if(!teamReady){body.appendChild(el('div','msg','Loading team overview…'));return;}
+ var rows=teamRows();
+ if(!rows.length){body.appendChild(el('div','msg','No sheets yet. Create logins in the Users tab; each advisor gets a sheet when they first sign in.'));return;}
+ var avg=Math.round(rows.reduce(function(s,r){return s+r.st.pc;},0)/rows.length);
+ var qs=rows.filter(function(r){return r.s.quiz.runs;});
+ var qavg=qs.length?Math.round(qs.reduce(function(s,r){return s+r.s.quiz.best;},0)/qs.length)+'%':'None yet';
+ var cards=el('div','cards');
+ [[rows.length,'sheets'],[avg+'%','average topics clear'],[rows.filter(function(r){return r.st.pc>=100;}).length,'finished everything'],[qavg,'average best quiz score']].forEach(function(c){
+  var s=el('div','stat');s.appendChild(el('b',null,String(c[0])));s.appendChild(el('span',null,c[1]));cards.appendChild(s);
+ });
+ body.appendChild(cards);
+ var tb=el('div','toolbar');
+ var sl=el('select');sl.setAttribute('aria-label','Sort sheets');
+ [['active','Sort: last active'],['pct','Sort: most progress'],['pctasc','Sort: least progress'],['name','Sort: name']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];sl.appendChild(op);});
+ sl.value=teamSort;sl.addEventListener('change',function(){teamSort=sl.value;renderTeam();});
+ var rb=el('button','btn','Refresh');rb.type='button';rb.addEventListener('click',function(){teamReady=false;loadTeam();});
+ var pb=el('button','btn','Download team PDF');pb.type='button';pb.addEventListener('click',function(){download('ownward-team-overview.pdf',teamBlob);});
+ tb.appendChild(sl);tb.appendChild(rb);tb.appendChild(pb);body.appendChild(tb);
+ rows.sort(function(a,b){
+  if(teamSort==='pct')return b.st.pc-a.st.pc;if(teamSort==='pctasc')return a.st.pc-b.st.pc;
+  if(teamSort==='name')return a.name.localeCompare(b.name);return b.t-a.t;
+ });
+ var wrap=el('div','tw'),tbl=el('table'),th=el('thead'),hr=el('tr');
+ ['Sheet','Topics clear','Pointers','Modules','Quiz (last / best)','By module','Last active',''].forEach(function(h){hr.appendChild(el('th',null,h));});
+ th.appendChild(hr);tbl.appendChild(th);var tbd=el('tbody');
+ rows.forEach(function(r){
+  var tr=el('tr'),q=r.s.quiz;
+  var c1=el('td');c1.appendChild(el('span',null,r.name));c1.appendChild(el('span','sm2',r.owner+(r.owner!==r.uid?' · '+r.uid:'')));tr.appendChild(c1);
+  var c2=el('td'),pbx=el('div','pb'),bar=el('i'),fi=el('s');fi.style.width=r.st.pc+'%';bar.appendChild(fi);pbx.appendChild(bar);pbx.appendChild(el('span',null,r.st.pc+'%'));c2.appendChild(pbx);tr.appendChild(c2);
+  tr.appendChild(el('td',null,r.st.d+'/'+r.st.t));
+  tr.appendChild(el('td',null,r.st.full+'/'+r.st.n));
+  tr.appendChild(el('td',null,q.runs&&q.last?(Math.round(q.last.s/q.last.t*100)+'% / '+q.best+'%'):'Not taken'));
+  var c6=el('td'),heat=el('div','heat');
+  for(var m=1;m<=18;m++){var u=el('u'),x=r.st.mods[m-1];u.style.opacity=String(0.12+0.88*(x[1]?x[0]/x[1]:0));u.title=m+'. '+MN[m]+': '+x[0]+'/'+x[1];heat.appendChild(u);}
+  c6.appendChild(heat);tr.appendChild(c6);
+  tr.appendChild(el('td',null,ago(r.t)));
+  var c8=el('td'),vb=el('button','btn sm','View');vb.type='button';
+  vb.addEventListener('click',function(){if(r.uid===uid&&SH.sheets[r.sid]){view=null;SH.cur=r.sid;saveLocal();}else view={uid:r.uid,sid:r.sid};refreshAll();showTab('cur');window.scrollTo(0,0);});
+  c8.appendChild(vb);tr.appendChild(c8);
+  tbd.appendChild(tr);
+ });
+ tbl.appendChild(tbd);wrap.appendChild(tbl);body.appendChild(wrap);
+}
+
+/* ---------- Users (admin) ---------- */
+function tempPw(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',a=new Uint32Array(10),s='';crypto.getRandomValues(a);for(var i=0;i<10;i++)s+=c[a[i]%c.length];return s;}
+function showPw(title,email,pw){
+ openDlg({title:title,intro:'Share this temporary password with '+email+' directly (not in a group). They will be asked to set their own at first sign-in. It is not shown again.',
+  fields:[{label:'Temporary password',init:pw,max:40}],ok:'Done',check:function(){return '';},done:function(){}});
+}
+function setPendingBadge(n){$('#tabUsers').textContent=n?'Users ('+n+' waiting)':'Users';}
+function checkPending(){if(isAdmin)api('listUsers').then(function(d){setPendingBadge((d.items||[]).filter(function(u){return u.pending&&u.active;}).length);},function(){});}
+function loadUsers(){
+ var body=$('#usersBody');body.textContent='';body.appendChild(el('div','msg','Loading users…'));
+ return api('listUsers').then(function(d){renderUsers(d.items||[]);},function(e){body.textContent='';body.appendChild(el('div','msg',(e&&e.message)||'Could not load users.'));});
+}
+function renderUsers(items){
+ var body=$('#usersBody');body.textContent='';
+ var f=el('div','fcard'),g=el('div','grid2');
+ function fld(lab,inp){var w=el('div');w.appendChild(el('label',null,lab));w.appendChild(inp);g.appendChild(w);return inp;}
+ var nm=fld('Full name',el('input'));nm.maxLength=60;
+ var em=fld('Email',el('input'));em.type='email';em.maxLength=120;
+ var rs=el('select');[['advisor','Advisor'],['admin','Admin']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];rs.appendChild(op);});fld('Role',rs);
+ var pw=fld('Temporary password',el('input'));pw.value=tempPw();pw.maxLength=40;
+ f.appendChild(el('b',null,'Add a login'));f.appendChild(g);
+ var row=el('div','row'),ab=el('button','btn pri','Create login'),er=el('span','err');ab.type='button';
+ ab.addEventListener('click',function(){
+  var v={name:nm.value.trim(),email:em.value.trim().toLowerCase(),role:rs.value,password:pw.value};
+  if(!v.name){er.textContent='Enter the name.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){er.textContent='Enter a valid email.';return;}
+  if(!okDomain(v.email)){er.textContent=DOMAIN_MSG;return;}
+  if(v.password.length<8){er.textContent='Use at least 8 characters for the password.';return;}
+  ab.disabled=true;er.textContent='';
+  api('addUser',v).then(function(){showPw('Login created',v.email,v.password);loadUsers();},function(e){ab.disabled=false;er.textContent=(e&&e.message)||'Could not create the login.';});
+ });
+ row.appendChild(ab);row.appendChild(er);f.appendChild(row);body.appendChild(f);
+ var pend=items.filter(function(u){return u.pending&&u.active;});
+ setPendingBadge(pend.length);
+ if(pend.length){var pn=el('div','note');pn.appendChild(el('span',null,pend.length+(pend.length===1?' person is':' people are')+' waiting for your approval. They are listed first below.'));body.insertBefore(pn,f);}
+ items.sort(function(a,b){return ((b.pending&&b.active)-(a.pending&&a.active))||(a.role===b.role?0:a.role==='admin'?-1:1)||(a.name||'').localeCompare(b.name||'');});
+ var wrap=el('div','tw'),tbl=el('table'),th=el('thead'),hr=el('tr');
+ ['Name','Email','Role','Status','Last sign-in',''].forEach(function(h){hr.appendChild(el('th',null,h));});th.appendChild(hr);tbl.appendChild(th);
+ var tbd=el('tbody');
+ items.forEach(function(u){
+  var tr=el('tr');tr.appendChild(el('td',null,u.name));tr.appendChild(el('td',null,u.email));
+  var rc=el('td');rc.appendChild(el('span','pill'+(u.role==='admin'?' adm':''),u.role==='admin'?'Admin':'Advisor'));tr.appendChild(rc);
+  var stx=!u.active?'Deactivated':u.pending?'Waiting for approval':(u.mustChange?'Active, first sign-in pending':'Active');
+  var sc=el('td');sc.appendChild(el('span','pill'+(!u.active?' off':u.pending?' wait':''),stx));tr.appendChild(sc);
+  tr.appendChild(el('td',null,u.lastLogin?ago(u.lastLogin):'Never'));
+  var ac=el('td'),r2=el('div','row');r2.style.marginTop='0';
+  if(u.pending&&u.active){
+   var apv=el('button','btn sm pri','Approve');apv.type='button';
+   apv.addEventListener('click',function(){apv.disabled=true;api('approve',{email:u.email}).then(loadUsers,function(e){apv.disabled=false;alert((e&&e.message)||'Could not approve.');});});
+   var dec=el('button','btn sm danger','Decline');dec.type='button';
+   dec.addEventListener('click',function(){dec.disabled=true;api('setActive',{email:u.email,active:false}).then(loadUsers,function(e){dec.disabled=false;alert((e&&e.message)||'Could not decline.');});});
+   r2.appendChild(apv);r2.appendChild(dec);ac.appendChild(r2);tr.appendChild(ac);tbd.appendChild(tr);return;
+  }
+  var rp=el('button','btn sm','Reset password');rp.type='button';
+  rp.addEventListener('click',function(){var np=tempPw();rp.disabled=true;api('resetPassword',{email:u.email,password:np}).then(function(){rp.disabled=false;showPw('Password reset',u.email,np);loadUsers();},function(e){rp.disabled=false;alert((e&&e.message)||'Could not reset.');});});
+  r2.appendChild(rp);
+  if(u.email!==uid){var da=el('button','btn sm'+(u.active?' danger':''),u.active?'Deactivate':'Activate');da.type='button';
+   da.addEventListener('click',function(){da.disabled=true;api('setActive',{email:u.email,active:!u.active}).then(loadUsers,function(e){da.disabled=false;alert((e&&e.message)||'Could not update.');});});r2.appendChild(da);}
+  ac.appendChild(r2);tr.appendChild(ac);tbd.appendChild(tr);
+ });
+ tbl.appendChild(tbd);wrap.appendChild(tbl);body.appendChild(wrap);
+}
+
+/* ---------- Settings (admin): Drive link and tools strip ---------- */
+var DEFAULT_TOOLS=[{name:'Document Check',url:''}];
+function tools(){try{var t=JSON.parse(settings.tools||'null');if(Array.isArray(t))return t;}catch(e){}return DEFAULT_TOOLS;}
+function safeUrl(u){return /^https:\/\/\S+$/i.test(u||'');}
+function renderTools(){
+ var nav=$('#toolsNav');nav.textContent='';
+ var cur=el('a',null,'Advisor Training');cur.href='#';cur.setAttribute('aria-current','page');cur.addEventListener('click',function(e){e.preventDefault();window.scrollTo(0,0);showTab(isAdmin?'team':'cur');});nav.appendChild(cur);
+ /* Small Training Drive tab: opens the link the admin sets in Settings. */
+ var du=settings.drive||'';
+ if(DRIVE.test(du)){var dv=el('a',null,'Training Drive');dv.href=du;dv.target='_blank';dv.rel='noopener noreferrer';dv.title='Opens the training Drive folder in a new tab';nav.appendChild(dv);}
+ else{var dn=el('span','off','Training Drive');dn.title=isAdmin?'Add the Drive link in Settings':'The admin has not added the Drive link yet';nav.appendChild(dn);}
+ /* Other tool links are for admins only. */
+ if(!isAdmin)return;
+ tools().forEach(function(t){
+  if(!t||!t.name)return;
+  if(safeUrl(t.url)){var a=el('a',null,t.name);a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';nav.appendChild(a);}
+  else{var s=el('span','off',t.name);s.title='Link not set yet';nav.appendChild(s);}
+ });
+}
+var DRIVE=/^https:\/\/(drive|docs)\.google\.com\/\S+$/i;
+function renderVid(){
+ renderTools();
+ if(!$('#p-drive').hidden)renderDrive();
+ var a=$('#vidBtn'),u=settings.drive||'',ok=DRIVE.test(u);
+ a.hidden=!ok;if(ok){a.href=u;a.title='Opens the training Drive folder in a new tab';}
+}
+function renderSettings(){
+ var body=$('#setBody');body.textContent='';
+ var f1=el('div','fcard');f1.appendChild(el('b',null,'Training Drive link'));
+ f1.appendChild(el('label',null,'Google Drive or Docs link. Leave empty to hide the Drive button.'));
+ var di=el('input');di.value=settings.drive||'';di.placeholder='https://drive.google.com/';di.maxLength=400;f1.appendChild(di);
+ var r1=el('div','row'),b1=el('button','btn pri','Save link'),m1=el('span');b1.type='button';
+ b1.addEventListener('click',function(){var v=di.value.trim();if(v&&!DRIVE.test(v)){m1.className='err';m1.textContent='Use a link that starts with https://drive.google.com/ or https://docs.google.com/';return;}
+  b1.disabled=true;api('setSetting',{key:'drive',value:v}).then(function(){settings.drive=v;renderVid();b1.disabled=false;m1.className='ok';m1.textContent='Saved';},function(e){b1.disabled=false;m1.className='err';m1.textContent=(e&&e.message)||'Could not save.';});});
+ r1.appendChild(b1);r1.appendChild(m1);f1.appendChild(r1);body.appendChild(f1);
+
+ var f2=el('div','fcard');f2.appendChild(el('b',null,'Tools in the OwnWard strip'));
+ f2.appendChild(el('p','hint','These show at the top of the page for everyone. Links must start with https://. A tool without a link shows greyed out.'));
+ var list=el('div');f2.appendChild(list);
+ var rows=tools().map(function(t){return {name:t.name||'',url:t.url||''};});
+ function draw(){
+  list.textContent='';
+  rows.forEach(function(t,i){
+   var r=el('div','trow'),n=el('input'),u=el('input'),x=el('button','btn sm danger','Remove');
+   n.value=t.name;n.placeholder='Tool name';n.maxLength=40;u.value=t.url;u.placeholder='https://';u.maxLength=400;x.type='button';
+   n.addEventListener('input',function(){t.name=n.value;});u.addEventListener('input',function(){t.url=u.value.trim();});
+   x.addEventListener('click',function(){rows.splice(i,1);draw();});
+   r.appendChild(n);r.appendChild(u);r.appendChild(x);list.appendChild(r);
+  });
+ }
+ draw();
+ var r2=el('div','row'),add=el('button','btn','Add tool'),b2=el('button','btn pri','Save tools'),m2=el('span');add.type='button';b2.type='button';
+ add.addEventListener('click',function(){if(rows.length<10){rows.push({name:'',url:''});draw();}});
+ b2.addEventListener('click',function(){
+  var clean=rows.filter(function(t){return t.name.trim();}).map(function(t){return {name:t.name.trim().slice(0,40),url:t.url};});
+  var bad=clean.filter(function(t){return t.url&&!safeUrl(t.url);});
+  if(bad.length){m2.className='err';m2.textContent='Fix the link for '+bad[0].name+': it must start with https://';return;}
+  b2.disabled=true;var v=JSON.stringify(clean);
+  api('setSetting',{key:'tools',value:v}).then(function(){settings.tools=v;renderTools();b2.disabled=false;m2.className='ok';m2.textContent='Saved';},function(e){b2.disabled=false;m2.className='err';m2.textContent=(e&&e.message)||'Could not save.';});
+ });
+ r2.appendChild(add);r2.appendChild(b2);r2.appendChild(m2);f2.appendChild(r2);body.appendChild(f2);
+}
+
+/* ---------- Sign in, sign out, password ---------- */
+var SKEY='ow-session';
+function showCard(id){['#loginForm','#signupForm','#suDone'].forEach(function(s){$(s).hidden=s!==id;});}
+function showLogin(msg){
+ $('#shell').hidden=true;$('#login').hidden=false;$('#pvBox').hidden=!PREVIEW;showCard('#loginForm');
+ $('#lgErr').textContent=msg||'';$('#lgPw').value='';
+ setTimeout(function(){$('#lgEmail').focus();},50);
+}
+function signOutLocal(msg){
+ session=null;user=null;uid=null;isAdmin=false;
+ try{localStorage.removeItem(SKEY);}catch(e){}
+ $('#qz').hidden=true;$('#nsm').hidden=true;
+ showLogin(msg);
+}
+function doLogin(email,password){
+ var btn=$('#lgBtn');btn.disabled=true;$('#lgErr').textContent='';
+ return api('login',{email:email,password:password}).then(function(d){
+  session={token:d.token,user:d.user};try{localStorage.setItem(SKEY,JSON.stringify(session));}catch(e){}
+  btn.disabled=false;enter(d.user);
+ },function(e){btn.disabled=false;$('#lgErr').textContent=(e&&e.message)||'Could not sign in. Check your connection.';});
+}
+$('#loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var em=$('#lgEmail').value.trim().toLowerCase(),pw=$('#lgPw').value;
+ if(!em||!pw){$('#lgErr').textContent='Enter your email and password.';return;}
+ if(!okDomain(em)){$('#lgErr').textContent=DOMAIN_MSG;return;}
+ doLogin(em,pw);
+});
+$('#toSignup').addEventListener('click',function(){showCard('#signupForm');$('#suErr').textContent='';$('#suName').focus();});
+$('#toLogin').addEventListener('click',function(){showCard('#loginForm');$('#lgEmail').focus();});
+$('#suBack').addEventListener('click',function(){showCard('#loginForm');$('#lgEmail').focus();});
+$('#signupForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var v={name:$('#suName').value.trim(),email:$('#suEmail').value.trim().toLowerCase(),password:$('#suPw').value},er=$('#suErr'),btn=$('#suBtn');
+ if(!v.name){er.textContent='Enter your full name.';return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){er.textContent='Enter a valid email.';return;}
+ if(!okDomain(v.email)){er.textContent=DOMAIN_MSG;return;}
+ if(v.password.length<8){er.textContent='Use at least 8 characters for the password.';return;}
+ if(v.password!==$('#suPw2').value){er.textContent='The passwords do not match.';return;}
+ btn.disabled=true;er.textContent='';
+ api('signup',v).then(function(d){
+  btn.disabled=false;['#suName','#suEmail','#suPw','#suPw2'].forEach(function(s){$(s).value='';});
+  if(d.pending){showCard('#suDone');return;}
+  session={token:d.token,user:d.user};try{localStorage.setItem(SKEY,JSON.stringify(session));}catch(x){}
+  enter(d.user);
+ },function(x){btn.disabled=false;er.textContent=(x&&x.message)||'Could not create the login. Check your connection.';});
+});
+$('#pvAdmin').addEventListener('click',function(){doLogin('demo.admin@thefinancialist.co','preview');});
+$('#pvAdv').addEventListener('click',function(){doLogin('sample.advisor@thefinancialist.co','preview');});
+$('#outBtn').addEventListener('click',function(){
+ clearTimeout(tm);
+ var done=function(){signOutLocal('');};
+ (touchedSh&&Object.keys(touchedSh).length?api('saveProgress',{data:{sheets:SH.sheets}}).catch(function(){}):Promise.resolve())
+  .then(function(){return api('logout').catch(function(){});}).then(done,done);
+});
+function changePw(required){
+ openDlg({title:required?'Set your own password':'Change password',required:!!required,
+  intro:required?'You signed in with a temporary password. Choose your own to continue.':'',
+  fields:[{label:'Current password',type:'password',max:100,ac:'current-password'},{label:'New password (at least 8 characters)',type:'password',max:100,ac:'new-password'},{label:'Repeat new password',type:'password',max:100,ac:'new-password'}],
+  ok:'Save password',
+  check:function(v){if(!v[0])return 'Enter your current password.';if(v[1].length<8)return 'Use at least 8 characters.';if(v[1]!==v[2])return 'The new passwords do not match.';if(v[1]===v[0])return 'Choose a password different from the current one.';return '';},
+  done:function(v){return api('changePassword',{oldPassword:v[0],newPassword:v[1]}).then(function(){if(session&&session.user){session.user.mustChange=false;try{localStorage.setItem(SKEY,JSON.stringify(session));}catch(e){}}$('#sync').textContent='Password changed';});}
+ });
+}
+$('#pwBtn').addEventListener('click',function(){changePw(false);});
+
+function resetState(){
+ SH={sheets:{},cur:null};S=blank();view=null;touchedSh={};okRemote=null;settings={};
+ scList=[];scReady=false;scErr='';editing=null;teamDocs=[];teamReady=false;teamErr='';
+}
+function enter(u){
+ resetState();
+ user=u;uid=u.email;isAdmin=u.role==='admin';
+ $('#login').hidden=true;$('#shell').hidden=false;
+ $('#whoName').textContent=u.name;$('#whoRole').textContent=isAdmin?'Admin':'Advisor';
+ $('#tabs').hidden=false;
+ ['#tabTeam','#tabUsers','#tabSet'].forEach(function(s){$(s).hidden=!isAdmin;});
+ /* Advisors have one sheet of their own: no sheet picker, New Sheet, rename or delete. */
+ ['#sheetSel','.sblab','#newBtn'].forEach(function(s){$(s).hidden=!isAdmin;});
+ loadLocal();setActive();buildSelect();render();updateChrome();renderSC();renderSCForm();renderTools();renderVid();
+ showTab(isAdmin?'team':'cur');setPendingBadge(0);checkPending();
+ if(u.mustChange&&!PREVIEW)changePw(true);
+ api('getSettings').then(function(d){settings=d.settings||{};renderTools();renderVid();},function(){});
+ loadCases();
+ api('getProgress').then(function(d){
+  var rem=(d.data&&d.data.sheets)||{};
+  Object.keys(rem).forEach(function(sid){var rs=normSheet(rem[sid]),ls=SH.sheets[sid];if(!ls||(rs.t>ls.t&&!touchedSh[sid]))SH.sheets[sid]=rs;});
+  if(!Object.keys(SH.sheets).length){
+   var old=null;try{old=JSON.parse(localStorage.getItem('curriculum-sheets-v1')||'null');}catch(e){}
+   if(old&&old.sheets){Object.keys(old.sheets).forEach(function(id){var s=normSheet(old.sheets[id]);if(!s.del){s.t=Date.now();SH.sheets[id]=s;touchedSh[id]=true;}});}
+  }
+  if(!live().length&&!isAdmin){createSheet(u.name);return;}
+  saveLocal();refreshAll();
+  if(Object.keys(touchedSh).length)flush();else{okRemote=true;syncText();}
+ },function(e){okRemote=false;syncText();});
+}
+
+/* ---------- Start ---------- */
+(function start(){
+ var s=null;try{s=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){}
+ if(!s||!s.token){showLogin('');return;}
+ session=s;
+ api('me').then(function(d){session.user=d.user;enter(d.user);},function(e){if(e&&e.code==='auth')return;signOutLocal('Could not reach the server. Please sign in again.');});
+})();
+})();
+</script>
+</body></html>

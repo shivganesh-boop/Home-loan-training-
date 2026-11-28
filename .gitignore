@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+.DS_Store
+*.log
+.claude/
+*.pdf
+*.xlsx
+
+# Old React version, no longer used
+/src/
+/package.json
+/package-lock.json
+/vite.config.js
+/index.html
