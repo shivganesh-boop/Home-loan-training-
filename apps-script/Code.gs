@@ -105,6 +105,7 @@ var DOMAIN_MSG = 'Only @' + ALLOWED_DOMAINS.join(' or @') + ' email addresses ca
 function route_(r) {
   var a = String(r.action || '');
   if ((a === 'login' || a === 'signup') && !allowedEmail_(String(r.email || '').trim().toLowerCase())) fail_(DOMAIN_MSG);
+  if (a === 'googleLogin') return googleLogin_();
   if (a === 'login') return login_(r);
   if (a === 'signup') return signup_(r);
   var me = auth_(r.token);
@@ -153,6 +154,36 @@ function login_(r) {
     logEvent_(u, 'sign-in');
     return { token: newSession_(email), user: pub_(u) };
   });
+}
+
+/* Sign in with the Google account that opened the web app.
+   With "Execute as: Me" and access "Anyone within The Financialist", Google tells the script
+   the visitor's company email. First-time visitors are added to Users automatically. */
+function googleLogin_() {
+  var email = '';
+  try { email = String(Session.getActiveUser().getEmail() || '').trim().toLowerCase(); } catch (e) {}
+  if (!email) fail_('Could not read your Google account. Open the site from the company web app link while signed in to your @' + ALLOWED_DOMAINS[0] + ' Google account.', 'nogoogle');
+  if (!allowedEmail_(email)) fail_(DOMAIN_MSG);
+  return withLock_(function () {
+    var u = findRow_('Users', 'email', email), first = false;
+    if (!u) {
+      first = true;
+      var row = { email: email, name: nameFromEmail_(email), role: 'advisor', password: '', salt: '', hash: '', active: true, mustChange: false, failed: 0, lockUntil: '', created: Date.now(), status: '', lastLogin: new Date() };
+      appendObj_('Users', row);
+      u = findRow_('Users', 'email', email);
+    } else {
+      if (!truthy_(u.active)) fail_('Your access has been turned off. Please contact an admin.');
+      updateRow_('Users', u._row, { lastLogin: new Date(), status: '', mustChange: false });
+    }
+    logEvent_(u, first ? 'first visit (Google account)' : 'sign-in (Google account)');
+    var user = pub_(u); user.mustChange = false; user.google = true;
+    return { token: newSession_(email), user: user };
+  });
+}
+
+// "hardik.gangar@thefinancialist.co" -> "Hardik Gangar". Admins can edit the name in the Users tab.
+function nameFromEmail_(email) {
+  return email.split('@')[0].split(/[._-]+/).filter(String).map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1); }).join(' ') || email;
 }
 
 function newSession_(email) {
@@ -350,10 +381,12 @@ function addUser_(r) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail_('Enter a valid email.');
   if (!allowedEmail_(email)) fail_(DOMAIN_MSG);
   if (!name) fail_('Enter the name.');
-  if (pw.length < 8) fail_('Use at least 8 characters for the password.');
+  if (pw && pw.length < 8) fail_('Use at least 8 characters for the password.');
   return withLock_(function () {
     if (findRow_('Users', 'email', email)) fail_('That email already has a login.');
-    insertUser_(email, name, role, pw);
+    // No password: the person signs in with their Google account.
+    if (!pw) appendObj_('Users', { email: email, name: name, role: role, password: '', salt: '', hash: '', active: true, mustChange: false, failed: 0, lockUntil: '', created: Date.now(), status: '', lastLogin: '' });
+    else insertUser_(email, name, role, pw);
     return {};
   });
 }

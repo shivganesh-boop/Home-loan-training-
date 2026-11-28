@@ -247,6 +247,10 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
    <button class="btn pri" id="suBtn" type="submit">Create login</button>
    <p class="small">Already have a login? <button class="lnk" type="button" id="toLogin">Sign in</button></p>
   </form>
+  <div class="lcard" id="gWait" hidden>
+   <h2>Signing you in</h2>
+   <p class="sub" style="font-size:.95rem;margin-top:8px">Using your @thefinancialist.co Google account. This takes a few seconds.</p>
+  </div>
   <div class="lcard" id="suDone" hidden>
    <h2>Request sent</h2>
    <p class="sub" style="font-size:.95rem;margin-top:8px">Thank you. An admin will approve your login shortly. You can sign in with your email and password once it is approved.</p>
@@ -384,7 +388,7 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 
 <section class="panel" id="p-users" hidden>
 <h2 class="ph">Users</h2>
-<p class="hint">Create a login for each person. Share the temporary password with them directly; they set their own password at first sign-in.</p>
+<p class="hint">Everyone signs in with their @thefinancialist.co Google account. Anyone who opens the site is added here automatically on their first visit. You can also add people in advance, for example to make someone an admin before they visit.</p>
 <div id="usersBody"></div>
 </section>
 
@@ -1824,17 +1828,15 @@ function renderUsers(items){
  var nm=fld('Full name',el('input'));nm.maxLength=60;
  var em=fld('Email',el('input'));em.type='email';em.maxLength=120;
  var rs=el('select');[['advisor','Advisor'],['admin','Admin']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];rs.appendChild(op);});fld('Role',rs);
- var pw=fld('Temporary password',el('input'));pw.value=tempPw();pw.maxLength=40;
- f.appendChild(el('b',null,'Add a login'));f.appendChild(g);
- var row=el('div','row'),ab=el('button','btn pri','Create login'),er=el('span','err');ab.type='button';
+ f.appendChild(el('b',null,'Add a person'));f.appendChild(g);
+ var row=el('div','row'),ab=el('button','btn pri','Add person'),er=el('span','err');ab.type='button';
  ab.addEventListener('click',function(){
-  var v={name:nm.value.trim(),email:em.value.trim().toLowerCase(),role:rs.value,password:pw.value};
+  var v={name:nm.value.trim(),email:em.value.trim().toLowerCase(),role:rs.value};
   if(!v.name){er.textContent='Enter the name.';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){er.textContent='Enter a valid email.';return;}
   if(!okDomain(v.email)){er.textContent=DOMAIN_MSG;return;}
-  if(v.password.length<8){er.textContent='Use at least 8 characters for the password.';return;}
   ab.disabled=true;er.textContent='';
-  api('addUser',v).then(function(){showPw('Login created',v.email,v.password);loadUsers();},function(e){ab.disabled=false;er.textContent=(e&&e.message)||'Could not create the login.';});
+  api('addUser',v).then(function(){loadUsers();},function(e){ab.disabled=false;er.textContent=(e&&e.message)||'Could not create the login.';});
  });
  row.appendChild(ab);row.appendChild(er);f.appendChild(row);body.appendChild(f);
  var pend=items.filter(function(u){return u.pending&&u.active;});
@@ -1858,7 +1860,7 @@ function renderUsers(items){
    dec.addEventListener('click',function(){dec.disabled=true;api('setActive',{email:u.email,active:false}).then(loadUsers,function(e){dec.disabled=false;alert((e&&e.message)||'Could not decline.');});});
    r2.appendChild(apv);r2.appendChild(dec);ac.appendChild(r2);tr.appendChild(ac);tbd.appendChild(tr);return;
   }
-  var rp=el('button','btn sm','Reset password');rp.type='button';
+  var rp=el('button','btn sm','Reset password');rp.type='button';rp.hidden=true;
   rp.addEventListener('click',function(){var np=tempPw();rp.disabled=true;api('resetPassword',{email:u.email,password:np}).then(function(){rp.disabled=false;showPw('Password reset',u.email,np);loadUsers();},function(e){rp.disabled=false;alert((e&&e.message)||'Could not reset.');});});
   r2.appendChild(rp);
   if(u.email!==uid){var da=el('button','btn sm'+(u.active?' danger':''),u.active?'Deactivate':'Activate');da.type='button';
@@ -1933,7 +1935,7 @@ function renderSettings(){
 
 /* ---------- Sign in, sign out, password ---------- */
 var SKEY='ow-session';
-function showCard(id){['#loginForm','#signupForm','#suDone'].forEach(function(s){$(s).hidden=s!==id;});}
+function showCard(id){['#loginForm','#signupForm','#suDone','#gWait'].forEach(function(s){$(s).hidden=s!==id;});}
 function showLogin(msg){
  $('#shell').hidden=true;$('#login').hidden=false;$('#pvBox').hidden=!PREVIEW;showCard('#loginForm');
  $('#lgErr').textContent=msg||'';$('#lgPw').value='';
@@ -2012,7 +2014,9 @@ function enter(u){
  ['#sheetSel','.sblab','#newBtn'].forEach(function(s){$(s).hidden=!isAdmin;});
  loadLocal();setActive();buildSelect();render();updateChrome();renderSC();renderSCForm();renderTools();renderVid();
  showTab(isAdmin?'team':'cur');setPendingBadge(0);checkPending();
- if(u.mustChange&&!PREVIEW)changePw(true);
+ /* Google-account sign-in: no password to change, and signing out would just sign straight back in. */
+ var G=!!u.google;$('#pwBtn').hidden=G;$('#outBtn').hidden=G;
+ if(u.mustChange&&!PREVIEW&&!G)changePw(true);
  api('getSettings').then(function(d){settings=d.settings||{};renderTools();renderVid();},function(){});
  loadCases();
  api('getProgress').then(function(d){
@@ -2029,7 +2033,16 @@ function enter(u){
 }
 
 /* ---------- Start ---------- */
+/* On the company web app, the Google account is the login: sign in automatically on every visit. */
+function googleSignIn(){
+ $('#shell').hidden=true;$('#login').hidden=false;$('#pvBox').hidden=true;showCard('#gWait');
+ api('googleLogin').then(function(d){
+  session={token:d.token,user:d.user};try{localStorage.setItem(SKEY,JSON.stringify(session));}catch(x){}
+  enter(d.user);
+ },function(e){showLogin((e&&e.message)||'Could not sign you in with your Google account.');});
+}
 (function start(){
+ if(hasGSR()){googleSignIn();return;}
  var s=null;try{s=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){}
  if(!s||!s.token){showLogin('');return;}
  session=s;

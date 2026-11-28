@@ -24,6 +24,18 @@ Open the link. Google asks for a company Google sign-in if needed, then the OwnW
 
 Every time `Code.gs` or `Index.html` changes, paste the new version and deploy a **New version** again.
 
+## Signing in: the Google account is the login
+
+On the web app link, people do not type a password. The site reads the @thefinancialist.co Google account they opened it with and signs them in automatically.
+
+- **First visit:** they are added to the Users tab (name taken from the email, for example `hardik.gangar` becomes "Hardik Gangar") and LoginLog gets a "first visit (Google account)" row.
+- **Every later visit:** LoginLog gets a "sign-in (Google account)" row and `lastLogin` updates in Users.
+- **Admins:** set `role` to `admin` in the Users tab, or use the app's Users tab. Hardik and Nikunj are already admins.
+- **Turning someone off:** Deactivate them in the app's Users tab, or set `active` to FALSE in the sheet.
+- After pasting this version of `Code.gs`, run **setup** once from the editor and approve the new permission (reading the visitor's email address). Then deploy a New version.
+
+The old `password` column is no longer used for sign-in on the web app; you can clear it.
+
 ## Who can get in
 
 - Only `@thefinancialist.co` emails. Sign-up, sign-in and admin-created logins all refuse other emails, on the page and on the server.
