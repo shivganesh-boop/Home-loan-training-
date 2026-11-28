@@ -247,6 +247,13 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
    <button class="btn pri" id="suBtn" type="submit">Create login</button>
    <p class="small">Already have a login? <button class="lnk" type="button" id="toLogin">Sign in</button></p>
   </form>
+  <div class="lcard" id="gCard" hidden>
+   <h2>Sign in</h2>
+   <p class="sub" style="font-size:.95rem;margin-top:8px">Use your @thefinancialist.co Google account. No separate password is needed.</p>
+   <div class="err" id="gErr" role="alert" style="margin-top:10px"></div>
+   <button class="btn pri" type="button" id="gBtn">Sign in with your Financialist account</button>
+   <p class="small">Only @thefinancialist.co accounts can use this site. If Google shows a different account, switch to your Financialist account and reload.</p>
+  </div>
   <div class="lcard" id="gWait" hidden>
    <h2>Signing you in</h2>
    <p class="sub" style="font-size:.95rem;margin-top:8px">Using your @thefinancialist.co Google account. This takes a few seconds.</p>
@@ -1827,11 +1834,10 @@ function renderUsers(items){
  function fld(lab,inp){var w=el('div');w.appendChild(el('label',null,lab));w.appendChild(inp);g.appendChild(w);return inp;}
  var nm=fld('Full name',el('input'));nm.maxLength=60;
  var em=fld('Email',el('input'));em.type='email';em.maxLength=120;
- var rs=el('select');[['advisor','Advisor'],['admin','Admin']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];rs.appendChild(op);});fld('Role',rs);
- f.appendChild(el('b',null,'Add a person'));f.appendChild(g);
+ f.appendChild(el('b',null,'Add a person'));f.appendChild(el('p','hint','Admins are fixed: Hardik Gangar, Nikunj Nishar and Shiv Ganesh. Everyone else is an advisor.'));f.appendChild(g);
  var row=el('div','row'),ab=el('button','btn pri','Add person'),er=el('span','err');ab.type='button';
  ab.addEventListener('click',function(){
-  var v={name:nm.value.trim(),email:em.value.trim().toLowerCase(),role:rs.value};
+  var v={name:nm.value.trim(),email:em.value.trim().toLowerCase(),};
   if(!v.name){er.textContent='Enter the name.';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){er.textContent='Enter a valid email.';return;}
   if(!okDomain(v.email)){er.textContent=DOMAIN_MSG;return;}
@@ -1935,7 +1941,7 @@ function renderSettings(){
 
 /* ---------- Sign in, sign out, password ---------- */
 var SKEY='ow-session';
-function showCard(id){['#loginForm','#signupForm','#suDone','#gWait'].forEach(function(s){$(s).hidden=s!==id;});}
+function showCard(id){['#loginForm','#signupForm','#suDone','#gWait','#gCard'].forEach(function(s){$(s).hidden=s!==id;});}
 function showLogin(msg){
  $('#shell').hidden=true;$('#login').hidden=false;$('#pvBox').hidden=!PREVIEW;showCard('#loginForm');
  $('#lgErr').textContent=msg||'';$('#lgPw').value='';
@@ -1945,7 +1951,7 @@ function signOutLocal(msg){
  session=null;user=null;uid=null;isAdmin=false;
  try{localStorage.removeItem(SKEY);}catch(e){}
  $('#qz').hidden=true;$('#nsm').hidden=true;
- showLogin(msg);
+ if(hasGSR())showGoogleLogin(msg);else showLogin(msg);
 }
 function doLogin(email,password){
  var btn=$('#lgBtn');btn.disabled=true;$('#lgErr').textContent='';
@@ -2015,7 +2021,7 @@ function enter(u){
  loadLocal();setActive();buildSelect();render();updateChrome();renderSC();renderSCForm();renderTools();renderVid();
  showTab(isAdmin?'team':'cur');setPendingBadge(0);checkPending();
  /* Google-account sign-in: no password to change, and signing out would just sign straight back in. */
- var G=!!u.google;$('#pwBtn').hidden=G;$('#outBtn').hidden=G;
+ var G=!!u.google;$('#pwBtn').hidden=G;$('#outBtn').hidden=false;
  if(u.mustChange&&!PREVIEW&&!G)changePw(true);
  api('getSettings').then(function(d){settings=d.settings||{};renderTools();renderVid();},function(){});
  loadCases();
@@ -2034,15 +2040,19 @@ function enter(u){
 
 /* ---------- Start ---------- */
 /* On the company web app, the Google account is the login: sign in automatically on every visit. */
+function showGoogleLogin(msg){
+ $('#shell').hidden=true;$('#login').hidden=false;$('#pvBox').hidden=true;showCard('#gCard');$('#gErr').textContent=msg||'';
+}
 function googleSignIn(){
  $('#shell').hidden=true;$('#login').hidden=false;$('#pvBox').hidden=true;showCard('#gWait');
  api('googleLogin').then(function(d){
   session={token:d.token,user:d.user};try{localStorage.setItem(SKEY,JSON.stringify(session));}catch(x){}
   enter(d.user);
- },function(e){showLogin((e&&e.message)||'Could not sign you in with your Google account.');});
+ },function(e){showGoogleLogin((e&&e.message)||'Could not sign you in with your Google account.');});
 }
+$('#gBtn').addEventListener('click',googleSignIn);
 (function start(){
- if(hasGSR()){googleSignIn();return;}
+ if(hasGSR()){showGoogleLogin('');return;}
  var s=null;try{s=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){}
  if(!s||!s.token){showLogin('');return;}
  session=s;

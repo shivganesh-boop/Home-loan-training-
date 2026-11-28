@@ -16,8 +16,14 @@
 
 var ADMINS = [
   { email: 'hardik.gangar@thefinancialist.co', name: 'Hardik Gangar' },
-  { email: 'nikunj.nishar@thefinancialist.co', name: 'Nikunj Nishar' } // confirm this address before running setup()
+  { email: 'nikunj.nishar@thefinancialist.co', name: 'Nikunj Nishar' }, // confirm this address
+  { email: 'shiv.ganesh@thefinancialist.co', name: 'Shiv Ganesh' }
 ];
+// Only the people above are admins. Everyone else is an advisor, whatever the sheet's role column says.
+function roleOf_(email) {
+  email = String(email || '').trim().toLowerCase();
+  return ADMINS.some(function (a) { return a.email.toLowerCase() === email; }) ? 'admin' : 'advisor';
+}
 var SESSION_DAYS = 7;
 var HASH_ROUNDS = 300;
 var MAX_FAILS = 5;
@@ -168,12 +174,13 @@ function googleLogin_() {
     var u = findRow_('Users', 'email', email), first = false;
     if (!u) {
       first = true;
-      var row = { email: email, name: nameFromEmail_(email), role: 'advisor', password: '', salt: '', hash: '', active: true, mustChange: false, failed: 0, lockUntil: '', created: Date.now(), status: '', lastLogin: new Date() };
+      var row = { email: email, name: nameFromEmail_(email), role: roleOf_(email), password: '', salt: '', hash: '', active: true, mustChange: false, failed: 0, lockUntil: '', created: Date.now(), status: '', lastLogin: new Date() };
       appendObj_('Users', row);
       u = findRow_('Users', 'email', email);
     } else {
       if (!truthy_(u.active)) fail_('Your access has been turned off. Please contact an admin.');
-      updateRow_('Users', u._row, { lastLogin: new Date(), status: '', mustChange: false });
+      updateRow_('Users', u._row, { lastLogin: new Date(), status: '', mustChange: false, role: roleOf_(email) });
+      u.role = roleOf_(email);
     }
     logEvent_(u, first ? 'first visit (Google account)' : 'sign-in (Google account)');
     var user = pub_(u); user.mustChange = false; user.google = true;
@@ -258,6 +265,7 @@ function auth_(token) {
   if (!s || Number(s.expires) < Date.now()) fail_('Please sign in again.', 'auth');
   var u = findRow_('Users', 'email', s.email);
   if (!u || !truthy_(u.active) || u.status === 'pending' || !allowedEmail_(u.email)) fail_('Please sign in again.', 'auth');
+  u.role = roleOf_(u.email);
   return u;
 }
 
@@ -376,7 +384,7 @@ function setSetting_(key, value) {
 function addUser_(r) {
   var email = String(r.email || '').trim().toLowerCase();
   var name = String(r.name || '').trim().slice(0, 60);
-  var role = r.role === 'admin' ? 'admin' : 'advisor';
+  var role = roleOf_(email);
   var pw = String(r.password || '');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail_('Enter a valid email.');
   if (!allowedEmail_(email)) fail_(DOMAIN_MSG);
@@ -421,10 +429,10 @@ function insertUser_(email, name, role, pw) {
   appendObj_('Users', Object.assign(pwFields_(pw), { email: email, name: name, role: role, active: true, mustChange: true, failed: 0, lockUntil: '', created: Date.now() }));
 }
 
-function pub_(u) { return { email: u.email, name: u.name, role: u.role, mustChange: truthy_(u.mustChange) }; }
+function pub_(u) { return { email: u.email, name: u.name, role: roleOf_(u.email), mustChange: truthy_(u.mustChange) }; }
 function userOut_(u) {
   var ll = u.lastLogin instanceof Date ? u.lastLogin.getTime() : (Number(u.lastLogin) || 0);
-  return { email: u.email, name: u.name, role: u.role, active: truthy_(u.active), pending: u.status === 'pending', mustChange: truthy_(u.mustChange), created: Number(u.created) || 0, lastLogin: ll };
+  return { email: u.email, name: u.name, role: roleOf_(u.email), active: truthy_(u.active), pending: u.status === 'pending', mustChange: truthy_(u.mustChange), created: Number(u.created) || 0, lastLogin: ll };
 }
 
 /* ---------- Helpers ---------- */
