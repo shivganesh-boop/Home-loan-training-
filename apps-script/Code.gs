@@ -444,8 +444,21 @@ function userOut_(u) {
 var GEMINI_MODEL = 'gemini-2.5-flash';
 var TRANSCRIPTS_PER_DAY = 20;
 
+// Gets the key from Script Properties, without stray spaces or quotes.
+function geminiKey_() {
+  return String(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '').replace(/[\s"']/g, '');
+}
+// Calls Gemini with the key in the request header; if Google refuses that, retries with the key in the address.
+function geminiFetch_(key, body) {
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
+  var opts = { method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true };
+  var res = UrlFetchApp.fetch(url, Object.assign({ headers: { 'x-goog-api-key': key } }, opts));
+  if (res.getResponseCode() === 401 || res.getResponseCode() === 403) res = UrlFetchApp.fetch(url + '?key=' + encodeURIComponent(key), opts);
+  return res;
+}
+
 function analyzeTranscript_(me, r) {
-  var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  var key = geminiKey_();
   if (!key) fail_('Transcript reading is not set up yet. An admin needs to add the Gemini API key (GEMINI_API_KEY) in the Apps Script project settings.');
   var text = String(r.text || '').slice(0, 300000);
   var file = r.file && r.file.data ? { mime: String(r.file.mimeType || ''), data: String(r.file.data) } : null;
@@ -496,15 +509,12 @@ function analyzeTranscript_(me, r) {
       }
     }
   };
-  var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
-    method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key },
-    payload: JSON.stringify(body), muteHttpExceptions: true
-  });
+  var res = geminiFetch_(key, body);
   var code = res.getResponseCode(), raw = res.getContentText();
   if (code !== 200) {
     var msg = '';
     try { msg = JSON.parse(raw).error.message; } catch (e) {}
-    if (code === 400 && /API key/i.test(msg)) fail_('The Gemini API key is not valid. An admin needs to check GEMINI_API_KEY in the project settings.');
+    if ((code === 400 || code === 401 || code === 403) && /API key/i.test(msg)) fail_('The Gemini API key is not valid. An admin needs to check GEMINI_API_KEY in the project settings.');
     if (code === 429) fail_('Gemini is busy or the usage limit was reached. Please try again in a few minutes.');
     fail_('Gemini could not read the transcript (error ' + code + (msg ? ': ' + msg.slice(0, 160) : '') + ').');
   }
@@ -525,12 +535,10 @@ function analyzeTranscript_(me, r) {
 
 // Run this once from the editor after adding the key: it asks for the new permission and checks the key works.
 function testGemini() {
-  var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  var key = geminiKey_();
   if (!key) { Logger.log('No GEMINI_API_KEY in Script Properties yet.'); return; }
-  var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
-    method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with the single word OK.' }] }] })
-  });
+  Logger.log('Key found: starts with ' + key.slice(0, 4) + ', ' + key.length + ' characters. A Gemini key from AI Studio usually starts with AIza and has 39 characters.');
+  var res = geminiFetch_(key, { contents: [{ role: 'user', parts: [{ text: 'Reply with the single word OK.' }] }] });
   Logger.log('Gemini answered with status ' + res.getResponseCode() + (res.getResponseCode() === 200 ? ': the key works.' : ': ' + res.getContentText().slice(0, 300)));
 }
 
