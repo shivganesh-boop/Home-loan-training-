@@ -343,7 +343,7 @@ function caseOut_(c) { return { id: String(c.id), title: c.title, mod: Number(c.
 function saveCase_(item) {
   var title = String(item.title || '').trim().slice(0, 120);
   if (!title) fail_('Add a title first.');
-  var mod = Math.max(0, Math.min(18, Number(item.mod) || 0));
+  var mod = Math.max(0, Math.min(21, Number(item.mod) || 0));
   var details = String(item.details || '').slice(0, 3000);
   return withLock_(function () {
     var now = Date.now();
