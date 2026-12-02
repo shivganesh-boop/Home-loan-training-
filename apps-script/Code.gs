@@ -133,6 +133,7 @@ function route_(r) {
     case 'resetPassword': admin(); return resetPassword_(r);
     case 'setActive': admin(); return setActive_(me, r);
     case 'approve': admin(); return approve_(r);
+    case 'analyzeTranscript': return analyzeTranscript_(me, r);
   }
   fail_('Unknown action.');
 }
@@ -433,6 +434,104 @@ function pub_(u) { return { email: u.email, name: u.name, role: roleOf_(u.email)
 function userOut_(u) {
   var ll = u.lastLogin instanceof Date ? u.lastLogin.getTime() : (Number(u.lastLogin) || 0);
   return { email: u.email, name: u.name, role: roleOf_(u.email), active: truthy_(u.active), pending: u.status === 'pending', mustChange: truthy_(u.mustChange), created: Number(u.created) || 0, lastLogin: ll };
+}
+
+/* ---------- Transcript analysis with Gemini ----------
+   The page sends a transcript (text, or a PDF as base64) and the list of curriculum topics.
+   Gemini returns which topics the session actually covered. Nothing is ticked here:
+   the person reviews the list on the page and ticks what they agree with.
+   Setup: Project Settings > Script Properties > add GEMINI_API_KEY (from Google AI Studio). */
+var GEMINI_MODEL = 'gemini-2.5-flash';
+var TRANSCRIPTS_PER_DAY = 20;
+
+function analyzeTranscript_(me, r) {
+  var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!key) fail_('Transcript reading is not set up yet. An admin needs to add the Gemini API key (GEMINI_API_KEY) in the Apps Script project settings.');
+  var text = String(r.text || '').slice(0, 300000);
+  var file = r.file && r.file.data ? { mime: String(r.file.mimeType || ''), data: String(r.file.data) } : null;
+  if (file && file.mime !== 'application/pdf') fail_('Only PDF files can be sent as files. For other formats, the text is read on the page.');
+  if (file && file.data.length > 14000000) fail_('That PDF is too large. Use a file under 10 MB.');
+  if (!file && text.replace(/\s+/g, '').length < 200) fail_('The transcript is too short to read. Paste or upload the full transcript.');
+  var topics = (Array.isArray(r.topics) ? r.topics : []).slice(0, 300).map(function (t) {
+    return { id: String(t.id || '').replace(/[^\w]/g, '').slice(0, 40), mod: String(t.mod || '').slice(0, 80), label: String(t.label || '').slice(0, 200), desc: String(t.desc || '').slice(0, 400) };
+  }).filter(function (t) { return t.id; });
+  if (!topics.length) fail_('No curriculum topics were sent.');
+
+  // A simple daily limit per person, to keep the Gemini bill predictable.
+  var props = PropertiesService.getScriptProperties();
+  var dayKey = 'tx-' + me.email + '-' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+  var used = Number(props.getProperty(dayKey)) || 0;
+  if (used >= TRANSCRIPTS_PER_DAY) fail_('You have reached today\'s limit of ' + TRANSCRIPTS_PER_DAY + ' transcripts. Try again tomorrow.');
+  props.setProperty(dayKey, String(used + 1));
+
+  var list = topics.map(function (t) { return t.id + ' | ' + t.mod + ' | ' + t.label + ': ' + t.desc; }).join('\n');
+  var prompt = [
+    'You are reviewing a training session for home loan advisors at OwnWard, an Indian home loan advisory firm.',
+    'The transcript may mix English and Hindi (in Devanagari or Roman script) and may have speaker labels and transcription errors.',
+    'Below is the training curriculum: one topic per line, as "id | module | topic: description".',
+    '',
+    'Decide which topics this session actually taught, explained or discussed in substance.',
+    'Count a topic only when the session gave real content on it: an explanation, a rule, a worked example, a case or a clear instruction.',
+    'Do not count a topic that is only named in passing.',
+    'For each topic you count, give a reason of at most 25 words, in English, saying what the session said about it.',
+    'Use only ids from the list. If nothing matches, return an empty list.',
+    '',
+    'CURRICULUM:',
+    list,
+    '',
+    file ? 'TRANSCRIPT: see the attached PDF.' : 'TRANSCRIPT:\n' + text
+  ].join('\n');
+
+  var parts = [{ text: prompt }];
+  if (file) parts.push({ inline_data: { mime_type: 'application/pdf', data: file.data } });
+  var body = {
+    contents: [{ role: 'user', parts: parts }],
+    generationConfig: {
+      temperature: 0.2,
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'OBJECT',
+        properties: { matches: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: { type: 'STRING' }, reason: { type: 'STRING' } }, required: ['id', 'reason'] } } },
+        required: ['matches']
+      }
+    }
+  };
+  var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
+    method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key },
+    payload: JSON.stringify(body), muteHttpExceptions: true
+  });
+  var code = res.getResponseCode(), raw = res.getContentText();
+  if (code !== 200) {
+    var msg = '';
+    try { msg = JSON.parse(raw).error.message; } catch (e) {}
+    if (code === 400 && /API key/i.test(msg)) fail_('The Gemini API key is not valid. An admin needs to check GEMINI_API_KEY in the project settings.');
+    if (code === 429) fail_('Gemini is busy or the usage limit was reached. Please try again in a few minutes.');
+    fail_('Gemini could not read the transcript (error ' + code + (msg ? ': ' + msg.slice(0, 160) : '') + ').');
+  }
+  var out = [];
+  try {
+    var data = JSON.parse(raw);
+    var txt = data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('');
+    out = JSON.parse(txt).matches || [];
+  } catch (e) { fail_('Gemini returned an answer that could not be read. Please try again.'); }
+  var valid = {};
+  topics.forEach(function (t) { valid[t.id] = true; });
+  var seen = {};
+  out = out.filter(function (m) { var ok = m && valid[m.id] && !seen[m.id]; if (ok) seen[m.id] = true; return ok; })
+           .map(function (m) { return { id: m.id, reason: String(m.reason || '').slice(0, 300) }; });
+  withLock_(function () { logEvent_(me, 'transcript read (' + out.length + ' topics found)'); });
+  return { matches: out };
+}
+
+// Run this once from the editor after adding the key: it asks for the new permission and checks the key works.
+function testGemini() {
+  var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!key) { Logger.log('No GEMINI_API_KEY in Script Properties yet.'); return; }
+  var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
+    method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with the single word OK.' }] }] })
+  });
+  Logger.log('Gemini answered with status ' + res.getResponseCode() + (res.getResponseCode() === 200 ? ': the key works.' : ': ' + res.getContentText().slice(0, 300)));
 }
 
 /* ---------- Helpers ---------- */

@@ -58,3 +58,14 @@ To add people in bulk, type rows in the Users tab (`email`, `name`, `role` = adv
 - The gate logo is drawn to match the brand guide. Swap in the master SVG artwork when available.
 - Quiz questions live in the page under "QUIZ BANK".
 - Vercel is not needed any more. A page hosted outside Google cannot reach a script limited to "Anyone within The Financialist".
+
+## Transcript button (Gemini)
+
+The **Transcript** button reads a training transcript with Google Gemini and suggests which curriculum topics it covered. The person reviews the list and ticks the ones they agree with, on their own sheet.
+
+1. Get a key at https://aistudio.google.com/apikey (Create API key).
+2. In Apps Script: **Project Settings (gear) > Script Properties > Add script property**. Property `GEMINI_API_KEY`, value: the key. Save.
+3. In the editor, pick **testGemini** and click **Run**. Approve the new permission (connecting to an external service). The log should say "the key works".
+4. Deploy a New version.
+
+Limits: 20 transcripts per person per day, PDFs up to 10 MB. The model is set by `GEMINI_MODEL` at the top of the Gemini section in `Code.gs`.
