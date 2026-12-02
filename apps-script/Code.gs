@@ -441,7 +441,11 @@ function userOut_(u) {
    Gemini returns which topics the session actually covered. Nothing is ticked here:
    the person reviews the list on the page and ticks what they agree with.
    Setup: Project Settings > Script Properties > add GEMINI_API_KEY (from Google AI Studio). */
-var GEMINI_MODEL = 'gemini-2.5-flash';
+// Default model. To switch without editing code, add a Script Property GEMINI_MODEL with another model name.
+var GEMINI_MODEL = 'gemini-3.5-flash-lite';
+function geminiModel_() {
+  return String(PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL') || GEMINI_MODEL).replace(/[^\w.\-]/g, '') || GEMINI_MODEL;
+}
 var TRANSCRIPTS_PER_DAY = 20;
 
 // Gets the key from Script Properties, without stray spaces or quotes.
@@ -450,7 +454,7 @@ function geminiKey_() {
 }
 // Calls Gemini with the key in the request header; if Google refuses that, retries with the key in the address.
 function geminiFetch_(key, body) {
-  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + geminiModel_() + ':generateContent';
   var opts = { method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true };
   var res = UrlFetchApp.fetch(url, Object.assign({ headers: { 'x-goog-api-key': key } }, opts));
   if (res.getResponseCode() === 401 || res.getResponseCode() === 403) res = UrlFetchApp.fetch(url + '?key=' + encodeURIComponent(key), opts);
@@ -537,7 +541,7 @@ function analyzeTranscript_(me, r) {
 function testGemini() {
   var key = geminiKey_();
   if (!key) { Logger.log('No GEMINI_API_KEY in Script Properties yet.'); return; }
-  Logger.log('Key found: starts with ' + key.slice(0, 4) + ', ' + key.length + ' characters. A Gemini key from AI Studio usually starts with AIza and has 39 characters.');
+  Logger.log('Key found: starts with ' + key.slice(0, 4) + ', ' + key.length + ' characters (Gemini keys start with AIza or AQ.). Model: ' + geminiModel_() + '.');
   var res = geminiFetch_(key, { contents: [{ role: 'user', parts: [{ text: 'Reply with the single word OK.' }] }] });
   Logger.log('Gemini answered with status ' + res.getResponseCode() + (res.getResponseCode() === 200 ? ': the key works.' : ': ' + res.getContentText().slice(0, 300)));
 }

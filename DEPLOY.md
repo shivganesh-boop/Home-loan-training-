@@ -68,4 +68,4 @@ The **Transcript** button reads a training transcript with Google Gemini and sug
 3. In the editor, pick **testGemini** and click **Run**. Approve the new permission (connecting to an external service). The log should say "the key works".
 4. Deploy a New version.
 
-Limits: 20 transcripts per person per day, PDFs up to 10 MB. The model is set by `GEMINI_MODEL` at the top of the Gemini section in `Code.gs`.
+Limits: 20 transcripts per person per day, PDFs up to 10 MB. The model defaults to `gemini-3.5-flash-lite`. To change it, add a Script Property `GEMINI_MODEL` with another model name.
