@@ -6,6 +6,7 @@
  *   Sessions      token, email, expires
  *   Progress      email, data (JSON of the user's sheets), updated
  *   SpecialCases  id, title, mod, details, createdAt, updatedAt
+ *   Glossary      id, term, meaning, email, name, createdAt, updatedAt   (anyone signed in can add)
  *   Settings      key, value   (drive = Drive link, tools = JSON list for the top strip)
  *   LoginLog      time, name, email, role, event   (every sign-up, sign-in and approval)
  *   Summary       one readable row per person: topics clear, modules, quiz scores, last active
@@ -37,6 +38,7 @@ var TABS = {
   Sessions: ['token', 'email', 'expires'],
   Progress: ['email', 'data', 'updated'],
   SpecialCases: ['id', 'title', 'mod', 'details', 'createdAt', 'updatedAt'],
+  Glossary: ['id', 'term', 'meaning', 'email', 'name', 'createdAt', 'updatedAt'],
   Settings: ['key', 'value'],
   LoginLog: ['time', 'name', 'email', 'role', 'event'],
   Summary: ['email', 'name', 'role', 'status', 'topicsClear', 'percentClear', 'modulesComplete', 'quizAttempts', 'lastQuiz', 'bestQuiz', 'lastActive']
@@ -126,6 +128,9 @@ function route_(r) {
     case 'listCases': return { items: rows_('SpecialCases').map(caseOut_) };
     case 'saveCase': admin(); return saveCase_(r.item || {});
     case 'deleteCase': admin(); return withLock_(function () { deleteWhere_('SpecialCases', 'id', String(r.id)); return {}; });
+    case 'listGlossary': return { items: rows_('Glossary').map(termOut_) };
+    case 'saveTerm': return saveTerm_(me, r.item || {});
+    case 'deleteTerm': return deleteTerm_(me, String(r.id || ''));
     case 'getSettings': return { settings: readSettings_() };
     case 'setSetting': admin(); return setSetting_(r.key, r.value);
     case 'listUsers': admin(); return { items: rows_('Users').map(userOut_) };
@@ -344,13 +349,43 @@ function caseOut_(c) { return { id: String(c.id), title: c.title, mod: Number(c.
 function saveCase_(item) {
   var title = String(item.title || '').trim().slice(0, 120);
   if (!title) fail_('Add a title first.');
-  var mod = Math.max(0, Math.min(21, Number(item.mod) || 0));
+  var mod = Math.max(0, Math.min(18, Number(item.mod) || 0));
   var details = String(item.details || '').slice(0, 3000);
   return withLock_(function () {
     var now = Date.now();
     var ex = item.id ? findRow_('SpecialCases', 'id', String(item.id)) : null;
     if (ex) updateRow_('SpecialCases', ex._row, { title: title, mod: mod, details: details, updatedAt: now });
     else appendObj_('SpecialCases', { id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 6), title: title, mod: mod, details: details, createdAt: now, updatedAt: now });
+    return {};
+  });
+}
+
+/* ---------- Glossary: anyone signed in adds terms; people edit their own, admins edit any ---------- */
+function termOut_(g) { return { id: String(g.id), term: g.term, meaning: g.meaning, email: String(g.email || ''), name: g.name, createdAt: Number(g.createdAt) || 0, updatedAt: Number(g.updatedAt) || 0 }; }
+function canEditTerm_(me, row) { return me.role === 'admin' || String(row.email || '').toLowerCase() === String(me.email || '').toLowerCase(); }
+
+function saveTerm_(me, item) {
+  var term = String(item.term || '').trim().slice(0, 80);
+  if (!term) fail_('Add the word first.');
+  var meaning = String(item.meaning || '').trim().slice(0, 2000);
+  if (!meaning) fail_('Add what it means.');
+  return withLock_(function () {
+    var now = Date.now();
+    var ex = item.id ? findRow_('Glossary', 'id', String(item.id)) : null;
+    if (ex) {
+      if (!canEditTerm_(me, ex)) fail_('You can only edit words you added.', 'forbidden');
+      updateRow_('Glossary', ex._row, { term: term, meaning: meaning, updatedAt: now });
+    } else appendObj_('Glossary', { id: 'g' + now.toString(36) + Math.random().toString(36).slice(2, 6), term: term, meaning: meaning, email: me.email, name: me.name || me.email, createdAt: now, updatedAt: now });
+    return {};
+  });
+}
+
+function deleteTerm_(me, id) {
+  return withLock_(function () {
+    var ex = findRow_('Glossary', 'id', id);
+    if (!ex) return {};
+    if (!canEditTerm_(me, ex)) fail_('You can only delete words you added.', 'forbidden');
+    sheet_('Glossary').deleteRow(ex._row);
     return {};
   });
 }
@@ -579,7 +614,12 @@ function withLock_(fn) {
   try { return fn(); } finally { lock.releaseLock(); }
 }
 function sheet_(n) {
-  var sh = SpreadsheetApp.getActive().getSheetByName(n);
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(n);
+  if (!sh && n === 'Glossary') {
+    sh = ss.insertSheet(n);
+    sh.getRange(1, 1, 1, TABS[n].length).setValues([TABS[n]]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
   if (!sh) fail_('The ' + n + ' tab is missing. Run setup() first.');
   return sh;
 }

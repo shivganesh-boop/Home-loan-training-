@@ -124,7 +124,14 @@ h3{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercas
 .fcard input,.fcard select,.fcard textarea,#scSearch,.nsin{font:inherit;font-size:.92rem;width:100%;padding:8px 10px;border:1px solid var(--n20);border-radius:8px;background:#fff;color:var(--navy)}
 .fcard textarea{min-height:90px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
-#scSearch{margin:6px 0 4px}
+#scSearch,#glSearch{margin:6px 0 4px}
+#glSearch{font:inherit;font-size:.92rem;width:100%;padding:8px 10px;border:1px solid var(--n20);border-radius:8px;background:#fff;color:var(--navy)}
+#glList{list-style:none;padding:0;margin:8px 0 0}
+.gl{padding:10px 0;border-top:1px solid var(--n20)}
+.gl:first-child{border-top:0}
+.gl .ttl{font-weight:700;overflow-wrap:anywhere}
+.gl .meta{font-size:.78rem;color:var(--stone);margin:2px 0 4px}
+.gl p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .cs{margin:12px 0}
 .cs label{align-items:flex-start}
@@ -313,7 +320,7 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 
 <section class="panel" id="p-cur">
 <nav class="flow">
-<a href="#m1">1 Communication</a><a href="#m2">2 Eligibility</a><a href="#m3">3 Property</a><a href="#m4">4 Tech</a><a href="#m5">5 Rate grid</a><a href="#m6">6 Documents</a><a href="#m7">7 Verification</a><a href="#m8">8 Loan flow</a><a href="#m9">9 Bankers</a><a href="#m10">10 OwnWard</a><a href="#m11">11 Reports</a><a href="#m12">12 Tax</a><a href="#m13">13 Compliance</a><a href="#m14">14 Ethics</a><a href="#m15">15 Loan mechanics</a><a href="#m16">16 Commission</a><a href="#m17">17 Glossary</a><a href="#m18">18 Free benefits</a><a href="#m19">19 Ownership</a><a href="#m20">20 Client journey</a><a href="#m21">21 Special cases</a>
+<a href="#m1">1 Communication</a><a href="#m2">2 Eligibility</a><a href="#m3">3 Property</a><a href="#m4">4 Tech</a><a href="#m5">5 Rate grid</a><a href="#m6">6 Documents</a><a href="#m7">7 Loan flow</a><a href="#m8">8 Bankers</a><a href="#m9">9 OwnWard</a><a href="#m10">10 Reports</a><a href="#m11">11 Tax</a><a href="#m12">12 Compliance</a><a href="#m13">13 Ethics</a><a href="#m14">14 Loan mechanics</a><a href="#m15">15 Free benefits</a><a href="#m16">16 Ownership</a><a href="#m17">17 Client journey</a><a href="#m18">18 Special cases</a><a href="#mglos">Glossary</a>
 </nav>
 
 <section class="mod" id="m1" data-m="1"><h2><span class="n">1</span><span class="t">Communication (Foundation)</span></h2><p>The foundation of the training, practised throughout every stage.</p>
@@ -321,10 +328,6 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="etiquette" data-k="kjohz09"><b>Professional Etiquette:</b> Detailed offline, online, WhatsApp, and telephone etiquette.</li>
 <li data-id="practice" data-k="kxd1wch"><b>Practical Communication:</b> Call simulations and appropriate client response techniques.</li>
 <li data-id="sop" data-k="kbgaiuz"><b>Communication SOP:</b> Establishing a standard structure and flow for every client interaction.</li></ul>
-<h3>Call SOP Fundamentals</h3>
-<ul><li data-id="tenure1" data-k="k2d5ssy"><b>First Conversation Priorities:</b> Understanding why loan tenure is not relevant during the initial conversation.</li>
-<li data-id="cibil1" data-k="k3evudf"><b>Financial Assessment:</b> Asking about CIBIL scores and existing EMIs.</li>
-<li data-id="employee" data-k="k1y9g38s"><b>Corporate and Bank Employees:</b> Identifying relevant pitches, including payback benefits and end-to-end documentation support.</li></ul>
 <h3>Call Management</h3>
 <ul><li data-id="precall" data-k="k9uotpu"><b>Pre-Call Preparation:</b> Preparing essential questions before every call, including existing EMIs and earning members.</li>
 <li data-id="callstructure" data-k="k1waechq"><b>Call Structure:</b> Opening, key questions, necessary explanations, and defining the next steps.</li>
@@ -366,26 +369,22 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="docspecial" data-k="k10xwtbb"><b>Special Documentation Cases:</b> Handling exceptional cases and specific customer requests.</li>
 <li data-id="docextra" data-k="kvhxiv2"><b>Additional Bank Requirements:</b> Understanding why bankers request documents beyond the standard checklist and how to respond.</li></ul>
 </section>
-<section class="mod" id="m7" data-m="7"><h2><span class="n">7</span><span class="t">Document Verification</span></h2>
-<ul><li data-id="verify" data-k="k54dm6g"><b>Document Verification Process:</b> Learning how to verify each document.</li>
-<li data-id="lookfor" data-k="k1y6pkp8"><b>Verification Parameters:</b> Understanding the key details, discrepancies, and red flags to check in every document.</li></ul>
-</section>
-<section class="mod" id="m8" data-m="8"><h2><span class="n">8</span><span class="t">Loan and Documentation Process</span></h2>
+<section class="mod" id="m7" data-m="7"><h2><span class="n">7</span><span class="t">Loan and Documentation Process</span></h2>
 <ul><li data-id="flow" data-k="k1lyvza5"><b>End-to-End Loan Process:</b> Understanding each stage, including documentation, login, legal, technical, sanction, and document signing.</li>
 <li data-id="status" data-k="k1oj0g99"><b>Case Status Management:</b> Tracking case progress and providing accurate updates and guidance to customers.</li></ul>
 </section>
-<section class="mod" id="m9" data-m="9"><h2><span class="n">9</span><span class="t">Banker Relationship Management</span></h2>
+<section class="mod" id="m8" data-m="8"><h2><span class="n">8</span><span class="t">Banker Relationship Management</span></h2>
 <ul><li data-id="bk1" data-k="k9ty19b"><b>Banker Incentives and Expectations:</b> Understanding banker targets, incentives, and professional expectations.</li>
 <li data-id="bk2" data-k="k1o3a4a2"><b>Non-Responsive Bankers:</b> Managing situations where bankers stop responding.</li>
 <li data-id="bk3" data-k="k5e4iiz"><b>Assessing Banker Interest:</b> Identifying whether a banker is genuinely interested in processing a case.</li>
 <li data-id="bk4" data-k="ktyal1t"><b>Managing Unfulfilled Commitments:</b> Handling bankers who make strong promises but fail to deliver.</li></ul>
 </section>
-<section class="mod" id="m10" data-m="10"><h2><span class="n">10</span><span class="t">OwnWard: Brand and Business Context</span></h2>
+<section class="mod" id="m9" data-m="9"><h2><span class="n">9</span><span class="t">OwnWard: Brand and Business Context</span></h2>
 <ul><li data-id="brand" data-k="k1do3k26"><b>Brand Understanding:</b> Understanding OwnWard's identity, vision, and reason for existence.</li>
 <li data-id="whom" data-k="k1h75z21"><b>Target Audience:</b> Understanding the customer segments OwnWard caters to.</li>
 <li data-id="whatwedo" data-k="k9grgrm"><b>Service Portfolio:</b> Understanding the complete range of services offered by OwnWard.</li></ul>
 </section>
-<section class="mod" id="m11" data-m="11"><h2><span class="n">11</span><span class="t">Reports and Reporting Process</span></h2>
+<section class="mod" id="m10" data-m="10"><h2><span class="n">10</span><span class="t">Reports and Reporting Process</span></h2>
 <h3>Builder Confidence Report (BCR)</h3>
 <ul><li data-id="br1" data-k="k1frhsw2"><b>Report Creation and Value:</b> Understanding how the report is prepared and what value it provides to customers.</li>
 <li data-id="br2" data-k="kenpxkn"><b>Independent Report Preparation:</b> Learning how to prepare the report independently.</li>
@@ -394,7 +393,7 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <ul><li data-id="lr1" data-k="k17axpxf"><b>Report Presentation:</b> Learning how to present the reviewed agreement and its findings.</li>
 <li data-id="lr2" data-k="kftqx9z"><b>Common Queries and Clarifications:</b> Understanding frequently asked questions and preparing accurate responses.</li></ul>
 </section>
-<section class="mod" id="m12" data-m="12"><h2><span class="n">12</span><span class="t">Tax Advisory</span></h2><p>One of the major advisory areas.</p>
+<section class="mod" id="m11" data-m="11"><h2><span class="n">11</span><span class="t">Tax Advisory</span></h2><p>One of the major advisory areas.</p>
 <h3>Tax Fundamentals and Planning</h3>
 <ul><li data-id="tax1" data-k="k19e64jh"><b>Tax Components:</b> Understanding rental income, interest, savings, and capital gains.</li>
 <li data-id="tax2" data-k="kwiltu7"><b>Sections 54 and 54F:</b> Understanding eligibility, exemptions, and applicable conditions.</li>
@@ -402,18 +401,18 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="tax4" data-k="k1vubeq2"><b>Cost Step-Up Strategy:</b> Understanding how selling and repurchasing the same portfolio can increase its cost price.</li>
 <li data-id="tax5" data-k="kp5y3y3"><b>Spousal Capital Gains Harvesting:</b> Understanding capital gains harvesting strategies across spouses.</li></ul>
 </section>
-<section class="mod" id="m13" data-m="13"><h2><span class="n">13</span><span class="t">Tax and Financial Compliance</span></h2>
+<section class="mod" id="m12" data-m="12"><h2><span class="n">12</span><span class="t">Tax and Financial Compliance</span></h2>
 <ul><li data-id="tds" data-k="kes750h"><b>Ownership and TDS Ratio:</b> Understanding how the TDS payment ratio is interpreted by the tax department as evidence of ownership.</li>
 <li data-id="dpratio" data-k="kdaohke"><b>Down-Payment Ratio:</b> Maintaining down-payment contributions in the same ratio as ownership and supporting evidence.</li>
 <li data-id="tdsres" data-k="k1t4vjbl"><b>Property Purchase TDS:</b> Understanding TDS requirements for resident and non-resident sellers.</li>
 <li data-id="itr" data-k="kv0kxpp"><b>ITR Compliance:</b> Understanding whether the customer files Income Tax Returns and its relevance.</li>
 <li data-id="lockin" data-k="kl50ntc"><b>Tax Exemption Timelines and Lock-ins:</b> Understanding Sections 54/54F fund utilisation restrictions, the three-year holding requirement, and circumstances in which exemptions may be reversed.</li></ul>
 </section>
-<section class="mod" id="m14" data-m="14"><h2><span class="n">14</span><span class="t">Ethics and Professional Conduct</span></h2>
+<section class="mod" id="m13" data-m="13"><h2><span class="n">13</span><span class="t">Ethics and Professional Conduct</span></h2>
 <ul><li data-id="ethics" data-k="kvhvzci"><b>Ethical Boundaries:</b> Understanding what we are permitted to do and what we must avoid.</li>
 <li data-id="binder" data-k="ktv57a5"><b>Ethics Binder Review:</b> Reviewing the existing ethics binder and incorporating missing guidelines, principles, and terms.</li></ul>
 </section>
-<section class="mod" id="m15" data-m="15"><h2><span class="n">15</span><span class="t">Loan Product Mechanics</span></h2>
+<section class="mod" id="m14" data-m="14"><h2><span class="n">14</span><span class="t">Loan Product Mechanics</span></h2>
 <h3>Loan Against Property (LAP)</h3>
 <ul><li data-id="lap" data-k="kck7gty"><b>LAP Fundamentals:</b> Understanding the process, applicable rates, and additional checks involved.</li></ul>
 <h3>Balance Transfer (BT)</h3>
@@ -422,14 +421,7 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="btcost" data-k="k11jn3bo"><b>Cost-Benefit Analysis:</b> Ensuring savings outweigh processing fees, login fees, fresh legal and technical charges, resubmission of income documents, and customer effort.</li>
 <li data-id="sqbias" data-k="k10rz3bd"><b>Status Quo Bias:</b> Understanding customer resistance to change, even when measurable savings are available.</li></ul>
 </section>
-<section class="mod" id="m16" data-m="16"><h2><span class="n">16</span><span class="t">Commission and Financial Matters</span></h2>
-<ul><li data-id="commission" data-k="k6jvkov"><b>Commission Structure:</b> Understanding commission, clawback provisions, and applicable TDS.</li></ul>
-</section>
-<section class="mod" id="m17" data-m="17"><h2><span class="n">17</span><span class="t">Glossary and Technical Terminology</span></h2>
-<ul><li data-id="glossary" data-k="k3ce1m0"><b>Centralised Glossary:</b> Documenting all technical terms used throughout the training programme in one place.</li>
-<li data-id="glossgrow" data-k="k10njxnj"><b>Continuous Updates:</b> Expanding the glossary as new terms and concepts are introduced.</li></ul>
-</section>
-<section class="mod" id="m18" data-m="18"><h2><span class="n">18</span><span class="t">Free Customer Benefits</span></h2><p>Understanding each benefit, its purpose, and how to communicate its value to customers.</p>
+<section class="mod" id="m15" data-m="15"><h2><span class="n">15</span><span class="t">Free Customer Benefits</span></h2><p>Understanding each benefit, its purpose, and how to communicate its value to customers.</p>
 <ul><li data-id="fb_bcr" data-k="k1jsaya8"><b>Builder Confidence Report (BCR):</b> Applicable to under-construction properties only; covers RERA compliance, builder financials, location, and market sentiment. Up to three reports per month per client.</li>
 <li data-id="fb_title" data-k="ktcm3pa"><b>Title Verification:</b> Understanding title checks for resale properties, land, and land-plus-house transactions. This service is conducted through an external partner, not directly by us.</li>
 <li data-id="fb_agreement" data-k="k2wvq7x"><b>Agreement Review:</b> Checking possession dates against RERA deadlines (interest only due one year after the RERA date), parking and other written commitments, bare-shell negotiations, resale agreements to sell and sale deeds, and foreclosure terms.</li>
@@ -438,26 +430,31 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="fb_rentbuy" data-k="k1sd7qrt"><b>Rent vs Buy and Real Estate Leverage:</b> Evaluating rent-versus-buy decisions for self-occupied homes and leverage strategies for investment properties.</li>
 <li data-id="fb_od" data-k="kpsl3xj"><b>OD vs Non-OD Calculator:</b> Comparing the strategy of retaining investments and opting for a higher loan against selling investments and opting for a lower loan.</li></ul>
 </section>
-<section class="mod" id="m19" data-m="19"><h2><span class="n">19</span><span class="t">Ownership, Inheritance and Nominees</span></h2>
+<section class="mod" id="m16" data-m="16"><h2><span class="n">16</span><span class="t">Ownership, Inheritance and Nominees</span></h2>
 <ul><li data-id="own_jointco" data-k="kypahpt"><b>Joint Ownership vs Co-Ownership:</b> Understanding the distinction between joint holding (no predefined percentages, with surviving-holder implications) and co-ownership (defined percentages, with each owner's share passing to their respective heirs).</li>
 <li data-id="own_nominee" data-k="k1co3yye"><b>Joint Holding Nominee Risks:</b> Understanding how a surviving holder may remove a deceased holder and subsequently change the nominee.</li>
 <li data-id="own_will" data-k="k1ndxk6y"><b>Property Without a Nominee:</b> Understanding how a valid will determines the succession of the deceased owner's share.</li>
 <li data-id="own_death" data-k="kmppbof"><b>Deceased Owner: Transfer Process:</b> Understanding the release deed route and the public notice process, including the 14-day objection period and advocate's no-claim certificate.</li>
 <li data-id="own_registration" data-k="k189wy3p"><b>Registration Requirements:</b> Understanding when fresh registration is required and when it is not, such as removing a deceased owner from records without a new property transfer.</li></ul>
 </section>
-<section class="mod" id="m20" data-m="20"><h2><span class="n">20</span><span class="t">Client Journey, Tools and Commercial Model</span></h2>
+<section class="mod" id="m17" data-m="17"><h2><span class="n">17</span><span class="t">Client Journey and Tools</span></h2>
 <ul><li data-id="cj_journey" data-k="k1vrdg5o"><b>End-to-End Client Journey:</b> Understanding hub sign-up, advisor allocation based on loan amount, discovery calls, bank recommendations, documentation, sanction, and disbursement.</li>
 <li data-id="cj_unlock" data-k="k1acpuyx"><b>Benefit Activation:</b> Understanding how advisors activate BCR, tax, and legal benefits once the client confirms they will process the loan through OwnWard.</li>
-<li data-id="cj_tools" data-k="k18t9pr"><b>Live Tool Demonstrations:</b> Using tax, rent-versus-buy, and OD calculators during client calls, with the advisor entering relevant figures; understanding how BCR and agreement-review outputs are generated and delivered.</li>
-<li data-id="cj_charge" data-k="kewfm"><b>Commercial Model and Pricing:</b> Understanding that customers pay nothing for the services and benefits, and knowing how to handle misuse of these benefits.</li></ul>
+<li data-id="cj_tools" data-k="k18t9pr"><b>Live Tool Demonstrations:</b> Using tax, rent-versus-buy, and OD calculators during client calls, with the advisor entering relevant figures; understanding how BCR and agreement-review outputs are generated and delivered.</li></ul>
 </section>
 
-<section class="mod" id="m21" data-m="21" data-dyn="1"><h2><span class="n">21</span><span class="t">Special Cases</span></h2>
+<section class="mod" id="m18" data-m="18" data-dyn="1"><h2><span class="n">18</span><span class="t">Special Cases</span></h2>
 <p>Unusual situations and how to handle them. Tick each one once you understand it.</p>
 <div id="scForm"></div>
 <input id="scSearch" type="search" placeholder="Search special cases" aria-label="Search special cases">
 <ul id="scList"></ul>
 <div id="scMsg"></div></section>
+<section class="mod" id="mglos" data-dyn="1"><h2><span class="n">A–Z</span><span class="t">Glossary</span></h2>
+<p>Words and terms the team uses, with what they mean. Anyone can add a word. You can edit or delete the ones you added.</p>
+<div id="glForm"></div>
+<input id="glSearch" type="search" placeholder="Search the glossary" aria-label="Search the glossary">
+<ul id="glList"></ul>
+<div id="glMsg"></div></section>
 </section>
 
 <section class="panel" id="p-team" hidden>
@@ -512,8 +509,8 @@ function inr(n){n=Math.round(n);var s=String(Math.abs(n)),l=s.slice(-3),r=s.slic
 function lc(n){return n>=1e7?'₹'+(n/1e7).toFixed(2)+' crore':'₹'+(n/1e5).toFixed(2)+' lakh';}
 
 /* ---------- Static checkboxes (modules 1 to 17) ---------- */
-var NMOD=21,SCM=21; /* modules in total; Special Cases is the last */
-var keyOf={},ptext={},MN={21:'Special Cases'},boxes=[],seen={},keyById={},modById={},textById={};
+var NMOD=18,SCM=18; /* modules in total; Special Cases is the last */
+var keyOf={},ptext={},MN={18:'Special Cases'},boxes=[],seen={},keyById={},modById={},textById={};
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'k'+(h>>>0).toString(36);}
 var MODS=$$('.mod:not([data-dyn])');
 MODS.forEach(function(mod){
@@ -537,7 +534,7 @@ var MIDS=Object.keys(keyOf).map(Number).sort(function(a,b){return a-b;});
 var ALLKEYS=[];MIDS.forEach(function(m){ALLKEYS=ALLKEYS.concat(keyOf[m]);});
 var TOPIC_IDS=Object.keys(keyById);
 /* Quiz content from the training sessions links to the nearest syllabus pointer. */
-var ALIAS={foir:'elig',tenure:'elig',ltv:'amount',chain:'legal',bldgage:'legal',ltvbanks:'bankpick',ucdocs:'docwhy',saldocs:'docwhy',index2:'lookfor',parallel:'flow',private:'flow',lrd:'lap',npa:'glossary'};
+var ALIAS={foir:'elig',tenure:'elig',ltv:'amount',chain:'legal',bldgage:'legal',ltvbanks:'bankpick',ucdocs:'docwhy',saldocs:'docwhy',index2:'docwhy',parallel:'flow',private:'flow',lrd:'lap',npa:'amount'};
 function canon(t){return ALIAS[t]||t;}
 Object.keys(ALIAS).forEach(function(a){var t=ALIAS[a];keyById[a]=keyById[t];modById[a]=modById[t];textById[a]=textById[t];});
 
@@ -564,18 +561,12 @@ Q('tone','Which client message follows the OwnWard voice?',
   ['Your file is stuck because the bank is being difficult.','Us-versus-them framing, which the voice never uses.'],
   ['Great news, your loan is basically done, nothing to worry about at all!','Overpromises before sanction and gives no number.']],
  'Always: say the number first, then the plain consequence, in plain and warm language. Never: false urgency, hype, us-versus-them framing, em dashes or invented statistics.');
-Q('cibil1','On the first call, which pair of questions should you not skip?',
+Q('precall','On the first call, which pair of questions should you not skip?',
  'The client\'s CIBIL score and any EMIs already running',
  [['Preferred tenure and preferred bank','Tenure is not relevant to the first conversation, and the bank is our recommendation, not the opening question.'],
   ['The builder\'s company financials and RERA number','These come later, in the Builder Confidence Report.'],
   ['Which bank pays us the highest payout','The payout is the same across banks and is never part of the client conversation.']],
  'CIBIL drives the rate, and running EMIs reduce the 65% FOIR capacity. Together they tell you early whether the client is eligible, and for roughly how much.');
-Q('employee','A client works at a company with a bank tie-up. Why would they still come through us?',
- 'We handle documentation and coordination end to end, compare the whole lender panel, and can offer a payback they would not get going direct',
- [['Because we can get a rate below the bank\'s card rate','The rate is the bank\'s decision, based on CIBIL. We do not promise below-card rates.'],
-  ['Because employer tie-ups cannot cover home loans','Not true. Tie-ups exist; our value is the service around the loan.'],
-  ['Because the bank charges them a higher processing fee if they go direct','The client\'s costs are the same whether they come through us or go direct.']],
- 'The pitch is the service and the payback, never a better rate or lower fees than going direct, since those are the same either way.');
 Q('practice','A client asks a question on WhatsApp that you are not sure about. What is the right reply?',
  'Tell them you will confirm with the bank or the team and come back by a stated time, then do it',
  [['Give your best guess so the client is not kept waiting','A wrong answer costs more trust than a short wait.'],
@@ -950,18 +941,6 @@ Q('lockin','A client used Section 54 for this house and wants to sell after 2 ye
   ['They lose only half the benefit','The benefit is reversed.'],
   ['Nothing, as long as they buy another house within a month','There is no such shortcut.']],
  '54/54F funds also cannot be diverted to other expenses.');
-Q('commission','How is the bank payout earned?','A fixed percentage of the amount actually disbursed, paid by the bank after disbursement',
- [['A percentage of the sanctioned amount, paid at sanction','Nothing is paid on sanction alone.'],
-  ['A fee charged to the client at login','The client pays us no advisory fee.'],
-  ['A percentage that varies by bank','It is the same across banks, which keeps the advice unbiased.']],
- 'If a sanctioned loan is never disbursed, there is no payout.');
-Q('glossary','What do SDR, OCR and SORP stand for?','Stamp Duty and Registration, Own Contribution Receipt, Self-Occupied Residential Property',
- [['Sanction Disbursement Ratio, Own Credit Rating, Sale Of Resale Property','Not the terms used.'],
-  ['Stamp Duty Rebate, Original Copy Receipt, Society Ownership Registration Paper','Not the terms used.'],
-  ['Standard Deduction Rate, Occupancy Certificate Request, Self-Owned Rental Property','Not the terms used.']],
- 'Keep adding terms to the glossary as new ones come up.');
-
-
 /* ---------- Module 1: Call Management ---------- */
 Q("precall","A client's case shows an EMI capacity of 78% of income, though PSU banks use 65%. You only notice this on the call and get stuck. What should have happened?",
  "Prepare a pre-call question list: existing EMIs, earning members and whose income is counted (here the father's income was added)",
@@ -1074,7 +1053,7 @@ Q("fb_od","A client has ₹1 crore in mutual funds and wants to sell them all to
   ["None; always follow the client's wish","We advise: home loans are the cheapest loans, and keeping investments invested often pays more."]],
  "Use it only when the client really has the choice. If someone needs every rupee for the down payment, the question does not arise.");
 
-/* ---------- Module 19: Ownership, Inheritance and Nominees ---------- */
+/* ---------- Module 16: Ownership, Inheritance and Nominees ---------- */
 Q("own_jointco","A father and son own a flat jointly, with no percentages in the agreement. The father dies. Who owns the flat?",
  "The son, 100%, as the surviving joint owner",
  [["The father's half goes to all his legal heirs","That happens in co-ownership with defined percentages."],
@@ -1112,7 +1091,7 @@ Q("own_registration","A joint owner dies and the property now sits with the surv
   ["Only if the bank asks for it","The rule does not depend on the bank."]],
  "Registration is needed when a new person is added to the title, for example a co-owner's share passing to heirs.");
 
-/* ---------- Module 20: Client Journey, Tools and Commercial Model ---------- */
+/* ---------- Module 17: Client Journey and Tools ---------- */
 Q("cj_journey","Which is the client's journey on the OwnWard hub?",
  "Sign up, advisor allocated by loan amount, discovery call, banks suggested, documents, sanction, disbursement",
  [["Documents first, then sign up and a call","The call comes before documents; we suggest banks first."],
@@ -1131,13 +1110,6 @@ Q("cj_tools","Who enters the figures in the tax calculator during a client call,
   ["The bank","The bank has nothing to do with our tax planning."],
   ["Nobody; we only describe it","Showing live numbers is what makes the benefit real to the client."]],
  "Ask for asset values only once you reach tax planning, and explain why: it can save 5 to 10% of those assets.");
-Q("cj_charge","A client asks what OwnWard charges for the loan and the free benefits. What is the answer?",
- "Nothing: there is no home loan advisory fee, and the benefits are free",
- [["A small percentage of the loan amount","We do not charge a percentage of the loan."],
-  ["₹20,000, refundable if the loan goes through us","That was only an idea in case benefits are misused; it is not the model today."],
-  ["Only the bank's processing fee to us","The processing fee goes to the bank, not us."]],
- "We earn the same payout from any bank after disbursement, so the client's cost is the same whether they come through us or go direct.");
-
 /* ---------- Tax (new transcript) ---------- */
 Q("tax2","A client asks whether to choose the old or new tax regime. How do we handle it?",
  "We do not advise on that: our tax advice covers only taxes around the home purchase and loan",
@@ -1337,7 +1309,7 @@ var Mock={
      'demo.admin@thefinancialist.co':{name:'Demo Admin',role:'admin',active:true,created:now},
      'sample.advisor@thefinancialist.co':{name:'Demo Advisor',role:'advisor',active:true,created:now},
      'second.sample@thefinancialist.co':{name:'Second Sample',role:'advisor',active:true,created:now}},
-    progress:{},cases:[],
+    progress:{},cases:[],glossary:[],
     settings:{}};
    var self=this;[['sample.advisor@thefinancialist.co',0.55],['second.sample@thefinancialist.co',0.2]].forEach(function(x){
     var ch={},tp={};ALLKEYS.forEach(function(k){if(Math.random()<x[1])ch[k]=1;});
@@ -1386,6 +1358,12 @@ var Mock={
     if(ex){ex.title=c.title;ex.mod=c.mod;ex.details=c.details;ex.updatedAt=now;}else d.cases.push({id:'c'+now.toString(36),title:c.title,mod:c.mod,details:c.details,createdAt:now,updatedAt:now});
     this.save();return {};
    case 'deleteCase':admin();d.cases=d.cases.filter(function(x){return x.id!==p.id;});this.save();return {};
+   case 'listGlossary':return {items:d.glossary||[]};
+   case 'saveTerm':d.glossary=d.glossary||[];var g=p.item||{};if(!String(g.term||'').trim())fail('Add the word first.');if(!String(g.meaning||'').trim())fail('Add what it means.');var gn=Date.now(),gx=null;
+    d.glossary.forEach(function(x){if(x.id===g.id)gx=x;});
+    if(gx){if(me.role!=='admin'&&gx.email!==email)fail('You can only edit words you added.','forbidden');gx.term=g.term;gx.meaning=g.meaning;gx.updatedAt=gn;}else d.glossary.push({id:'g'+gn.toString(36),term:g.term,meaning:g.meaning,email:email,name:me.name,createdAt:gn,updatedAt:gn});
+    this.save();return {};
+   case 'deleteTerm':d.glossary=(d.glossary||[]).filter(function(x){if(x.id!==p.id)return true;if(me.role!=='admin'&&x.email!==email)fail('You can only delete words you added.','forbidden');return false;});this.save();return {};
    case 'getSettings':return {settings:d.settings};
    case 'setSetting':admin();d.settings[p.key]=p.value;this.save();return {};
    case 'listUsers':admin();return {items:Object.keys(d.users).map(function(e){var u=d.users[e];return {email:e,name:u.name,role:u.role,active:u.active,pending:!!u.pending,mustChange:false,created:u.created};})};
@@ -2102,6 +2080,69 @@ function loadCases(){
  },function(e){scErr=(e&&e.message)||'Could not load special cases.';renderSC();});
 }
 
+/* ---------- Glossary: anyone adds words; edit or delete your own (admins: any) ---------- */
+var glList=[],glReady=false,glErr='',glEdit=null,glQuery='',glArm=null;
+function mineTerm(g){return isAdmin||String(g.email||'').toLowerCase()===String(uid||'').toLowerCase();}
+function glossForm(init,label,onSave,onCancel){
+ var box=el('div','fcard');init=init||{};
+ box.appendChild(el('label',null,'Word or term'));var ti=el('input');ti.maxLength=80;ti.value=init.term||'';ti.placeholder='e.g. FOIR';box.appendChild(ti);
+ box.appendChild(el('label',null,'What it means'));var ta=el('textarea');ta.maxLength=2000;ta.value=init.meaning||'';ta.placeholder='Explain it in simple words, with an example if it helps';box.appendChild(ta);
+ var row=el('div','row'),er=el('span','err');
+ var bs=el('button','btn pri',label);bs.type='button';
+ bs.addEventListener('click',function(){
+  var t=ti.value.trim(),mn=ta.value.trim();
+  if(!t){er.textContent='Add the word first.';ti.focus();return;}
+  if(!mn){er.textContent='Add what it means.';ta.focus();return;}
+  er.textContent='';bs.disabled=true;
+  Promise.resolve(onSave({term:t,meaning:mn})).then(function(){bs.disabled=false;ti.value='';ta.value='';},function(e){bs.disabled=false;er.textContent=(e&&e.message)||'Could not save.';});
+ });
+ row.appendChild(bs);
+ if(onCancel){var bc=el('button','btn','Cancel');bc.type='button';bc.addEventListener('click',onCancel);row.appendChild(bc);}
+ row.appendChild(er);box.appendChild(row);return box;
+}
+function termItem(g){
+ var li=el('li','gl');
+ li.appendChild(el('div','ttl',g.term||''));
+ var bits=[];if(g.name)bits.push('Added by '+g.name);if(g.createdAt)bits.push(fmtDate(g.createdAt));
+ if(bits.length)li.appendChild(el('div','meta',bits.join(' · ')));
+ if(g.meaning)li.appendChild(el('p',null,g.meaning));
+ if(mineTerm(g)){
+  var row=el('div','row');
+  var be=el('button','btn sm','Edit');be.type='button';be.addEventListener('click',function(){glEdit=g.id;renderGLForm();renderGL();});
+  var bd=el('button','btn sm danger',glArm===g.id?'Tap again to delete':'Delete');bd.type='button';
+  bd.addEventListener('click',function(){
+   if(glArm!==g.id){glArm=g.id;renderGL();setTimeout(function(){if(glArm===g.id){glArm=null;renderGL();}},3500);return;}
+   glArm=null;api('deleteTerm',{id:g.id}).then(loadGlossary,function(e){glErr=(e&&e.message)||'Could not delete.';renderGL();});
+  });
+  row.appendChild(be);row.appendChild(bd);li.appendChild(row);
+ }
+ return li;
+}
+function renderGLForm(){
+ var f=$('#glForm');f.textContent='';
+ if(glEdit===null)f.appendChild(glossForm(null,'Add word',function(v){return api('saveTerm',{item:v}).then(loadGlossary);}));
+}
+function renderGL(){
+ var ul=$('#glList'),msg=$('#glMsg');ul.textContent='';msg.textContent='';
+ function m(t){msg.appendChild(el('div','msg',t));}
+ if(!glReady){m(glErr||'Loading the glossary…');return;}
+ var q=glQuery.toLowerCase();
+ var items=glList.filter(function(g){return !q||((g.term||'')+' '+(g.meaning||'')).toLowerCase().indexOf(q)>-1;});
+ if(glErr)m(glErr);
+ if(!items.length){m(glList.length?'No words match your search.':'No words yet. Add the first one above.');return;}
+ items.forEach(function(g){
+  if(glEdit===g.id){
+   var li=el('li','gl');li.appendChild(glossForm(g,'Save changes',function(v){v.id=g.id;return api('saveTerm',{item:v}).then(function(){glEdit=null;renderGLForm();return loadGlossary();});},function(){glEdit=null;renderGLForm();renderGL();}));ul.appendChild(li);
+  }else ul.appendChild(termItem(g));
+ });
+}
+$('#glSearch').addEventListener('input',function(){glQuery=this.value.trim();renderGL();});
+function loadGlossary(){
+ return api('listGlossary').then(function(d){
+  glList=(d.items||[]).slice().sort(function(a,b){return String(a.term||'').localeCompare(String(b.term||''),'en',{sensitivity:'base'});});glReady=true;glErr='';renderGL();
+ },function(e){glErr=(e&&e.message)||'Could not load the glossary.';renderGL();});
+}
+
 /* ---------- Team overview (admin) ---------- */
 function ago(t){
  if(!t)return 'never';var d=Math.floor((Date.now()-t)/86400000);
@@ -2421,7 +2462,7 @@ $('#pwBtn').addEventListener('click',function(){changePw(false);});
 
 function resetState(){
  SH={sheets:{},cur:null};S=blank();view=null;touchedSh={};okRemote=null;settings={};
- scList=[];scReady=false;scErr='';editing=null;teamDocs=[];teamReady=false;teamErr='';
+ scList=[];scReady=false;scErr='';editing=null;glList=[];glReady=false;glErr='';glEdit=null;teamDocs=[];teamReady=false;teamErr='';
 }
 function enter(u){
  resetState();
@@ -2438,7 +2479,7 @@ function enter(u){
  var G=!!u.google;$('#pwBtn').hidden=G;$('#outBtn').hidden=false;
  if(u.mustChange&&!PREVIEW&&!G)changePw(true);
  api('getSettings').then(function(d){settings=d.settings||{};renderTools();renderVid();},function(){});
- loadCases();
+ loadCases();loadGlossary();renderGLForm();
  api('getProgress').then(function(d){
   var rem=(d.data&&d.data.sheets)||{};
   Object.keys(rem).forEach(function(sid){var rs=normSheet(rem[sid]),ls=SH.sheets[sid];if(!ls||(rs.t>ls.t&&!touchedSh[sid]))SH.sheets[sid]=rs;});
