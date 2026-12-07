@@ -125,6 +125,7 @@ function route_(r) {
     case 'getProgress': return { data: readProgress_(me.email) };
     case 'saveProgress': var sp = saveProgress_(me.email, r.data); writeSummary_(me, r.summary); return sp;
     case 'listProgress': admin(); return { items: listProgress_() };
+    case 'setTickFor': admin(); return setTickFor_(r);
     case 'listCases': return { items: rows_('SpecialCases').map(caseOut_) };
     case 'saveCase': admin(); return saveCase_(r.item || {});
     case 'deleteCase': admin(); return withLock_(function () { deleteWhere_('SpecialCases', 'id', String(r.id)); return {}; });
@@ -246,7 +247,7 @@ function logEvent_(u, event) {
   appendObj_('LoginLog', { time: new Date(), name: u.name, email: u.email, role: u.role, event: event });
 }
 
-function writeSummary_(me, s) {
+function writeSummary_(me, s, keepActive) {
   if (!s || typeof s !== 'object') return;
   withLock_(function () {
     var row = {
@@ -259,6 +260,7 @@ function writeSummary_(me, s) {
       bestQuiz: s.runs ? (Number(s.best) || 0) / 100 : '',
       lastActive: new Date()
     };
+    if (keepActive) delete row.lastActive;
     var ex = findRow_('Summary', 'email', me.email);
     if (ex) updateRow_('Summary', ex._row, row); else appendObj_('Summary', row);
   });
@@ -313,6 +315,28 @@ function saveProgress_(email, data) {
     else appendObj_('Progress', { email: email, data: text, updated: out.t });
     return { data: out };
   });
+}
+
+// An admin ticks or unticks one pointer on someone else's sheet. Only that one key changes, so the person's other ticks are never overwritten.
+function setTickFor_(r) {
+  var email = String(r.email || '').trim().toLowerCase(), sid = String(r.sid || ''), key = String(r.key || '');
+  if (!email || !/^[A-Za-z0-9_]{1,40}$/.test(sid) || !/^[A-Za-z0-9_]{1,40}$/.test(key)) fail_('Could not save that tick.');
+  var sheet = withLock_(function () {
+    var p = findRow_('Progress', 'email', email);
+    var cur = { sheets: {} };
+    if (p && p.data) { try { cur = JSON.parse(p.data); } catch (e) {} }
+    var sh = cur.sheets && cur.sheets[sid];
+    if (!p || !sh || sh.del) fail_('That sheet no longer exists. Refresh the team overview.');
+    sh.checked = sh.checked || {};
+    if (r.on) sh.checked[key] = 1; else delete sh.checked[key];
+    sh.t = Date.now();
+    cur.t = sh.t;
+    updateRow_('Progress', p._row, { data: JSON.stringify(cur), updated: cur.t });
+    return sh;
+  });
+  var u = findRow_('Users', 'email', email);
+  if (u && r.summary) writeSummary_({ email: email, name: u.name, role: roleOf_(email), status: u.status, active: u.active }, r.summary, true);
+  return { sheet: sheet };
 }
 
 function cleanSheet_(s) {

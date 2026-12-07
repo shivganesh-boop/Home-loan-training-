@@ -1337,6 +1337,7 @@ var Mock={
     if(ex){ex.title=c.title;ex.mod=c.mod;ex.details=c.details;ex.updatedAt=now;}else d.cases.push({id:'c'+now.toString(36),title:c.title,mod:c.mod,details:c.details,createdAt:now,updatedAt:now});
     this.save();return {};
    case 'deleteCase':admin();d.cases=d.cases.filter(function(x){return x.id!==p.id;});this.save();return {};
+   case 'setTickFor':admin();var tp=d.progress[String(p.email||'')],ts=tp&&tp.sheets&&tp.sheets[p.sid];if(!ts||ts.del)fail('That sheet no longer exists. Refresh the team overview.');ts.checked=ts.checked||{};if(p.on)ts.checked[p.key]=1;else delete ts.checked[p.key];ts.t=Date.now();tp.t=ts.t;this.save();return {sheet:ts};
    case 'listGlossary':return {items:d.glossary||[]};
    case 'saveTerm':d.glossary=d.glossary||[];var g=p.item||{};if(!String(g.term||'').trim())fail('Add the word first.');if(!String(g.meaning||'').trim())fail('Add what it means.');var gn=Date.now(),gx=null;
     d.glossary.forEach(function(x){if(x.id===g.id)gx=x;});
@@ -1401,6 +1402,9 @@ var scList=[],scReady=false,scErr='',editing=null,scQuery='';
 var teamDocs=[],teamReady=false,teamErr='',teamSort='active';
 function live(){return Object.keys(SH.sheets).filter(function(id){return !SH.sheets[id].del;});}
 function editable(){return !view&&!!SH.cur&&!!SH.sheets[SH.cur]&&!SH.sheets[SH.cur].del;}
+/* Admins may tick on an advisor's sheet they have opened from the Team overview. */
+function canTick(){return editable()||(!!view&&isAdmin);}
+function viewRaw(){var d=teamDocs.filter(function(x){return x._id===view.uid;})[0];return d&&d.sheets&&d.sheets[view.sid];}
 function allSheets(){
  var out=[];
  teamDocs.forEach(function(d){var sh=d.sheets||{};Object.keys(sh).forEach(function(sid){var s=sh[sid];if(s&&!s.del)out.push({uid:d._id,owner:d._name,sid:sid,s:normSheet(s)});});});
@@ -1457,7 +1461,7 @@ function serial(){
 var qSync=serial(),tm=null,retryTm=null;
 function syncText(){
  var e=$('#sync');
- if(view){e.textContent='Viewing only';return;}
+ if(view){e.textContent=isAdmin?'Your ticks save to this sheet':'Viewing only';return;}
  if(!live().length){e.textContent='';return;}
  if(okRemote===false)e.textContent='Could not save online. Your ticks are kept on this device and will be retried.';
  else if(okRemote)e.textContent='Saved';
@@ -1481,7 +1485,23 @@ function persist(){
  S.t=Date.now();touchedSh[SH.cur]=true;saveLocal();
  clearTimeout(tm);tm=setTimeout(flush,600);
 }
+function adminTick(k,on){
+ var raw=viewRaw();if(!raw)return;
+ raw.checked=raw.checked||{};var was=!!raw.checked[k];
+ if(on)raw.checked[k]=1;else delete raw.checked[k];raw.t=Date.now();
+ var v=view;setActive();render();
+ var st=stats(S),q=S.quiz;
+ $('#sync').textContent='Saving…';
+ api('setTickFor',{email:v.uid,sid:v.sid,key:k,on:!!on,summary:{done:st.d,total:st.t,pc:st.pc,full:st.full,mods:st.n,runs:q.runs,last:q.last?Math.round(q.last.s/q.last.t*100):null,best:q.best}}).then(function(){
+  if(view===v)$('#sync').textContent='Saved to '+(S.name||'the advisor')+"'s sheet";
+ },function(e){
+  if(was)raw.checked[k]=1;else delete raw.checked[k];
+  if(view===v){setActive();render();}
+  $('#sync').textContent=(e&&e.message)||'Could not save that tick.';
+ });
+}
 function tick(k,on){
+ if(view&&isAdmin){adminTick(k,on);return;}
  if(!editable())return;
  if(on)S.checked[k]=1;else delete S.checked[k];
  render();persist();
@@ -1489,7 +1509,7 @@ function tick(k,on){
 
 /* ---------- Render ---------- */
 function render(){
- var ed=editable();
+ var ed=canTick();
  boxes.forEach(function(cb){var on=!!S.checked[cb.dataset.k];cb.checked=on;cb.disabled=!ed;cb.closest('li').classList.toggle('done',on);});
  $$('#scList input[data-sc]').forEach(function(cb){var on=!!S.checked['sc_'+cb.dataset.sc];cb.checked=on;cb.disabled=!ed;cb.closest('li').classList.toggle('done',on);});
  var st=stats();
@@ -1509,7 +1529,7 @@ function updateChrome(){
  row.hidden=!editable()||!isAdmin;
  if(editable())$('#shName').textContent=S.name||'Untitled sheet';
  if(view){
-  note.hidden=false;$('#noteTx').textContent='You are viewing '+(S.name||'an advisor')+"'s sheet. It is read-only.";
+  note.hidden=false;$('#noteTx').textContent='You are viewing '+(S.name||'an advisor')+"'s sheet. You can tick or untick topics for them; it saves to their sheet.";
   $('#noteBtn').textContent='Back to my sheet';$('#noteBtn').dataset.a='back';
  }else if(!SH.cur){
   note.hidden=false;$('#noteTx').textContent='Choose New Sheet and start ticking topics.';
@@ -2245,8 +2265,9 @@ function renderUsers(items){
 }
 
 /* ---------- Settings (admin): Drive link and tools strip ---------- */
-var DEFAULT_TOOLS=[{name:'Document Check',url:''}];
-function tools(){try{var t=JSON.parse(settings.tools||'null');if(Array.isArray(t))return t;}catch(e){}return DEFAULT_TOOLS;}
+var DEFAULT_TOOLS=[];
+function notDocCheck(t){return !(t&&/^s*documents*checks*$/i.test(String(t.name||'')));}
+function tools(){try{var t=JSON.parse(settings.tools||'null');if(Array.isArray(t))return t.filter(notDocCheck);}catch(e){}return DEFAULT_TOOLS;}
 function safeUrl(u){return /^https:\/\/\S+$/i.test(u||'');}
 function renderTools(){
  var nav=$('#toolsNav');nav.textContent='';
