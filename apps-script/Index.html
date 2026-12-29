@@ -124,6 +124,13 @@ h3{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercas
 .fcard input,.fcard select,.fcard textarea,#scSearch,.nsin{font:inherit;font-size:.92rem;width:100%;padding:8px 10px;border:1px solid var(--n20);border-radius:8px;background:#fff;color:var(--navy)}
 .fcard textarea{min-height:90px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+main,#side{min-width:0}
+#sylBar[hidden]{display:none}
+#sylBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#sylBar .hint{margin:0;flex:1;min-width:200px}
+.sytools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px 30px}
+.mod>.sytools{margin-left:0}
+.fcard .shead{margin-bottom:6px}
 #scSearch,#glSearch{margin:6px 0 4px}
 #glSearch{font:inherit;font-size:.92rem;width:100%;padding:8px 10px;border:1px solid var(--n20);border-radius:8px;background:#fff;color:var(--navy)}
 #glList{list-style:none;padding:0;margin:8px 0 0}
@@ -319,6 +326,7 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 </div>
 
 <section class="panel" id="p-cur">
+<div id="sylBar" hidden></div>
 <nav class="flow">
 <a href="#m1">1 Communication</a><a href="#m2">2 Eligibility</a><a href="#m3">3 Property</a><a href="#m4">4 Tech</a><a href="#m5">5 Rate grid</a><a href="#m6">6 Documents</a><a href="#m7">7 Loan flow</a><a href="#m8">8 Bankers</a><a href="#m9">9 OwnWard</a><a href="#m10">10 Reports</a><a href="#m11">11 Tax</a><a href="#m12">12 Compliance</a><a href="#m13">13 Ethics</a><a href="#m14">14 Loan mechanics</a><a href="#m15">15 Free benefits</a><a href="#m16">16 Ownership</a><a href="#m17">17 Client journey</a><a href="#m18">18 Special cases</a><a href="#mglos">Glossary</a>
 </nav>
@@ -398,7 +406,9 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="tax2" data-k="kwiltu7"><b>Sections 54 and 54F:</b> Understanding eligibility, exemptions, and applicable conditions.</li>
 <li data-id="tax3" data-k="k1x6c36s"><b>Capital Gains Calculation:</b> Understanding basic tax calculations and long-term holding periods (12 vs 24 months, depending on asset type).</li>
 <li data-id="tax4" data-k="k1vubeq2"><b>Cost Step-Up Strategy:</b> Understanding how selling and repurchasing the same portfolio can increase its cost price.</li>
-<li data-id="tax5" data-k="kp5y3y3"><b>Spousal Capital Gains Harvesting:</b> Understanding capital gains harvesting strategies across spouses.</li></ul>
+<li data-id="tax5" data-k="kp5y3y3"><b>Spousal Capital Gains Harvesting:</b> Understanding capital gains harvesting strategies across spouses.</li>
+<li data-id="fb_rentbuy" data-k="k1sd7qrt"><b>Rent vs Buy and Real Estate Leverage:</b> Evaluating rent-versus-buy decisions for self-occupied homes and leverage strategies for investment properties.</li>
+<li data-id="fb_od" data-k="kpsl3xj"><b>OD vs Non-OD Calculator:</b> Comparing the strategy of retaining investments and opting for a higher loan against selling investments and opting for a lower loan.</li></ul>
 </section>
 <section class="mod" id="m12" data-m="12"><h2><span class="n">12</span><span class="t">Tax and Financial Compliance</span></h2>
 <ul><li data-id="tds" data-k="kes750h"><b>Ownership and TDS Ratio:</b> Understanding how the TDS payment ratio is interpreted by the tax department as evidence of ownership.</li>
@@ -425,9 +435,7 @@ td .sm2{display:block;color:var(--stone);font-size:.78rem}
 <li data-id="fb_title" data-k="ktcm3pa"><b>Title Verification:</b> Understanding title checks for resale properties, land, and land-plus-house transactions. This service is conducted through an external partner, not directly by us.</li>
 <li data-id="fb_agreement" data-k="k2wvq7x"><b>Agreement Review:</b> Checking possession dates against RERA deadlines (interest only due one year after the RERA date), parking and other written commitments, bare-shell negotiations, resale agreements to sell and sale deeds, and foreclosure terms.</li>
 <li data-id="fb_taxplan" data-k="k156obum"><b>Tax Planning:</b> Advising on property ownership in the appropriate name(s) to optimise capital gains tax. Applicable only before agreement execution or registration. In Karnataka, addendums may be made until registration.</li>
-<li data-id="fb_taxcomp" data-k="kqdekyd"><b>Tax Compliance and TDS Planning:</b> Preparing the TDS blueprint according to the agreed ownership ratio, understanding lump-sum versus builder-demand-based payments, builder ledger adjustments, and when to wait if capital gains are uncertain.</li>
-<li data-id="fb_rentbuy" data-k="k1sd7qrt"><b>Rent vs Buy and Real Estate Leverage:</b> Evaluating rent-versus-buy decisions for self-occupied homes and leverage strategies for investment properties.</li>
-<li data-id="fb_od" data-k="kpsl3xj"><b>OD vs Non-OD Calculator:</b> Comparing the strategy of retaining investments and opting for a higher loan against selling investments and opting for a lower loan.</li></ul>
+<li data-id="fb_taxcomp" data-k="kqdekyd"><b>Tax Compliance and TDS Planning:</b> Preparing the TDS blueprint according to the agreed ownership ratio, understanding lump-sum versus builder-demand-based payments, builder ledger adjustments, and when to wait if capital gains are uncertain.</li></ul>
 </section>
 <section class="mod" id="m16" data-m="16"><h2><span class="n">16</span><span class="t">Ownership, Inheritance and Nominees</span></h2>
 <ul><li data-id="own_jointco" data-k="kypahpt"><b>Joint Ownership vs Co-Ownership:</b> Understanding the distinction between joint holding (no predefined percentages, with surviving-holder implications) and co-ownership (defined percentages, with each owner's share passing to their respective heirs).</li>
@@ -506,35 +514,67 @@ function r2(x){return Math.round(x*100)/100;}
 function inr(n){n=Math.round(n);var s=String(Math.abs(n)),l=s.slice(-3),r=s.slice(0,-3);if(r)l=','+l;r=r.replace(/\B(?=(\d{2})+(?!\d))/g,',');return (n<0?'-':'')+'₹'+r+l;}
 function lc(n){return n>=1e7?'₹'+(n/1e7).toFixed(2)+' crore':'₹'+(n/1e5).toFixed(2)+' lakh';}
 
-/* ---------- Static checkboxes (modules 1 to 17) ---------- */
-var NMOD=18,SCM=18; /* modules in total; Special Cases is the last */
-var keyOf={},ptext={},MN={18:'Special Cases'},boxes=[],seen={},keyById={},modById={},textById={};
-function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'k'+(h>>>0).toString(36);}
-var MODS=$$('.mod:not([data-dyn])');
-MODS.forEach(function(mod){
- var m=+mod.dataset.m;keyOf[m]=[];ptext[m]=[];MN[m]=$('.t',mod).textContent;
- $$('li',mod).forEach(function(li){
-  var txt=li.textContent.trim(),k=li.dataset.k||hash(txt);seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='_'+seen[k];
-  keyOf[m].push(k);ptext[m].push(txt);
-  if(li.dataset.id){keyById[li.dataset.id]=k;modById[li.dataset.id]=m;textById[li.dataset.id]=txt;}
-  var cb=document.createElement('input');cb.type='checkbox';cb.dataset.k=k;
-  var lab=document.createElement('label');
-  var tx=document.createElement('span');
-  while(li.firstChild)tx.appendChild(li.firstChild);
-  lab.appendChild(cb);lab.appendChild(tx);li.appendChild(lab);
-  boxes.push(cb);
-  cb.addEventListener('change',function(){tick(k,cb.checked);});
+/* ---------- Syllabus ----------
+   The sections in the HTML are the starting syllabus. Once an admin edits it on the site, the saved copy
+   (Settings tab, key "syllabus") replaces it for everyone. Each topic keeps its id and tick key (k) for life,
+   so rewording, moving or renumbering never changes anyone's ticks. */
+var NMOD,SCM; /* modules in total; Special Cases is always the last */
+var keyOf,ptext,MN,boxes,keyById,modById,textById,MODS,MIDS,ALLKEYS,TOPIC_IDS;
+var SYL=(function(){
+ var short={};$$('.flow a').forEach(function(a){short[a.getAttribute('href').slice(1)]=a.textContent.replace(/^\d+\s*/,'');});
+ return $$('.mod:not([data-dyn])').map(function(sec){
+  var p=$('p',sec),q=$('.q',sec),M={id:sec.id,t:$('.t',sec).textContent,s:short[sec.id]||'',p:p?p.textContent:'',q:q?q.textContent:'',g:[]},h='';
+  Array.prototype.forEach.call(sec.children,function(c){
+   if(c.tagName==='H3')h=c.textContent;
+   if(c.tagName==='UL'){
+    M.g.push({h:h,i:$$('li',c).map(function(li){var b=$('b',li),l=b.textContent;return {id:li.dataset.id,k:li.dataset.k,l:l.replace(/:\s*$/,''),d:li.textContent.slice(l.length).trim()};})});h='';
+   }
+  });
+  return M;
  });
- $('h2',mod).appendChild(el('span','cnt'));
-});
-$('#m'+SCM+' h2').appendChild(el('span','cnt'));
-var MIDS=Object.keys(keyOf).map(Number).sort(function(a,b){return a-b;});
-var ALLKEYS=[];MIDS.forEach(function(m){ALLKEYS=ALLKEYS.concat(keyOf[m]);});
-var TOPIC_IDS=Object.keys(keyById);
+})();
+var SYL0=JSON.stringify(SYL),sylRev=0,sylEdit=false,sylOpen=null,sylArm=null,sylErr='',sylBusy=false;
+function topicText(x){return x.l+':'+(x.d?' '+x.d:'');}
+function drawSyllabus(){
+ var scSec=$('#scList').closest('.mod'),flow=$('.flow');
+ $$('.mod:not([data-dyn])').forEach(function(x){x.remove();});
+ keyOf={};ptext={};MN={};boxes=[];keyById={};modById={};textById={};MODS=[];ALLKEYS=[];MIDS=[];flow.textContent='';
+ function link(href,t){var a=el('a',null,t);a.href=href;flow.appendChild(a);}
+ SYL.forEach(function(M,mi){
+  var m=mi+1,sec=el('section','mod'),h2=el('h2');sec.id='m'+m;sec.dataset.m=m;
+  keyOf[m]=[];ptext[m]=[];MN[m]=M.t;MIDS.push(m);link('#m'+m,m+' '+(M.s||M.t));
+  h2.appendChild(el('span','n',m));h2.appendChild(el('span','t',M.t));h2.appendChild(el('span','cnt'));sec.appendChild(h2);
+  if(sylEdit)sec.appendChild(modTools(M,mi));
+  if(M.p)sec.appendChild(el('p',null,M.p));
+  M.g.forEach(function(g,gi){
+   if(!g.i.length&&!sylEdit)return;
+   if(g.h)sec.appendChild(el('h3',null,g.h));
+   var ul=el('ul');
+   g.i.forEach(function(x,xi){
+    var li=el('li'),lab=el('label'),cb=el('input'),tx=el('span'),k=x.k;li.dataset.id=x.id;li.dataset.k=k;
+    keyOf[m].push(k);ptext[m].push(topicText(x));ALLKEYS.push(k);keyById[x.id]=k;modById[x.id]=m;textById[x.id]=topicText(x);
+    cb.type='checkbox';cb.dataset.k=k;boxes.push(cb);cb.addEventListener('change',function(){tick(k,cb.checked);});
+    tx.appendChild(el('b',null,x.l+':'));if(x.d)tx.appendChild(document.createTextNode(' '+x.d));
+    lab.appendChild(cb);lab.appendChild(tx);li.appendChild(lab);
+    if(sylEdit)li.appendChild(topicTools(x,mi,gi,xi));
+    ul.appendChild(li);
+   });
+   sec.appendChild(ul);
+  });
+  if(M.q)sec.appendChild(el('div','q',M.q));
+  scSec.parentNode.insertBefore(sec,scSec);MODS.push(sec);
+ });
+ NMOD=SCM=SYL.length+1;MN[SCM]='Special Cases';scSec.id='m'+SCM;scSec.dataset.m=SCM;$('.n',scSec).textContent=SCM;
+ if(!$('h2 .cnt',scSec))$('h2',scSec).appendChild(el('span','cnt'));
+ link('#m'+SCM,SCM+' Special cases');link('#mglos','Glossary');
+ TOPIC_IDS=Object.keys(keyById);
+ Object.keys(ALIAS).forEach(function(a){var t=ALIAS[a];if(!keyById[t])return;keyById[a]=keyById[t];modById[a]=modById[t];textById[a]=textById[t];});
+}
+
 /* Quiz content from the training sessions links to the nearest syllabus pointer. */
 var ALIAS={foir:'elig',tenure:'elig',ltv:'amount',chain:'legal',bldgage:'legal',ltvbanks:'bankpick',ucdocs:'docwhy',saldocs:'docwhy',index2:'docwhy',parallel:'flow',private:'flow',lrd:'lap',npa:'amount'};
 function canon(t){return ALIAS[t]||t;}
-Object.keys(ALIAS).forEach(function(a){var t=ALIAS[a];keyById[a]=keyById[t];modById[a]=modById[t];textById[a]=textById[t];});
+drawSyllabus();
 
 /* =====================================================================
    QUIZ BANK
@@ -1345,6 +1385,11 @@ var Mock={
     if(gx){if(me.role!=='admin'&&gx.email!==email)fail('You can only edit words you added.','forbidden');gx.term=g.term;gx.meaning=g.meaning;gx.updatedAt=gn;}else d.glossary.push({id:'g'+gn.toString(36),term:g.term,meaning:g.meaning,email:email,name:me.name,createdAt:gn,updatedAt:gn});
     this.save();return {};
    case 'deleteTerm':d.glossary=(d.glossary||[]).filter(function(x){if(x.id!==p.id)return true;if(me.role!=='admin'&&x.email!==email)fail('You can only delete words you added.','forbidden');return false;});this.save();return {};
+   case 'saveSyllabus':admin();var so=JSON.parse(d.settings.syllabus||'null'),sr=so?so.rev:0;
+    if(+p.rev!==sr)fail('Another admin changed the syllabus. The latest version is now shown; please make your change again.','stale');
+    var oi=so?so.mods.map(function(M){return M.id;}):p.was,ni=p.mods.map(function(M){return M.id;});
+    d.cases.forEach(function(c){if(c.mod)c.mod=ni.indexOf(oi[c.mod-1])+1;});
+    d.settings.syllabus=JSON.stringify({rev:sr+1,mods:p.mods});this.save();return {value:d.settings.syllabus};
    case 'getSettings':return {settings:d.settings};
    case 'setSetting':admin();d.settings[p.key]=p.value;this.save();return {};
    case 'listUsers':admin();return {items:Object.keys(d.users).map(function(e){var u=d.users[e];return {email:e,name:u.name,role:u.role,active:u.active,pending:!!u.pending,mustChange:false,created:u.created};})};
@@ -1635,7 +1680,7 @@ function renderDrive(){
  body.appendChild(box);
 }
 Object.keys(TABS).forEach(function(k){$(TABS[k][0]).addEventListener('click',function(){showTab(k);});});
-$$('.flow a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+$('.flow').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 $('#homeLink').addEventListener('click',function(e){e.preventDefault();window.scrollTo(0,0);showTab(isAdmin?'team':'cur');});
 
 /* ---------- Quiz ---------- */
@@ -2080,6 +2125,137 @@ function loadCases(){
  },function(e){scErr=(e&&e.message)||'Could not load special cases.';renderSC();});
 }
 
+/* ---------- Syllabus editor (admins) ---------- */
+function readSyllabus(v){
+ var o=null;try{o=JSON.parse(v||'null');}catch(e){}
+ if(o&&Array.isArray(o.mods)&&o.mods.length){SYL=o.mods;sylRev=+o.rev||0;}else{SYL=JSON.parse(SYL0);sylRev=0;}
+}
+function redrawSyllabus(){drawSyllabus();renderSylBar();renderSCForm();renderSC();render();}
+function applySyllabus(v){
+ var was=JSON.stringify(SYL);readSyllabus(v);
+ if(JSON.stringify(SYL)!==was)redrawSyllabus();
+}
+function newKey(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+/* Every change saves at once. fn edits a copy; the page changes only when the server accepts it. */
+function saveSyl(change,fn){
+ if(sylBusy)return Promise.reject(new Error('Still saving the last change.'));
+ var next=JSON.parse(JSON.stringify(SYL));fn(next);
+ next.forEach(function(M){M.g=M.g.filter(function(g){return g.i.length||g.h;});});
+ sylBusy=true;sylErr='';sylStatus();
+ return api('saveSyllabus',{mods:next,rev:sylRev,change:change,was:SYL.map(function(M){return M.id;})}).then(function(d){
+  sylBusy=false;sylOpen=null;sylArm=null;settings.syllabus=d.value;try{localStorage.setItem('ow-syllabus',d.value);}catch(e){}readSyllabus(d.value);redrawSyllabus();loadCases();
+ },function(e){
+  sylBusy=false;sylErr=(e&&e.message)||'Could not save.';sylStatus();
+  if(e&&e.code==='stale')return api('getSettings').then(function(d){settings=d.settings||{};sylOpen=null;sylArm=null;readSyllabus(settings.syllabus);redrawSyllabus();throw e;});
+  throw e;
+ });
+}
+function quiet(p){p.catch(function(){});}
+function sylStatus(){
+ var e=$('#sylSt');if(!e)return;e.className=sylErr?'err':'hint';
+ e.textContent=sylErr||(sylBusy?'Saving…':'Each change saves straight away and shows for everyone the next time they open the site. Ticks stay with their topic.');
+}
+function renderSylBar(){
+ var b=$('#sylBar');b.textContent='';b.hidden=!isAdmin;if(!isAdmin)return;
+ var t=el('button','btn'+(sylEdit?' pri':''),sylEdit?'Done editing':'Edit syllabus');t.type='button';
+ t.addEventListener('click',function(){sylEdit=!sylEdit;sylOpen=null;sylArm=null;sylErr='';redrawSyllabus();});b.appendChild(t);
+ if(sylEdit){
+  var a=el('button','btn','Add module');a.type='button';a.addEventListener('click',function(){sylOpen='newmod';renderSylBar();});b.appendChild(a);
+  var st=el('span');st.id='sylSt';b.appendChild(st);sylStatus();
+  if(sylOpen==='newmod')b.appendChild(modForm(null));
+ }
+}
+function sbtn(t,fn,cls){var b=el('button','btn sm'+(cls?' '+cls:''),t);b.type='button';b.addEventListener('click',fn);return b;}
+function swap(a,i,j){var t=a[i];a[i]=a[j];a[j]=t;}
+function armed(id,label,sure,fn){
+ return sbtn(sylArm===id?sure:label,function(){
+  if(sylArm!==id){sylArm=id;redrawSyllabus();setTimeout(function(){if(sylArm===id){sylArm=null;if(!sylOpen)redrawSyllabus();}},4000);return;}
+  sylArm=null;quiet(fn());
+ },'danger');
+}
+function formBox(label,onSave){
+ var box=el('div','fcard');box.style.flexBasis='100%';
+ var o={box:box,field:function(name,v,max,area,ph){box.appendChild(el('label',null,name));var i=el(area?'textarea':'input');i.maxLength=max;i.value=v||'';if(ph)i.placeholder=ph;box.appendChild(i);return i;}};
+ o.finish=function(){
+  var row=el('div','row'),er=el('span','err'),ok=el('button','btn pri',label);ok.type='button';
+  ok.addEventListener('click',function(){
+   var bad=onSave.check();if(bad){er.textContent=bad;return;}
+   ok.disabled=true;er.textContent='';
+   onSave.save().catch(function(e){ok.disabled=false;er.textContent=(e&&e.message)||'Could not save.';});
+  });
+  row.appendChild(ok);row.appendChild(sbtn('Cancel',function(){sylOpen=null;redrawSyllabus();}));row.appendChild(er);box.appendChild(row);return box;
+ };
+ return o;
+}
+function topicForm(x,mi,gi){
+ var act={},f=formBox(x?'Save topic':'Add topic',act);
+ var l=f.field('Topic name',x&&x.l,120,false,'e.g. Self-Employed Eligibility'),d=f.field('What it covers',x&&x.d,800,true);
+ f.box.appendChild(el('label',null,'Module and section'));var se=el('select');
+ SYL.forEach(function(M,a){(M.g.length?M.g:[{h:''}]).forEach(function(g,b){var o=el('option',null,(a+1)+'. '+M.t+(g.h?' / '+g.h:''));o.value=a+'.'+b;se.appendChild(o);});});
+ se.value=mi+'.'+gi;f.box.appendChild(se);
+ act.check=function(){return l.value.trim()?'':'Add the topic name first.';};
+ act.save=function(){
+  var to=se.value.split('.').map(Number),name=l.value.trim().replace(/:\s*$/,''),desc=d.value.trim();
+  return saveSyl((x?'Edited topic: ':'Added topic: ')+name,function(n){
+   var it;
+   if(x){
+    n[mi].g[gi].i.forEach(function(y){if(y.id===x.id)it=y;});it.l=name;it.d=desc;
+    if(to[0]===mi&&to[1]===gi)return;
+    n[mi].g[gi].i=n[mi].g[gi].i.filter(function(y){return y!==it;});
+   }else{var k=newKey();it={id:k,k:k,l:name,d:desc};}
+   if(!n[to[0]].g[to[1]])n[to[0]].g[to[1]]={h:'',i:[]};
+   n[to[0]].g[to[1]].i.push(it);
+  });
+ };
+ return f.finish();
+}
+function modForm(M,mi){
+ var act={},f=formBox(M?'Save module':'Add module',act);
+ var t=f.field('Module name',M&&M.t,100),sh=f.field('Short name for the quick links (optional)',M&&M.s,30),p=f.field('Introduction (optional)',M&&M.p,400),q=f.field('Discussion question at the end (optional)',M&&M.q,600),hs=[];
+ if(M){
+  f.box.appendChild(el('label',null,'Section headings (leave a heading empty for no heading)'));
+  var hw=el('div');f.box.appendChild(hw);
+  var addH=function(v){var i=el('input','shead');i.maxLength=80;i.value=v;i.placeholder='Section heading';hw.appendChild(i);hs.push(i);return i;};
+  M.g.forEach(function(g){addH(g.h);});
+  f.box.appendChild(sbtn('Add section',function(){addH('').focus();}));
+ }
+ act.check=function(){return t.value.trim()?'':'Add the module name first.';};
+ act.save=function(){
+  var name=t.value.trim();
+  return saveSyl((M?'Edited module: ':'Added module: ')+name,function(n){
+   var o=M?n[mi]:{id:newKey(),g:[]};if(!M)n.push(o);
+   o.t=name;o.s=sh.value.trim();o.p=p.value.trim();o.q=q.value.trim();
+   hs.forEach(function(i,j){var h=i.value.trim();if(o.g[j])o.g[j].h=h;else if(h)o.g[j]={h:h,i:[]};});
+   o.g=o.g.filter(Boolean);
+  });
+ };
+ return f.finish();
+}
+function topicTools(x,mi,gi,xi){
+ var w=el('div','sytools');
+ if(sylOpen==='t:'+x.id){w.appendChild(topicForm(x,mi,gi));return w;}
+ var list=SYL[mi].g[gi].i;
+ w.appendChild(sbtn('Edit or move',function(){sylOpen='t:'+x.id;redrawSyllabus();}));
+ function mv(dir){return function(){quiet(saveSyl('Reordered topic: '+x.l,function(n){swap(n[mi].g[gi].i,xi,xi+dir);}));};}
+ if(xi>0)w.appendChild(sbtn('Up',mv(-1)));
+ if(xi<list.length-1)w.appendChild(sbtn('Down',mv(1)));
+ w.appendChild(armed('t:'+x.id,'Remove','Tap again to remove',function(){return saveSyl('Removed topic: '+x.l,function(n){n[mi].g[gi].i.splice(xi,1);});}));
+ return w;
+}
+function modTools(M,mi){
+ var w=el('div','sytools');
+ if(sylOpen==='m:'+M.id){w.appendChild(modForm(M,mi));return w;}
+ if(sylOpen==='n:'+M.id){w.appendChild(topicForm(null,mi,Math.max(0,M.g.length-1)));return w;}
+ w.appendChild(sbtn('Add topic',function(){sylOpen='n:'+M.id;redrawSyllabus();},'pri'));
+ w.appendChild(sbtn('Edit module',function(){sylOpen='m:'+M.id;redrawSyllabus();}));
+ function mv(dir){return function(){quiet(saveSyl('Reordered module: '+M.t,function(n){swap(n,mi,mi+dir);}));};}
+ if(mi>0)w.appendChild(sbtn('Move up',mv(-1)));
+ if(mi<SYL.length-1)w.appendChild(sbtn('Move down',mv(1)));
+ var c=0;M.g.forEach(function(g){c+=g.i.length;});
+ if(SYL.length>1)w.appendChild(armed('m:'+M.id,'Remove module','Tap again to remove it'+(c?' and its '+c+' topic'+(c===1?'':'s'):''),function(){return saveSyl('Removed module: '+M.t,function(n){n.splice(mi,1);});}));
+ return w;
+}
+
 /* ---------- Glossary: anyone adds words; edit or delete your own (admins: any) ---------- */
 var glList=[],glReady=false,glErr='',glEdit=null,glQuery='',glArm=null;
 function mineTerm(g){return isAdmin||String(g.email||'').toLowerCase()===String(uid||'').toLowerCase();}
@@ -2331,10 +2507,7 @@ function renderSettings(){
 
 /* ---------- Transcript: Gemini suggests topics, the person confirms ---------- */
 function topicsForAI(){
- return $$('.mod:not([data-dyn]) li[data-id]').map(function(li){
-  var m=+li.closest('.mod').dataset.m,b=li.querySelector('b'),lab=b?b.textContent.replace(/:\s*$/,''):'',all=li.textContent.trim();
-  return {id:li.dataset.id,mod:'Module '+m+': '+MN[m],label:lab,desc:lab?all.slice(b.textContent.length).trim():all};
- });
+ var out=[];SYL.forEach(function(M,i){M.g.forEach(function(g){g.i.forEach(function(x){out.push({id:x.id,mod:'Module '+(i+1)+': '+M.t,label:x.l,desc:x.d});});});});return out;
 }
 function closeTx(){$('#txm').hidden=true;}
 function readFileForTx(f){
@@ -2463,7 +2636,7 @@ $('#pwBtn').addEventListener('click',function(){changePw(false);});
 
 function resetState(){
  SH={sheets:{},cur:null};S=blank();view=null;touchedSh={};okRemote=null;settings={};
- scList=[];scReady=false;scErr='';editing=null;glList=[];glReady=false;glErr='';glEdit=null;teamDocs=[];teamReady=false;teamErr='';
+ scList=[];scReady=false;scErr='';editing=null;glList=[];glReady=false;glErr='';glEdit=null;sylEdit=false;sylOpen=null;sylArm=null;sylErr='';teamDocs=[];teamReady=false;teamErr='';
 }
 function enter(u){
  resetState();
@@ -2474,12 +2647,15 @@ function enter(u){
  ['#tabTeam','#tabUsers','#tabSet'].forEach(function(s){$(s).hidden=!isAdmin;});
  /* Advisors have one sheet of their own: no sheet picker, New Sheet, rename or delete. */
  ['#sheetSel','.sblab','#newBtn'].forEach(function(s){$(s).hidden=!isAdmin;});
+ /* Last seen syllabus first, so the page does not jump when the saved one arrives. */
+ var sc0='';try{sc0=localStorage.getItem('ow-syllabus')||'';}catch(e){}
+ readSyllabus(sc0);drawSyllabus();renderSylBar();
  loadLocal();setActive();buildSelect();render();updateChrome();renderSC();renderSCForm();renderTools();renderVid();
  showTab(isAdmin?'team':'cur');setPendingBadge(0);checkPending();
  /* Google-account sign-in: no password to change, and signing out would just sign straight back in. */
  var G=!!u.google;$('#pwBtn').hidden=G;$('#outBtn').hidden=false;
  if(u.mustChange&&!PREVIEW&&!G)changePw(true);
- api('getSettings').then(function(d){settings=d.settings||{};renderTools();renderVid();},function(){});
+ api('getSettings').then(function(d){settings=d.settings||{};renderTools();renderVid();applySyllabus(settings.syllabus);try{localStorage.setItem('ow-syllabus',settings.syllabus||'');}catch(e){}},function(){});
  loadCases();loadGlossary();renderGLForm();
  api('getProgress').then(function(d){
   var rem=(d.data&&d.data.sheets)||{};

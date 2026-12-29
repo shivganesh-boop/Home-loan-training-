@@ -69,3 +69,12 @@ The **Transcript** button reads a training transcript with Google Gemini and sug
 4. Deploy a New version.
 
 Limits: 20 transcripts per person per day, PDFs up to 10 MB. The model defaults to `gemini-3.5-flash-lite`. To change it, add a Script Property `GEMINI_MODEL` with another model name.
+
+## Editing the syllabus
+
+Admins edit it on the site: **Curriculum tab > Edit syllabus**. They can add, reword, move, reorder and remove topics and modules.
+
+- The first edit saves the whole syllabus to the **Settings** tab (key `syllabus`). From then on that copy is used for everyone, and changes to the syllabus in `web/index.html` no longer show on the live site.
+- To go back to the syllabus in `web/index.html`, delete the `syllabus` row in the Settings tab.
+- Every edit is logged in the **SyllabusLog** tab with the full version after it. To restore a version, copy its `syllabus` cell into the `syllabus` row of the Settings tab.
+- Ticks belong to each topic's key (`k`), so rewording or moving a topic keeps them. New topics have no quiz questions until some are written in `web/index.html`.

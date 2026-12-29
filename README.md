@@ -1,6 +1,6 @@
 # OwnWard Advisor Training
 
-The OwnWard home loan advisor training site: 64 topics in 17 modules plus special cases, progress tracking, a 20 to 25 question quiz with worked answers, PDF reports with weakest topics and feedback, and admin tools (team overview, users, settings, Training Drive link).
+The OwnWard home loan advisor training site: the syllabus (admins can edit it on the site) plus special cases and a glossary, progress tracking, a 20 to 25 question quiz with worked answers, PDF reports with weakest topics and feedback, and admin tools (team overview, users, settings, Training Drive link).
 
 ## Files
 

@@ -7,7 +7,8 @@
  *   Progress      email, data (JSON of the user's sheets), updated
  *   SpecialCases  id, title, mod, details, createdAt, updatedAt
  *   Glossary      id, term, meaning, email, name, createdAt, updatedAt   (anyone signed in can add)
- *   Settings      key, value   (drive = Drive link, tools = JSON list for the top strip)
+ *   Settings      key, value   (drive = Drive link, tools = JSON list for the top strip, syllabus = the syllabus once an admin has edited it)
+ *   SyllabusLog   time, name, email, change, syllabus   (every syllabus edit, with the full version after it)
  *   LoginLog      time, name, email, role, event   (every sign-up, sign-in and approval)
  *   Summary       one readable row per person: topics clear, modules, quiz scores, last active
  *
@@ -40,6 +41,7 @@ var TABS = {
   SpecialCases: ['id', 'title', 'mod', 'details', 'createdAt', 'updatedAt'],
   Glossary: ['id', 'term', 'meaning', 'email', 'name', 'createdAt', 'updatedAt'],
   Settings: ['key', 'value'],
+  SyllabusLog: ['time', 'name', 'email', 'change', 'syllabus'],
   LoginLog: ['time', 'name', 'email', 'role', 'event'],
   Summary: ['email', 'name', 'role', 'status', 'topicsClear', 'percentClear', 'modulesComplete', 'quizAttempts', 'lastQuiz', 'bestQuiz', 'lastActive']
 };
@@ -133,6 +135,7 @@ function route_(r) {
     case 'saveTerm': return saveTerm_(me, r.item || {});
     case 'deleteTerm': return deleteTerm_(me, String(r.id || ''));
     case 'getSettings': return { settings: readSettings_() };
+    case 'saveSyllabus': admin(); return saveSyllabus_(me, r);
     case 'setSetting': admin(); return setSetting_(r.key, r.value);
     case 'listUsers': admin(); return { items: rows_('Users').map(userOut_) };
     case 'addUser': admin(); return addUser_(r);
@@ -373,7 +376,7 @@ function caseOut_(c) { return { id: String(c.id), title: c.title, mod: Number(c.
 function saveCase_(item) {
   var title = String(item.title || '').trim().slice(0, 120);
   if (!title) fail_('Add a title first.');
-  var mod = Math.max(0, Math.min(18, Number(item.mod) || 0));
+  var mod = Math.max(0, Math.min(60, Number(item.mod) || 0));
   var details = String(item.details || '').slice(0, 3000);
   return withLock_(function () {
     var now = Date.now();
@@ -437,6 +440,58 @@ function setSetting_(key, value) {
     if (ex) updateRow_('Settings', ex._row, { value: value });
     else appendObj_('Settings', { key: key, value: value });
     return {};
+  });
+}
+
+/* ---------- Syllabus: admins edit it on the site ---------- */
+function cleanSyllabus_(mods) {
+  if (!Array.isArray(mods) || !mods.length || mods.length > 40) fail_('The syllabus needs between 1 and 40 modules.');
+  var seen = {};
+  function txt(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+  function id(v, kind) {
+    v = String(v || '');
+    if (!/^[A-Za-z0-9_]{1,30}$/.test(v) || seen[kind + v]) fail_('The syllabus was not saved: two topics or modules clash. Refresh and try again.');
+    seen[kind + v] = 1;
+    return v;
+  }
+  return mods.map(function (m) {
+    m = m || {};
+    if (!txt(m.t, 100)) fail_('Every module needs a name.');
+    return {
+      id: id(m.id, 'm:'), t: txt(m.t, 100), s: txt(m.s, 30), p: txt(m.p, 400), q: txt(m.q, 600),
+      g: (Array.isArray(m.g) ? m.g : []).map(function (g) {
+        g = g || {};
+        return { h: txt(g.h, 80), i: (Array.isArray(g.i) ? g.i : []).map(function (x) {
+          x = x || {};
+          if (!txt(x.l, 120)) fail_('Every topic needs a name.');
+          return { id: id(x.id, 't:'), k: id(x.k, 'k:'), l: txt(x.l, 120), d: txt(x.d, 800) };
+        }) };
+      })
+    };
+  });
+}
+
+function saveSyllabus_(me, r) {
+  var mods = cleanSyllabus_(r.mods);
+  return withLock_(function () {
+    var ex = findRow_('Settings', 'key', 'syllabus'), old = null;
+    if (ex && ex.value) { try { old = JSON.parse(ex.value); } catch (e) {} }
+    var rev = old ? Number(old.rev) || 0 : 0;
+    if (Number(r.rev) !== rev) fail_('Another admin changed the syllabus. The latest version is now shown; please make your change again.', 'stale');
+    var text = JSON.stringify({ rev: rev + 1, mods: mods });
+    if (text.length > 45000) fail_('The syllabus is too long to save. Shorten some descriptions.');
+    if (ex) updateRow_('Settings', ex._row, { value: text }); else appendObj_('Settings', { key: 'syllabus', value: text });
+    appendObj_('SyllabusLog', { time: new Date(), name: me.name || '', email: me.email, change: String(r.change || '').slice(0, 200), syllabus: text });
+    // Special cases point at a module by number, so follow the module when its number changes.
+    var was = old ? old.mods.map(function (m) { return m.id; }) : (Array.isArray(r.was) ? r.was.map(String) : []);
+    var now = mods.map(function (m) { return m.id; });
+    rows_('SpecialCases').forEach(function (c) {
+      var n = Number(c.mod) || 0;
+      if (!n || !was[n - 1]) return;
+      var to = now.indexOf(was[n - 1]) + 1;
+      if (to !== n) updateRow_('SpecialCases', c._row, { mod: to });
+    });
+    return { value: text };
   });
 }
 
@@ -639,7 +694,7 @@ function withLock_(fn) {
 }
 function sheet_(n) {
   var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(n);
-  if (!sh && n === 'Glossary') {
+  if (!sh && (n === 'Glossary' || n === 'SyllabusLog')) {
     sh = ss.insertSheet(n);
     sh.getRange(1, 1, 1, TABS[n].length).setValues([TABS[n]]).setFontWeight('bold');
     sh.setFrozenRows(1);
